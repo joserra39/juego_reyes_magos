@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La Misión de los Reyes Magos</title>
+    <style>
+      :root {
+        --bg1: #1b1464;
+        --bg2: #5b2a86;
+        --gold: #ffd34d;
+        --card: #fff;
+        --ok: #2ecc71;
+        --ko: #e74c3c
+      }
+
+      * {
+        box-sizing: border-box
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+        background: linear-gradient(160deg, var(--bg1), var(--bg2));
+        color: #fff;
+        display: flex;
+        justify-content: center
+      }
+
+      main {
+        width: 100%;
+        max-width: 640px;
+        padding: 16px;
+        text-align: center
+      }
+
+      h1 {
+        color: var(--gold);
+        font-size: 1.7rem;
+        margin: .4em 0
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, .12);
+        border-radius: 20px;
+        padding: 16px;
+        margin: 12px 0
+      }
+
+      .clue {
+        font-size: 1.35rem;
+        line-height: 1.5
+      }
+
+      .hint {
+        background: #fff3c4;
+        color: #5a4300;
+        border-radius: 14px;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 1.1rem
+      }
+
+      .hidden {
+        display: none !important
+      }
+
+      .hero {
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 20px;
+        background: #ffffff22;
+        margin: 8px auto;
+        display: block
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: 0;
+        border-radius: 16px
+      }
+
+      .big {
+        background: var(--gold);
+        color: #3b2a00;
+        font-size: 1.5rem;
+        font-weight: bold;
+        padding: 14px 28px;
+        margin: 8px;
+        box-shadow: 0 5px 0 #c9a21f
+      }
+
+      .big:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #c9a21f
+      }
+
+      .small {
+        background: #ffffff33;
+        color: #fff;
+        font-size: 1rem;
+        padding: 8px 14px;
+        margin: 4px
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 12px
+      }
+
+      .opt {
+        background: var(--card);
+        color: #222;
+        padding: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 18px;
+        box-shadow: 0 4px 0 #0003
+      }
+
+      .opt img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 12px;
+        background: #eee;
+        display: block;
+        margin-bottom: 6px;
+        font-size: .7rem;
+        color: #888
+      }
+
+      .opt .emo {
+        font-size: 1.8rem;
+        display: block
+      }
+
+      .opt.ko {
+        animation: shake .4s;
+        background: #ffd6d6
+      }
+
+      .opt.ok {
+        background: #c9f7d8;
+        outline: 4px solid var(--ok)
+      }
+
+      @keyframes shake {
+        25% {
+          transform: translateX(-8px)
+        }
+
+        75% {
+          transform: translateX(8px)
+        }
+      }
+
+      .progress {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 6px 0
+      }
+
+      .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ffffff44
+      }
+
+      .dot.on {
+        background: var(--gold)
+      }
+
+      .slots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 14px 0
+      }
+
+      .slot {
+        width: 52px;
+        height: 64px;
+        border-radius: 12px;
+        background: #fff;
+        color: #222;
+        font-size: 2rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .letters button {
+        background: var(--gold);
+        color: #3b2a00;
+        font-size: 1.8rem;
+        font-weight: bold;
+        width: 60px;
+        height: 60px;
+        margin: 5px
+      }
+
+      .letters button:disabled {
+        opacity: .3
+      }
+
+      #msg {
+        min-height: 1.6em;
+        font-size: 1.2rem;
+        margin-top: 6px
+      }
+
+      canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>👑 La Misión de los Reyes Magos 👑</h1>
+      <div class="progress" id="progress"></div>
+      <div id="app"></div>
+    </main>
+    <canvas id="confetti"></canvas>
+
+    <script>
+      /* ============ CONFIGURACIÓN (edita aquí) ============ */
+      const CONFIG = {
+        nombre: "Dahlia",
+        peluche: "Stich",
+        palabraSecreta: "REYES",
+        segundosPistaExtra: 30,
+        lugarFinal: "en el brasero",
+        bienvenida: {
+          img: "img/bienvenida.png",
+          alt: "Ilustración infantil estilo cuento: los tres Reyes Magos Melchor, Gaspar y Baltasar sobre sus camellos bajo una estrella brillante, con una caja pequeña de carbón dulce en primer plano, colores cálidos y noche azul",
+          texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo una gran exploradora puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
+        },
+        pistas: [{
+            titulo: "Pista 1: El frío",
+            texto: "Soy un armario que siempre tiene frío y guardo la leche y el yogur. ¿Dónde estoy?",
+            extra: "Si me abres, se enciende una lucecita.",
+            correcta: "nevera",
+            letra: "R",
+            opciones: [{
+                id: "nevera",
+                label: "Nevera",
+                emoji: "🧊",
+                img: "img/nevera.png",
+                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
+              },
+              {
+                id: "cama",
+                label: "Cama",
+                emoji: "🛏️",
+                img: "img/cama.png",
+                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
+              },
+              {
+                id: "bano",
+                label: "Baño",
+                emoji: "🛁",
+                img: "img/bano.png",
+                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
+              },
+              {
+                id: "zapatos",
+                label: "Zapatos",
+                emoji: "👟",
+                img: "img/zapatos.png",
+                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
+              }
+            ]
+          },
+          {
+            titulo: "Pista 2: El sueño",
+            texto: "Por la noche vas a mí y con {peluche} duermes feliz. Mira bajo mi almohada.",
+            extra: "Soy blandita y estoy en tu habitación.",
+            correcta: "cama",
+            letra: "E",
+            opciones: [{
+                id: "sofa",
+                label: "Sofá",
+                emoji: "🛋️",
+                img: "img/sofa.png",
+                alt: "Ilustración infantil de un sofá cómodo de salón con cojines de colores, estilo cuento"
+              },
+              {
+                id: "cama",
+                label: "Cama",
+                emoji: "🛏️",
+                img: "img/cama.png",
+                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
+              },
+              {
+                id: "cocina",
+                label: "Cocina",
+                emoji: "🍳",
+                img: "img/cocina.png",
+                alt: "Ilustración infantil de una cocina alegre con olla humeante y sartén, estilo cuento colorido"
+              },
+              {
+                id: "bano",
+                label: "Baño",
+                emoji: "🛁",
+                img: "img/bano.png",
+                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
+              }
+            ]
+          },
+          {
+            titulo: "Pista 3: El lavabo",
+            texto: "Con agua y jabón me usas y los dientes te dejo como lunas. ¿Dónde guardas tu cepillo?",
+            extra: "Aquí te lavas las manos antes de comer.",
+            correcta: "bano",
+            letra: "Y",
+            opciones: [{
+                id: "bano",
+                label: "Baño",
+                emoji: "🛁",
+                img: "img/bano.png",
+                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
+              },
+              {
+                id: "nevera",
+                label: "Nevera",
+                emoji: "🧊",
+                img: "img/nevera.png",
+                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
+              },
+              {
+                id: "arbol",
+                label: "Árbol",
+                emoji: "🎄",
+                img: "img/arbol.png",
+                alt: "Ilustración infantil de un árbol de Navidad verde con luces, bolas de colores y estrella dorada, estilo cuento"
+              },
+              {
+                id: "zapatos",
+                label: "Zapatos",
+                emoji: "👟",
+                img: "img/zapatos.png",
+                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
+              }
+            ]
+          },
+          {
+            titulo: "Pista 4: Los zapatos",
+            texto: "Siempre en pareja, junto a la puerta, esperando para salir a la calle.",
+            extra: "Te los pones antes de salir de casa.",
+            correcta: "zapatos",
+            letra: "E",
+            opciones: [{
+                id: "cama",
+                label: "Cama",
+                emoji: "🛏️",
+                img: "img/cama.png",
+                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
+              },
+              {
+                id: "zapatos",
+                label: "Zapatos",
+                emoji: "👟",
+                img: "img/zapatos.png",
+                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
+              },
+              {
+                id: "sofa",
+                label: "Sofá",
+                emoji: "🛋️",
+                img: "img/sofa.png",
+                alt: "Ilustración infantil de un sofá cómodo de salón con cojines de colores, estilo cuento"
+              },
+              {
+                id: "cocina",
+                label: "Cocina",
+                emoji: "🍳",
+                img: "img/cocina.png",
+                alt: "Ilustración infantil de una cocina alegre con olla humeante y sartén, estilo cuento colorido"
+              }
+            ]
+          },
+          {
+            titulo: "Pista 5: El árbol",
+            texto: "Soy verde y brillante, con luces y bolas. Bajo mis ramas hay algo que ronda.",
+            extra: "Solo me ves en Navidad.",
+            correcta: "arbol",
+            letra: "S",
+            opciones: [{
+                id: "bano",
+                label: "Baño",
+                emoji: "🛁",
+                img: "img/bano.png",
+                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
+              },
+              {
+                id: "nevera",
+                label: "Nevera",
+                emoji: "🧊",
+                img: "img/nevera.png",
+                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
+              },
+              {
+                id: "arbol",
+                label: "Árbol",
+                emoji: "🎄",
+                img: "img/arbol.png",
+                alt: "Ilustración infantil de un árbol de Navidad verde con luces, bolas de colores y estrella dorada, estilo cuento"
+              },
+              {
+                id: "zapatos",
+                label: "Zapatos",
+                emoji: "👟",
+                img: "img/zapatos.png",
+                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
+              }
+            ]
+          }
+        ],
+        final: {
+          img: "img/final.png",
+          alt: "Ilustración infantil festiva: un cofre del tesoro dorado abierto lleno de regalos envueltos con lazos de colores junto a un Belén, con estrellas y confeti brillando, estilo cuento",
+          texto: "¡LO CONSEGUISTE, {nombre}! Los Reyes Magos están muy orgullosos de ti. ¡El tesoro está {lugar}!"
+        }
+      };
+      /* ====================================================== */
+      const $ = s => document.querySelector(s);
+      const app = $("#app"),
+        prog = $("#progress");
+      const fill = t => t.replaceAll("{nombre}", CONFIG.nombre).replaceAll("{peluche}", CONFIG.peluche).replaceAll("{lugar}", CONFIG.lugarFinal);
+      let step = Number(localStorage.getItem("reyes_step") || 0);
+      let hintTimer = null;
+
+      function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "es-ES";
+        u.rate = .9;
+        speechSynthesis.speak(u);
+      }
+
+      function img(src, alt, cls = "") {
+        return `<img class="${cls}" src="${src}" alt="${alt}" onerror="this.style.visibility='hidden'">`;
+      }
+
+      function drawProgress() {
+        const total = CONFIG.pistas.length + 1;
+        prog.innerHTML = Array.from({
+          length: total
+        }, (_, i) => `<div class="dot ${i<=step-1?'on':''}"></div>`).join("");
+      }
+
+      function go(n) {
+        step = n;
+        localStorage.setItem("reyes_step", n);
+        render();
+      }
+
+      function render() {
+        clearTimeout(hintTimer);
+        drawProgress();
+        if (step === 0) return renderWelcome();
+        if (step <= CONFIG.pistas.length) return renderClue(step - 1);
+        return renderFinalWord();
+      }
+
+      function renderWelcome() {
+        const t = fill(CONFIG.bienvenida.texto);
+        app.innerHTML = `
+    <div class="panel">
+      ${img(CONFIG.bienvenida.img, CONFIG.bienvenida.alt, "hero")}
+      <p class="clue">${t}</p>
+      <button class="small" id="say">🔊 Léemelo</button><br>
+      <button class="big" id="go">¡ACEPTO! 🌟</button>
+    </div>`;
+        $("#say").onclick = () => speak(t);
+        $("#go").onclick = () => go(1);
+      }
+
+      function renderClue(i) {
+        const p = CONFIG.pistas[i];
+        const texto = fill(p.texto),
+          extra = fill(p.extra);
+        app.innerHTML = `
+    <div class="panel">
+      <h2>${p.titulo}</h2>
+      <p class="clue">${texto}</p>
+      <button class="small" id="say">🔊 Léemelo</button>
+      <button class="small" id="hintBtn">💡 Pista extra</button>
+      <div class="hint hidden" id="hint">💡 ${extra}</div>
+      <div class="grid">
+        ${p.opciones.map(o=>`
+          <button class="opt" data-id="${o.id}">
+            ${img(o.img,o.alt)}
+            <span class="emo">${o.emoji}</span>${o.label}
+          </button>`).join("")}
+      </div>
+      <p id="msg"></p>
+    </div>`;
+        $("#say").onclick = () => speak(texto);
+        const showHint = () => {
+          $("#hint").classList.remove("hidden");
+          speak(extra);
+        };
+        $("#hintBtn").onclick = showHint;
+        hintTimer = setTimeout(() => $("#hint").classList.remove("hidden"), CONFIG.segundosPistaExtra * 1000);
+        document.querySelectorAll(".opt").forEach(b => {
+          b.onclick = () => {
+            if (b.dataset.id === p.correcta) {
+              b.classList.add("ok");
+              burst();
+              document.querySelectorAll(".opt").forEach(x => x.disabled = true);
+              const m = `¡Muy bien! 🎉 Ve a ese sitio y busca un sobre con una letra. Cuando lo tengas, pulsa el botón.`;
+              $("#msg").innerHTML = `${m}<br><button class="big" id="next">¡Ya tengo la letra! ✉️</button>`;
+              speak(m);
+              $("#next").onclick = () => go(step + 1);
+            } else {
+              b.classList.add("ko");
+              setTimeout(() => b.classList.remove("ko"), 500);
+              $("#msg").textContent = "¡Casi! Prueba otra vez 💪";
+            }
+          };
+        });
+      }
+
+      function renderFinalWord() {
+        const word = CONFIG.palabraSecreta.toUpperCase();
+        const shuffled = [...word].map((c, i) => ({
+          c,
+          i
+        })).sort(() => Math.random() - .5);
+        let typed = [];
+        const intro = `Ahora junta todas las letras de los sobres y forma la palabra secreta. ¡Toca las letras en orden!`;
+        app.innerHTML = `
+    <div class="panel">
+      <h2>🔐 La palabra secreta</h2>
+      <p class="clue">${intro}</p>
+      <button class="small" id="say">🔊 Léemelo</button>
+      <div class="slots" id="slots"></div>
+      <div class="letters" id="letters"></div>
+      <button class="small" id="reset">↩️ Borrar</button>
+      <p id="msg"></p>
+    </div>`;
+        $("#say").onclick = () => speak(intro);
+        const slots = $("#slots"),
+          letters = $("#letters");
+
+        function draw() {
+          slots.innerHTML = [...word].map((_, i) => `<div class="slot">${typed[i]?typed[i].c:""}</div>`).join("");
+          letters.innerHTML = shuffled.map((l, k) => `<button data-k="${k}" ${typed.includes(l)?"disabled":""}>${l.c}</button>`).join("");
+          letters.querySelectorAll("button").forEach(b => b.onclick = () => {
+            typed.push(shuffled[b.dataset.k]);
+            if (typed.length === word.length) check();
+            else draw();
+          });
+        }
+
+        function check() {
+          draw();
+          if (typed.map(t => t.c).join("") === word) {
+            setTimeout(() => win(), 400);
+          } else {
+            $("#msg").textContent = "Mmm, ese orden no es. ¡Inténtalo otra vez! 💪";
+            setTimeout(() => {
+              typed = [];
+              $("#msg").textContent = "";
+              draw();
+            }, 1200);
+          }
+        }
+        $("#reset").onclick = () => {
+          typed = [];
+          draw();
+        };
+        draw();
+      }
+
+      function win() {
+        const t = fill(CONFIG.final.texto);
+        app.innerHTML = `
+    <div class="panel">
+      <h2>🏆 ¡MISIÓN CUMPLIDA! 🏆</h2>
+      ${img(CONFIG.final.img, CONFIG.final.alt, "hero")}
+      <p class="clue">${t}</p>
+      <button class="small" id="say">🔊 Léemelo</button>
+      <button class="small" id="again">🔁 Jugar de nuevo</button>
+    </div>`;
+        $("#say").onclick = () => speak(t);
+        $("#again").onclick = () => go(0);
+        speak(t);
+        for (let i = 0; i < 5; i++) setTimeout(burst, i * 500);
+        prog.innerHTML = prog.innerHTML.replaceAll('class="dot"', 'class="dot on"');
+      }
+      /* Confeti */
+      const cv = $("#confetti"),
+        cx = cv.getContext("2d");
+      let parts = [],
+        running = false;
+
+      function size() {
+        cv.width = innerWidth;
+        cv.height = innerHeight
+      }
+      addEventListener("resize", size);
+      size();
+
+      function burst() {
+        const cols = ["#ffd34d", "#ff6b6b", "#4ecdc4", "#fff", "#a29bfe"];
+        for (let i = 0; i < 120; i++) parts.push({
+          x: innerWidth / 2,
+          y: innerHeight / 3,
+          vx: (Math.random() - .5) * 14,
+          vy: Math.random() * -12 - 2,
+          s: Math.random() * 8 + 4,
+          c: cols[i % cols.length],
+          l: 120
+        });
+        if (!running) {
+          running = true;
+          requestAnimationFrame(loop)
+        }
+      }
+
+      function loop() {
+        cx.clearRect(0, 0, cv.width, cv.height);
+        parts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += .35;
+          p.l--;
+          cx.fillStyle = p.c;
+          cx.fillRect(p.x, p.y, p.s, p.s)
+        });
+        parts = parts.filter(p => p.l > 0);
+        if (parts.length) requestAnimationFrame(loop);
+        else running = false;
+      }
+      render();
+    </script>
+  </body>
+</html>
