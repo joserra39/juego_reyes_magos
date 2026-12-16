@@ -2,238 +2,503 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#521640">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="noindex, nofollow">
     <title>La Misión de los Reyes Magos</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg1: #1b1464;
-        --bg2: #5b2a86;
-        --gold: #ffd34d;
-        --card: #fff;
-        --ok: #2ecc71;
-        --ko: #e74c3c
+        /* Paleta rosa: ciruela de fondo, rosa frambuesa arriba y dorado de lámpara como acento */
+        --noche: #521640;
+        --noche-2: #a83a82;
+        --panel: #7d2a63;
+        --escarcha: #fff1f8;
+        --apagado: #f3c6dd;
+        --ambar: #ffc857;
+        --ambar-osc: #cf8f17;
+        --tinta: #2a1b00;
+        --menta: #7fd8b5;
+        --coral: #ffc9b8;
+
+        --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
+        --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+        color-scheme: dark;
       }
 
-      * {
-        box-sizing: border-box
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
         margin: 0;
         min-height: 100vh;
-        font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
-        background: linear-gradient(160deg, var(--bg1), var(--bg2));
-        color: #fff;
-        display: flex;
-        justify-content: center
-      }
-
-      main {
-        width: 100%;
-        max-width: 640px;
-        padding: 16px;
-        text-align: center
-      }
-
-      h1 {
-        color: var(--gold);
-        font-size: 1.7rem;
-        margin: .4em 0
-      }
-
-      .panel {
-        background: rgba(255, 255, 255, .12);
-        border-radius: 20px;
-        padding: 16px;
-        margin: 12px 0
-      }
-
-      .clue {
-        font-size: 1.35rem;
-        line-height: 1.5
-      }
-
-      .hint {
-        background: #fff3c4;
-        color: #5a4300;
-        border-radius: 14px;
-        padding: 10px;
-        margin-top: 10px;
-        font-size: 1.1rem
-      }
-
-      .hidden {
-        display: none !important
-      }
-
-      .hero {
-        width: 100%;
-        max-width: 360px;
-        aspect-ratio: 1/1;
-        object-fit: cover;
-        border-radius: 20px;
-        background: #ffffff22;
-        margin: 8px auto;
-        display: block
+        min-height: 100dvh;
+        background-color: var(--noche);
+        background-image: radial-gradient(120% 55% at 50% 0%, var(--noche-2), var(--noche) 72%);
+        background-repeat: no-repeat;
+        color: var(--escarcha);
+        font-family: var(--body);
+        font-weight: 700;
+        line-height: 1.5;
+        -webkit-tap-highlight-color: transparent;
       }
 
       button {
-        font-family: inherit;
+        font: inherit;
+        color: inherit;
         cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--ambar);
+        outline-offset: 3px;
+      }
+
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      /* ---------- Estructura ---------- */
+      .app {
+        width: 100%;
+        max-width: 480px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: 0 16px;
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        display: flex;
+        flex-direction: column;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: max(14px, env(safe-area-inset-top)) 0 12px;
+      }
+
+      .brand {
+        margin: 0;
+        font: 700 1.05rem/1.1 var(--display);
+        color: var(--ambar);
+        white-space: nowrap;
+      }
+
+      .stars {
+        display: flex;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .stars li {
+        width: 22px;
+        height: 22px;
+        color: rgba(255, 241, 248, .2);
+        transition: color .3s, transform .3s;
+      }
+
+      .stars svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+      }
+
+      .stars li.done {
+        color: var(--ambar);
+      }
+
+      .stars li.now {
+        color: var(--ambar);
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 6px rgba(255, 200, 87, .7));
+      }
+
+      .stars li.now svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .screen {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 24px;
+        animation: entra .35s ease-out;
+      }
+
+      @keyframes entra {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+
+      /* ---------- Tipografía ---------- */
+      h2 {
+        margin: 4px 0 8px;
+        font: 800 1.85rem/1.1 var(--display);
+        letter-spacing: -.01em;
+        text-wrap: balance;
+      }
+
+      h2:focus {
+        outline: none;
+      }
+
+      .clue {
+        margin: 0 0 16px;
+        font-size: 1.3rem;
+        line-height: 1.5;
+        max-width: 34ch;
+        text-wrap: pretty;
+      }
+
+      /* ---------- Botones ---------- */
+      .cta {
+        display: block;
+        width: 100%;
+        min-height: 62px;
+        padding: 0 24px;
         border: 0;
-        border-radius: 16px
+        border-radius: 999px;
+        background: var(--ambar);
+        color: var(--tinta);
+        font: 800 1.35rem/1 var(--display);
+        box-shadow: 0 4px 0 var(--ambar-osc), 0 12px 24px rgba(0, 0, 0, .35);
+        transition: transform .08s, box-shadow .08s;
       }
 
-      .big {
-        background: var(--gold);
-        color: #3b2a00;
-        font-size: 1.5rem;
-        font-weight: bold;
-        padding: 14px 28px;
-        margin: 8px;
-        box-shadow: 0 5px 0 #c9a21f
-      }
-
-      .big:active {
+      .cta:active {
         transform: translateY(3px);
-        box-shadow: 0 2px 0 #c9a21f
+        box-shadow: 0 1px 0 var(--ambar-osc), 0 6px 14px rgba(0, 0, 0, .35);
       }
 
-      .small {
-        background: #ffffff33;
-        color: #fff;
+      .ghost {
+        min-height: 48px;
+        padding: 0 18px;
+        border: 2px solid rgba(255, 241, 248, .28);
+        border-radius: 999px;
+        background: transparent;
         font-size: 1rem;
-        padding: 8px 14px;
-        margin: 4px
+        font-weight: 800;
       }
 
+      .ghost:active {
+        background: rgba(255, 241, 248, .1);
+      }
+
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .hint {
+        margin: 0 0 14px;
+        padding: 12px 14px;
+        border-left: 4px solid var(--ambar);
+        border-radius: 0 16px 16px 0;
+        background: rgba(255, 200, 87, .12);
+        font-size: 1.05rem;
+        animation: entra .3s ease-out;
+      }
+
+      /* ---------- Bienvenida / final ---------- */
+      .hero {
+        margin: 0 -16px 18px;
+      }
+
+      .hero img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 0 0 32px 32px;
+        background: var(--panel);
+      }
+
+      .welcome h2 {
+        font-size: 2.2rem;
+      }
+
+      /* ---------- Opciones ---------- */
       .grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 12px;
-        margin-top: 12px
       }
 
-      .opt {
-        background: var(--card);
-        color: #222;
-        padding: 8px;
-        font-size: 1.1rem;
-        font-weight: bold;
-        border-radius: 18px;
-        box-shadow: 0 4px 0 #0003
+      .tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 8px 10px;
+        border: 0;
+        border-radius: 22px;
+        background: #fff;
+        color: #3d1030;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+        transition: box-shadow .2s, background .2s, opacity .3s, transform .1s;
       }
 
-      .opt img {
+      .tile:active:not(:disabled) {
+        transform: scale(.97);
+      }
+
+      .tile .pic {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1 / 1;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #ffe3f0;
+        font-size: 3.2rem;
+      }
+
+      .tile img {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        aspect-ratio: 1/1;
+        height: 100%;
         object-fit: cover;
-        border-radius: 12px;
-        background: #eee;
-        display: block;
-        margin-bottom: 6px;
-        font-size: .7rem;
-        color: #888
       }
 
-      .opt .emo {
-        font-size: 1.8rem;
-        display: block
+      .tile .cap {
+        font: 700 1.15rem/1.1 var(--display);
+        text-align: center;
       }
 
-      .opt.ko {
-        animation: shake .4s;
-        background: #ffd6d6
+      .tile.ok {
+        background: #d4f7e5;
+        box-shadow: 0 0 0 4px var(--menta);
       }
 
-      .opt.ok {
-        background: #c9f7d8;
-        outline: 4px solid var(--ok)
+      .tile.ok::after {
+        content: "✓";
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--menta);
+        color: #06281b;
+        font: 800 1.2rem/1 var(--display);
       }
 
-      @keyframes shake {
+      .tile.ko {
+        background: #ffdada;
+        box-shadow: 0 0 0 4px #ff6f61;
+        animation: sacude .4s;
+      }
+
+      .tile.dim {
+        opacity: .38;
+      }
+
+      @keyframes sacude {
         25% {
-          transform: translateX(-8px)
+          transform: translateX(-7px);
         }
 
         75% {
-          transform: translateX(8px)
+          transform: translateX(7px);
         }
       }
 
-      .progress {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin: 6px 0
+      .msg {
+        min-height: 1.6em;
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--coral);
       }
 
-      .dot {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        background: #ffffff44
+      /* ---------- Barra inferior ---------- */
+      .dock {
+        position: sticky;
+        bottom: 0;
+        display: grid;
+        gap: 12px;
+        margin: auto -16px 0;
+        padding: 36px 16px max(16px, env(safe-area-inset-bottom));
+        background: linear-gradient(to top, var(--noche) 60%, rgba(82, 22, 64, 0));
+        text-align: center;
+        animation: sube .35s ease-out;
       }
 
-      .dot.on {
-        background: var(--gold)
+      .dock p {
+        margin: 0;
+        font-size: 1.15rem;
+        color: var(--menta);
       }
 
+      .dock .ghost {
+        justify-self: center;
+      }
+
+      @keyframes sube {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+      }
+
+      .spacer {
+        flex: 1;
+        min-height: 20px;
+      }
+
+      /* ---------- Palabra secreta ---------- */
       .slots {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
-        margin: 14px 0
+        margin: 22px 0;
       }
 
       .slot {
-        width: 52px;
-        height: 64px;
-        border-radius: 12px;
-        background: #fff;
-        color: #222;
-        font-size: 2rem;
-        font-weight: bold;
+        width: clamp(46px, 15vw, 62px);
+        height: clamp(58px, 19vw, 76px);
+        display: grid;
+        place-items: center;
+        border: 2px dashed rgba(255, 200, 87, .55);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .05);
+        font: 800 2.2rem/1 var(--display);
+        transition: background .2s;
+      }
+
+      .slot.full {
+        border: 2px solid var(--ambar);
+        background: var(--ambar);
+        color: var(--tinta);
+      }
+
+      .slots.shake {
+        animation: sacude .4s;
+      }
+
+      .keys {
         display: flex;
-        align-items: center;
-        justify-content: center
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
       }
 
-      .letters button {
-        background: var(--gold);
-        color: #3b2a00;
-        font-size: 1.8rem;
-        font-weight: bold;
-        width: 60px;
-        height: 60px;
-        margin: 5px
+      .key {
+        width: 64px;
+        height: 64px;
+        border: 2px solid rgba(255, 241, 248, .22);
+        border-radius: 18px;
+        background: var(--panel);
+        font: 800 1.9rem/1 var(--display);
+        transition: transform .08s, opacity .2s;
       }
 
-      .letters button:disabled {
-        opacity: .3
+      .key:active:not(:disabled) {
+        transform: scale(.94);
       }
 
-      #msg {
-        min-height: 1.6em;
-        font-size: 1.2rem;
-        margin-top: 6px
+      .key:disabled {
+        opacity: .22;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .center .clue {
+        margin-inline: auto;
+      }
+
+      .center .tools {
+        justify-content: center;
       }
 
       canvas {
         position: fixed;
         inset: 0;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
-        z-index: 10
+        z-index: 10;
+      }
+
+      @media (min-width: 520px) {
+        .hero {
+          margin: 0 0 18px;
+        }
+
+        .hero img {
+          border-radius: 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>👑 La Misión de los Reyes Magos 👑</h1>
-      <div class="progress" id="progress"></div>
-      <div id="app"></div>
-    </main>
-    <canvas id="confetti"></canvas>
+    <div class="app">
+      <header class="top">
+        <h1 class="brand">👑 Misión Reyes Magos</h1>
+        <ol class="stars" id="progress" role="img" aria-label="Progreso de la misión"></ol>
+      </header>
+      <main id="app"></main>
+    </div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <noscript>Esta aventura necesita JavaScript activado para funcionar.</noscript>
 
     <script>
       /* ============ CONFIGURACIÓN (edita aquí) ============ */
@@ -436,11 +701,39 @@
         }
       };
       /* ====================================================== */
+
       const $ = s => document.querySelector(s);
       const app = $("#app"),
         prog = $("#progress");
-      const fill = t => t.replaceAll("{nombre}", CONFIG.nombre).replaceAll("{peluche}", CONFIG.peluche).replaceAll("{lugar}", CONFIG.lugarFinal);
-      let step = Number(localStorage.getItem("reyes_step") || 0);
+      const total = CONFIG.pistas.length + 1;
+      const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.5 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg>';
+
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      } [c]));
+      const fill = t => esc(t.replaceAll("{nombre}", CONFIG.nombre).replaceAll("{peluche}", CONFIG.peluche).replaceAll("{lugar}", CONFIG.lugarFinal));
+
+      /* Guardado del progreso (con protección si el navegador bloquea el almacenamiento) */
+      const store = {
+        get() {
+          try {
+            return Number(localStorage.getItem("reyes_step")) || 0;
+          } catch (e) {
+            return 0;
+          }
+        },
+        set(n) {
+          try {
+            localStorage.setItem("reyes_step", n);
+          } catch (e) {}
+        }
+      };
+
+      let step = Math.min(Math.max(0, store.get()), total);
       let hintTimer = null;
 
       function speak(text) {
@@ -452,41 +745,61 @@
         speechSynthesis.speak(u);
       }
 
-      function img(src, alt, cls = "") {
-        return `<img class="${cls}" src="${src}" alt="${alt}" onerror="this.style.visibility='hidden'">`;
-      }
+      /* El texto hablado no debe llevar entidades HTML */
+      const plain = html => {
+        const d = document.createElement("div");
+        d.innerHTML = html;
+        return d.textContent;
+      };
 
-      function drawProgress() {
-        const total = CONFIG.pistas.length + 1;
+      function drawProgress(allDone) {
+        const done = allDone ? total : Math.max(0, step - 1);
+        prog.setAttribute("aria-label", `Misión: ${done} de ${total} pasos completados`);
         prog.innerHTML = Array.from({
           length: total
-        }, (_, i) => `<div class="dot ${i<=step-1?'on':''}"></div>`).join("");
+        }, (_, i) => {
+          const cls = i < done ? "done" : (i === done && step > 0 ? "now" : "");
+          return `<li class="${cls}">${STAR}</li>`;
+        }).join("");
       }
 
       function go(n) {
         step = n;
-        localStorage.setItem("reyes_step", n);
+        store.set(n);
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
         render();
       }
 
       function render() {
         clearTimeout(hintTimer);
-        drawProgress();
-        if (step === 0) return renderWelcome();
-        if (step <= CONFIG.pistas.length) return renderClue(step - 1);
-        return renderFinalWord();
+        drawProgress(false);
+        if (step === 0) renderWelcome();
+        else if (step <= CONFIG.pistas.length) renderClue(step - 1);
+        else renderFinalWord();
+        window.scrollTo(0, 0);
+        const h = app.querySelector("h2");
+        if (h) h.focus({
+          preventScroll: true
+        });
       }
+
+      const hero = (src, alt, eager) => `
+        <figure class="hero">
+          <img src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.hidden=true">
+        </figure>`;
 
       function renderWelcome() {
         const t = fill(CONFIG.bienvenida.texto);
         app.innerHTML = `
-    <div class="panel">
-      ${img(CONFIG.bienvenida.img, CONFIG.bienvenida.alt, "hero")}
-      <p class="clue">${t}</p>
-      <button class="small" id="say">🔊 Léemelo</button><br>
-      <button class="big" id="go">¡ACEPTO! 🌟</button>
-    </div>`;
-        $("#say").onclick = () => speak(t);
+          <section class="screen welcome">
+            ${hero(CONFIG.bienvenida.img, CONFIG.bienvenida.alt, true)}
+            <h2 tabindex="-1">La misión de los Reyes Magos</h2>
+            <p class="clue">${t}</p>
+            <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
+            <div class="spacer"></div>
+            <div class="dock"><button class="cta" id="go" type="button">¡Acepto! 🌟</button></div>
+          </section>`;
+        $("#say").onclick = () => speak(plain(t));
         $("#go").onclick = () => go(1);
       }
 
@@ -495,39 +808,67 @@
         const texto = fill(p.texto),
           extra = fill(p.extra);
         app.innerHTML = `
-    <div class="panel">
-      <h2>${p.titulo}</h2>
-      <p class="clue">${texto}</p>
-      <button class="small" id="say">🔊 Léemelo</button>
-      <button class="small" id="hintBtn">💡 Pista extra</button>
-      <div class="hint hidden" id="hint">💡 ${extra}</div>
-      <div class="grid">
-        ${p.opciones.map(o=>`
-          <button class="opt" data-id="${o.id}">
-            ${img(o.img,o.alt)}
-            <span class="emo">${o.emoji}</span>${o.label}
-          </button>`).join("")}
-      </div>
-      <p id="msg"></p>
-    </div>`;
-        $("#say").onclick = () => speak(texto);
+          <section class="screen">
+            <h2 tabindex="-1">${esc(p.titulo)}</h2>
+            <p class="clue">${texto}</p>
+            <div class="tools">
+              <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
+              <button class="ghost" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint">💡 Necesito ayuda</button>
+            </div>
+            <p class="hint" id="hint" hidden>💡 ${extra}</p>
+            <div class="grid" role="group" aria-label="¿Dónde está?">
+              ${p.opciones.map(o => `
+                <button class="tile" type="button" data-id="${esc(o.id)}">
+                  <span class="pic">
+                    <span aria-hidden="true">${esc(o.emoji)}</span>
+                    <img src="${esc(o.img)}" alt="${esc(o.alt)}" loading="lazy" decoding="async" onerror="this.hidden=true">
+                  </span>
+                  <span class="cap"><span aria-hidden="true">${esc(o.emoji)}</span> ${esc(o.label)}</span>
+                </button>`).join("")}
+            </div>
+            <p class="msg" id="msg" role="status"></p>
+            <div class="spacer"></div>
+            <div class="dock" id="dock" hidden></div>
+          </section>`;
+
+        $("#say").onclick = () => speak(plain(texto));
+
+        const hint = $("#hint"),
+          hintBtn = $("#hintBtn");
         const showHint = () => {
-          $("#hint").classList.remove("hidden");
-          speak(extra);
+          hint.hidden = false;
+          hintBtn.setAttribute("aria-expanded", "true");
         };
-        $("#hintBtn").onclick = showHint;
-        hintTimer = setTimeout(() => $("#hint").classList.remove("hidden"), CONFIG.segundosPistaExtra * 1000);
-        document.querySelectorAll(".opt").forEach(b => {
+        hintBtn.onclick = () => {
+          showHint();
+          speak(plain(extra));
+        };
+        hintTimer = setTimeout(showHint, CONFIG.segundosPistaExtra * 1000);
+
+        const tiles = [...document.querySelectorAll(".tile")];
+        tiles.forEach(b => {
           b.onclick = () => {
             if (b.dataset.id === p.correcta) {
+              clearTimeout(hintTimer);
+              tiles.forEach(x => {
+                x.disabled = true;
+                if (x !== b) x.classList.add("dim");
+              });
               b.classList.add("ok");
-              burst();
-              document.querySelectorAll(".opt").forEach(x => x.disabled = true);
-              const m = `¡Muy bien! 🎉 Ve a ese sitio y busca un sobre con una letra. Cuando lo tengas, pulsa el botón.`;
-              $("#msg").innerHTML = `${m}<br><button class="big" id="next">¡Ya tengo la letra! ✉️</button>`;
-              speak(m);
+              $("#msg").textContent = "";
+              const m = "¡Muy bien! 🎉 Ve a ese sitio y busca un sobre con una letra. Cuando lo tengas, pulsa el botón.";
+              const dock = $("#dock");
+              dock.innerHTML = `<p>${m}</p><button class="cta" id="next" type="button">¡Ya tengo la letra! ✉️</button>`;
+              dock.hidden = false;
               $("#next").onclick = () => go(step + 1);
+              $("#next").focus({
+                preventScroll: true
+              });
+              burst();
+              speak(m);
             } else {
+              b.classList.remove("ko");
+              void b.offsetWidth;
               b.classList.add("ko");
               setTimeout(() => b.classList.remove("ko"), 500);
               $("#msg").textContent = "¡Casi! Prueba otra vez 💪";
@@ -536,32 +877,49 @@
         });
       }
 
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
       function renderFinalWord() {
         const word = CONFIG.palabraSecreta.toUpperCase();
-        const shuffled = [...word].map((c, i) => ({
+        const pieces = [...word].map((c, i) => ({
           c,
           i
-        })).sort(() => Math.random() - .5);
+        }));
+        let shuffled = shuffle(pieces);
+        if (word.length > 2) {
+          let guard = 0;
+          while (shuffled.map(l => l.c).join("") === word && guard++ < 10) shuffled = shuffle(pieces);
+        }
         let typed = [];
-        const intro = `Ahora junta todas las letras de los sobres y forma la palabra secreta. ¡Toca las letras en orden!`;
+        let locked = false;
+        const intro = "Ahora junta todas las letras de los sobres y forma la palabra secreta. ¡Toca las letras en orden!";
         app.innerHTML = `
-    <div class="panel">
-      <h2>🔐 La palabra secreta</h2>
-      <p class="clue">${intro}</p>
-      <button class="small" id="say">🔊 Léemelo</button>
-      <div class="slots" id="slots"></div>
-      <div class="letters" id="letters"></div>
-      <button class="small" id="reset">↩️ Borrar</button>
-      <p id="msg"></p>
-    </div>`;
+          <section class="screen center">
+            <h2 tabindex="-1">🔐 La palabra secreta</h2>
+            <p class="clue">${intro}</p>
+            <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
+            <div class="slots" id="slots" aria-live="polite"></div>
+            <div class="keys" id="letters"></div>
+            <p class="msg" id="msg" role="status"></p>
+            <div class="spacer"></div>
+            <div class="dock"><button class="ghost" id="undo" type="button">↩️ Borrar la última</button></div>
+          </section>`;
         $("#say").onclick = () => speak(intro);
         const slots = $("#slots"),
           letters = $("#letters");
 
         function draw() {
-          slots.innerHTML = [...word].map((_, i) => `<div class="slot">${typed[i]?typed[i].c:""}</div>`).join("");
-          letters.innerHTML = shuffled.map((l, k) => `<button data-k="${k}" ${typed.includes(l)?"disabled":""}>${l.c}</button>`).join("");
+          slots.innerHTML = [...word].map((_, i) => `<div class="slot ${typed[i] ? "full" : ""}">${typed[i] ? esc(typed[i].c) : ""}</div>`).join("");
+          letters.innerHTML = shuffled.map((l, k) => `<button class="key" type="button" data-k="${k}" ${typed.includes(l) ? "disabled" : ""}>${esc(l.c)}</button>`).join("");
           letters.querySelectorAll("button").forEach(b => b.onclick = () => {
+            if (locked) return;
             typed.push(shuffled[b.dataset.k]);
             if (typed.length === word.length) check();
             else draw();
@@ -571,18 +929,24 @@
         function check() {
           draw();
           if (typed.map(t => t.c).join("") === word) {
-            setTimeout(() => win(), 400);
+            locked = true;
+            setTimeout(win, 450);
           } else {
+            locked = true;
+            slots.classList.add("shake");
             $("#msg").textContent = "Mmm, ese orden no es. ¡Inténtalo otra vez! 💪";
             setTimeout(() => {
               typed = [];
+              locked = false;
+              slots.classList.remove("shake");
               $("#msg").textContent = "";
               draw();
             }, 1200);
           }
         }
-        $("#reset").onclick = () => {
-          typed = [];
+        $("#undo").onclick = () => {
+          if (locked) return;
+          typed.pop();
           draw();
         };
         draw();
@@ -590,64 +954,82 @@
 
       function win() {
         const t = fill(CONFIG.final.texto);
+        drawProgress(true);
         app.innerHTML = `
-    <div class="panel">
-      <h2>🏆 ¡MISIÓN CUMPLIDA! 🏆</h2>
-      ${img(CONFIG.final.img, CONFIG.final.alt, "hero")}
-      <p class="clue">${t}</p>
-      <button class="small" id="say">🔊 Léemelo</button>
-      <button class="small" id="again">🔁 Jugar de nuevo</button>
-    </div>`;
-        $("#say").onclick = () => speak(t);
+          <section class="screen center">
+            ${hero(CONFIG.final.img, CONFIG.final.alt, true)}
+            <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
+            <p class="clue">${t}</p>
+            <div class="tools">
+              <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
+              <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
+            </div>
+          </section>`;
+        $("#say").onclick = () => speak(plain(t));
         $("#again").onclick = () => go(0);
-        speak(t);
-        for (let i = 0; i < 5; i++) setTimeout(burst, i * 500);
-        prog.innerHTML = prog.innerHTML.replaceAll('class="dot"', 'class="dot on"');
+        window.scrollTo(0, 0);
+        speak(plain(t));
+        for (let i = 0; i < 4; i++) setTimeout(burst, i * 500);
       }
+
       /* Confeti */
       const cv = $("#confetti"),
         cx = cv.getContext("2d");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
       let parts = [],
         running = false;
 
       function size() {
-        cv.width = innerWidth;
-        cv.height = innerHeight
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = innerWidth * dpr;
+        cv.height = innerHeight * dpr;
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       addEventListener("resize", size);
       size();
 
       function burst() {
-        const cols = ["#ffd34d", "#ff6b6b", "#4ecdc4", "#fff", "#a29bfe"];
-        for (let i = 0; i < 120; i++) parts.push({
+        if (calm.matches) return;
+        const cols = ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"];
+        for (let i = 0; i < 110; i++) parts.push({
           x: innerWidth / 2,
           y: innerHeight / 3,
           vx: (Math.random() - .5) * 14,
           vy: Math.random() * -12 - 2,
-          s: Math.random() * 8 + 4,
+          w: Math.random() * 8 + 5,
+          h: Math.random() * 5 + 3,
+          r: Math.random() * 6,
+          vr: (Math.random() - .5) * .4,
           c: cols[i % cols.length],
           l: 120
         });
         if (!running) {
           running = true;
-          requestAnimationFrame(loop)
+          requestAnimationFrame(loop);
         }
       }
 
       function loop() {
-        cx.clearRect(0, 0, cv.width, cv.height);
+        cx.clearRect(0, 0, innerWidth, innerHeight);
         parts.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
           p.vy += .35;
+          p.r += p.vr;
           p.l--;
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate(p.r);
+          cx.globalAlpha = Math.min(1, p.l / 30);
           cx.fillStyle = p.c;
-          cx.fillRect(p.x, p.y, p.s, p.s)
+          cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cx.restore();
         });
         parts = parts.filter(p => p.l > 0);
         if (parts.length) requestAnimationFrame(loop);
         else running = false;
       }
+
       render();
     </script>
   </body>
