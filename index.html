@@ -152,6 +152,52 @@
         stroke-linejoin: round
       }
 
+      .reset {
+        flex: none;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 2px solid rgb(255 255 255/.28);
+        border-radius: 50%;
+        background: transparent;
+        font: 800 1.4rem/1 var(--display)
+      }
+
+      .reset:active {
+        background: rgb(255 255 255/.12)
+      }
+
+      @media(max-width:440px) {
+        .brand .long {
+          display: none
+        }
+
+        .brand {
+          font-size: .95rem
+        }
+
+        .top {
+          gap: 8px
+        }
+
+        .stars {
+          gap: 3px
+        }
+
+        .stars li {
+          width: 17px;
+          height: 17px
+        }
+
+        .reset {
+          width: 38px;
+          height: 38px;
+          font-size: 1.25rem
+        }
+      }
+
       main {
         flex: 1;
         display: flex;
@@ -552,8 +598,9 @@
   <body>
     <div class="app">
       <header class="top">
-        <h1 class="brand">👑 Misión Reyes Magos</h1>
+        <h1 class="brand">👑 Misión Reyes<span class="long"> Magos</span></h1>
         <ol class="stars" id="progress" role="img" aria-label="Progreso de la misión"></ol>
+        <button class="reset" id="reset" type="button" aria-label="Reiniciar la misión desde el principio" title="Volver al inicio" hidden>↺</button>
       </header>
       <main id="app"></main>
     </div>
@@ -700,23 +747,8 @@
           el.src = el.dataset.fb;
         } else el.hidden = true;
       }
-      /* Progreso guardado por niño/a (nombre + tema) */
-      const KEY = "reyes_step_" + norm(V.nombre) + "_" + (esNino ? "o" : "a");
-      const store = {
-        get() {
-          try {
-            return Number(localStorage.getItem(KEY)) || 0;
-          } catch (e) {
-            return 0;
-          }
-        },
-        set(n) {
-          try {
-            localStorage.setItem(KEY, n);
-          } catch (e) {}
-        }
-      };
-      let step = Math.min(Math.max(0, store.get()), total);
+      /* Sin progreso guardado: al cargar o recargar la página siempre se empieza desde el principio */
+      let step = 0;
       let hintTimer = null;
 
       function speak(text) {
@@ -746,7 +778,6 @@
 
       function go(n) {
         step = n;
-        store.set(n);
         if ("speechSynthesis" in window) speechSynthesis.cancel();
         render();
       }
@@ -754,6 +785,7 @@
       function render() {
         clearTimeout(hintTimer);
         document.body.classList.toggle("fit", step === 0);
+        $("#reset").hidden = step === 0;
         drawProgress(false);
         if (step === 0) renderWelcome();
         else if (step <= CONTENT.pistas.length) renderClue(step - 1);
@@ -944,6 +976,14 @@
         speak(plain(t));
         for (let i = 0; i < 4; i++) setTimeout(burst, i * 500);
       }
+      /* Botón reiniciar: vuelve a la pantalla de bienvenida */
+      $("#reset").onclick = () => {
+        if (confirm("¿Quieres volver al principio de la misión?")) go(0);
+      };
+      /* Si el navegador restaura la página desde su caché (atrás/adelante), también empieza de cero */
+      addEventListener("pageshow", e => {
+        if (e.persisted) go(0);
+      });
       /* Confeti */
       const cv = $("#confetti"),
         cx = cv.getContext("2d");
