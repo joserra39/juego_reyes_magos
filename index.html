@@ -468,6 +468,65 @@
         z-index: 10;
       }
 
+      /* ---------- Pantallas que caben sin scroll (bienvenida y final) ---------- */
+      body.fit .app {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      body.fit .top {
+        padding-bottom: 8px;
+      }
+
+      body.fit main,
+      body.fit .screen {
+        min-height: 0;
+      }
+
+      body.fit .screen {
+        padding-bottom: 0;
+      }
+
+      body.fit .hero {
+        position: relative;
+        flex: 1 1 0;
+        min-height: 110px;
+        margin-bottom: 12px;
+      }
+
+      body.fit .hero img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+
+      body.fit h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.5rem, 4vh, 2rem);
+      }
+
+      body.fit .clue {
+        margin: 0 0 10px;
+        font-size: clamp(1rem, 2.5vh, 1.2rem);
+        line-height: 1.4;
+      }
+
+      body.fit .tools {
+        margin-bottom: 4px;
+      }
+
+      body.fit .spacer {
+        display: none;
+      }
+
+      body.fit .dock {
+        margin-top: 0;
+        padding-top: 12px;
+      }
+
       @media (min-width: 520px) {
         .hero {
           margin: 0 0 18px;
@@ -475,6 +534,10 @@
 
         .hero img {
           border-radius: 32px;
+        }
+
+        body.fit .hero {
+          margin-bottom: 12px;
         }
       }
 
@@ -772,6 +835,7 @@
 
       function render() {
         clearTimeout(hintTimer);
+        document.body.classList.toggle("fit", step === 0);
         drawProgress(false);
         if (step === 0) renderWelcome();
         else if (step <= CONFIG.pistas.length) renderClue(step - 1);
@@ -955,6 +1019,7 @@
       function win() {
         const t = fill(CONFIG.final.texto);
         drawProgress(true);
+        document.body.classList.add("fit");
         app.innerHTML = `
           <section class="screen center">
             ${hero(CONFIG.final.img, CONFIG.final.alt, true)}
