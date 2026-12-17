@@ -1,13 +1,13 @@
 # 👑 La Misión de los Reyes Magos
 
-Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón dulce** y, en el fondo de la caja, un **código QR**. Al escanearlo con el móvil, el niño o la niña abre una web con una misión: resolver pistas rimadas, encontrar tarjetas con letras escondidas por la casa, formar la palabra secreta y descubrir **dónde están los regalos**.
+Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón dulce** y, en el fondo de la caja, un **código QR**. Al escanearlo con el móvil, el niño o la niña abre una web con una misión: resolver pistas rimadas, encontrar sobres con letras escondidos por la casa, formar la palabra secreta y descubrir **dónde están los regalos**.
 
 - 🎒 Pensado para niños de unos **5 a 8 años**, acompañados por un adulto.
 - 🔒 **No recoge datos**: sin cuentas, sin anuncios, sin cookies de seguimiento.
 - 💸 **100 % gratuito**: funciona con GitHub Pages.
 - 🎨 Tema **rosa** o **azul** según elijas.
 
-| Pantalla de bienvenida (niña) | Una pista (niña) | Una pista (niño) |
+| Pantalla de bienvenida (tema rosa) | Una pista (tema rosa) | Una pista (tema azul) |
 |---|---|---|
 | ![Pantalla de bienvenida con tema rosa](docs/juego-1-bienvenida-nina.png) | ![Pantalla de pista con cuatro opciones, tema rosa](docs/juego-2-pista-nina.png) | ![Pantalla de pista con cuatro opciones, tema azul](docs/juego-5-pista-nino.png) |
 
@@ -38,7 +38,7 @@ flowchart LR
     B --> C[👑 Web de la misión]
     C --> D[🧩 Lee una pista]
     D --> E[👆 Elige el lugar correcto]
-    E --> F[✉️ Busca la tarjeta con la letra]
+    E --> F[✉️ Busca el sobre con la letra]
     F -->|Quedan pistas| D
     F -->|Son 5 letras| G[🔐 Forma la palabra secreta]
     G --> H[🏆 Descubre dónde están los regalos]
@@ -46,7 +46,7 @@ flowchart LR
 
 1. **El QR.** Un adulto lo imprime y lo esconde en el fondo de la caja de carbón.
 2. **Las pistas.** La web muestra una pista rimada y cuatro dibujos de lugares de la casa. El niño toca el que cree correcto. Si falla, el botón tiembla y puede intentarlo otra vez. No hay penalización.
-3. **Las tarjetas.** Al acertar, la web le dice que vaya a ese lugar. Allí habrá una tarjeta con una letra, que los padres han escondido antes. **Las letras no están en la web**, solo en las tarjetas físicas.
+3. **Los sobres.** Al acertar, la web le dice que vaya a ese lugar. Allí habrá un sobre con una letra, que los padres han escondido antes. **Las letras no están en la web**, solo en los sobres físicos.
 4. **La palabra secreta.** Con las 5 letras, toca los botones en orden para formar la palabra (por defecto, **REYES**).
 5. **El tesoro.** La pantalla final, con confeti, revela el sitio donde están los regalos.
 
@@ -59,7 +59,8 @@ flowchart LR
 - **🔊 Escúchalo**: lee la pista en voz alta con la voz del móvil.
 - **💡 Necesito ayuda**: muestra una pista extra. Aparece sola a los 30 segundos.
 - **Sin escribir**: todo se resuelve tocando botones, sin faltas de ortografía.
-- **Guardado automático**: si cierra la pestaña, continúa donde lo dejó.
+- **Sin progreso guardado**: si se recarga o se vuelve a abrir la página, la misión **empieza desde el principio**.
+- **↺ Reiniciar**: el botón redondo de la esquina superior derecha (aparece desde la primera pista) vuelve al inicio y borra el progreso. Pide confirmación antes, para evitar toques accidentales.
 
 ---
 
@@ -67,9 +68,9 @@ flowchart LR
 
 > No hace falta saber programar. Solo necesitas un móvil o un ordenador y unos 15 minutos.
 
-1. **Decide los 5 escondites.** Las pistas del juego son fijas (ver [Las 5 pistas](#las-5-pistas)), así que esconde una tarjeta en cada lugar: nevera, cama, baño, zapatos y árbol de Navidad.
-2. **Escribe una letra en cada tarjeta.** Para `REYES`: R, E, Y, E, S. Puedes usar cualquier otra palabra de 5 letras.
-3. **Esconde las tarjetas** en los cinco lugares, uno por lugar.
+1. **Decide los 5 escondites.** Las pistas del juego son fijas (ver [Las 5 pistas](#las-5-pistas)), así que esconde un sobre en cada lugar: nevera, cama, baño, zapatos y árbol de Navidad.
+2. **Escribe una letra en cada sobre.** Para `REYES`: R, E, Y, E, S. Puedes usar cualquier otra palabra de 5 letras.
+3. **Esconde los sobres** en los cinco lugares, uno por lugar.
 4. **Elige dónde estará el tesoro.** Por ejemplo, «en el armario del pasillo».
 5. **Abre el generador** y rellena el formulario (siguiente sección).
 6. **Descarga o imprime el QR** y pégalo en la caja de carbón.
@@ -88,22 +89,24 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 ### Paso a paso
 
 1. Escribe el **nombre** del niño o la niña.
-2. Elige **Niña** (tema rosa) o **Niño** (tema azul). El fondo de la página cambia al instante para que veas el resultado.
-3. Indica **dónde está el tesoro**, completando la frase «¡El tesoro está …!».
-4. Si quieres, añade el **peluche**, una **palabra secreta de 5 letras** y los **segundos** hasta la pista extra.
-5. Pulsa **✨ Generar URL y QR**.
-6. **Copia la URL** o **descarga el PNG** del QR. También puedes imprimirlo directamente.
+2. Elige las **ilustraciones**: **Niña** (carpeta `img/`) o **Niño** (carpeta `img-nino/`).
+3. Elige el **tema de colores**: **rosa** o **azul**. Es solo cuestión de gustos, sin relación con ser niño o niña. El fondo de la página cambia al instante para que veas el resultado.
+4. Indica **dónde está el tesoro**, completando la frase «¡El tesoro está …!».
+5. Si quieres, añade el **peluche**, una **palabra secreta de 5 letras** y los **segundos** hasta la pista extra.
+6. Pulsa **✨ Generar URL y QR**.
+7. **Copia la URL** o **descarga el PNG** del QR. También puedes imprimirlo directamente.
 
-| Resultado para una niña | Mismo formulario con tema niño |
+| Tema rosa, con el resultado | Mismo formulario con tema azul |
 |---|---|
-| ![Generador con URL y QR para una niña](docs/generador-resultado-nina.png) | ![Generador con tema azul para un niño](docs/generador-tema-nino.png) |
+| ![Generador con tema rosa, URL y QR](docs/generador-resultado-nina.png) | ![Generador con tema azul, URL y QR](docs/generador-tema-nino.png) |
 
 ### Qué datos son obligatorios
 
 | Campo | ¿Obligatorio? | Qué hace |
 |---|---|---|
 | Nombre | ✅ Sí | Aparece en los mensajes del juego |
-| Género | ✅ Sí | Elige tema rosa o azul y el género de los textos |
+| Ilustraciones | ✅ Sí | Niña (`img/`) o Niño (`img-nino/`) |
+| Tema de colores | ✅ Sí | Rosa o azul, el que más le guste |
 | Dónde está el tesoro | ✅ Sí | Texto de la pantalla final |
 | Peluche | No | Se menciona en la pista de la cama |
 | Palabra secreta | No | **Exactamente 5 letras**. Por defecto, `REYES` |
@@ -116,13 +119,14 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 El generador solo construye una dirección web con parámetros. También puedes escribirla a mano:
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Lucía&genero=nina&lugar=en%20el%20brasero
+https://joserra39.github.io/juego_reyes_magos/index.html?nombre=María&tema=rosa&lugar=en%20el%20brasero
 ```
 
 | Parámetro | Valores | Si falta |
 |---|---|---|
-| `nombre` | Hasta 40 caracteres | «valiente exploradora» o «valiente explorador» |
-| `genero` | `nina` (rosa) o `nino` (azul) | `nina` |
+| `nombre` | Hasta 40 caracteres | «valiente» |
+| `tema` | `rosa` o `azul` | `rosa` |
+| `imagenes` | `nina` (carpeta `img/`) o `nino` (carpeta `img-nino/`) | `nina` |
 | `lugar` | Hasta 80 caracteres | «donde los Reyes lo han escondido» |
 | `peluche` | Hasta 40 caracteres | «tu peluche» |
 | `palabra` | Exactamente 5 letras | `REYES` |
@@ -132,39 +136,39 @@ Los espacios se escriben como `%20`. El generador lo hace automáticamente.
 
 ### Ejemplos listos para copiar
 
-**Niña, con todo personalizado**
+**Tema rosa, con todo personalizado**
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Luc%C3%ADa&genero=nina&peluche=Stitch&lugar=en%20el%20brasero
+https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Mar%C3%ADa&tema=rosa&peluche=Stitch&lugar=en%20el%20brasero
 ```
 
-**Niño, tema azul**
+**Tema azul**
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Pablo&genero=nino&peluche=su%20dinosaurio&lugar=en%20el%20armario%20del%20pasillo
+https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Jos%C3%A9&tema=azul&imagenes=nino&peluche=Spiderman&lugar=en%20el%20armario%20del%20pasillo
 ```
 
 **Con palabra propia y más tiempo hasta la pista extra**
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Ana&genero=nina&lugar=junto%20al%20Bel%C3%A9n&palabra=MAGIA&segundos=60
+https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Ana&tema=rosa&lugar=junto%20al%20Bel%C3%A9n&palabra=MAGIA&segundos=60
 ```
 
 > Una palabra con otra longitud que no sea 5 se ignora y el juego usa `REYES`.
 
 ### Ejemplo de QR
 
-Este QR abre el primer ejemplo, el de Lucía:
+Este QR abre el primer ejemplo, el de María:
 
-<img src="docs/qr-ejemplo.png" alt="Código QR de ejemplo que abre la misión para Lucía" width="220">
+<img src="docs/qr-ejemplo.png" alt="Código QR de ejemplo que abre la misión para María" width="220">
 
 ---
 
 ## Las 5 pistas
 
-Son las mismas para todos los niños. Esconde **una tarjeta con una letra en cada lugar**.
+Son las mismas para todos los niños. Esconde **un sobre con una letra en cada lugar**.
 
-| # | Pista (resumen) | Lugar correcto | Tarjeta escondida en… |
+| # | Pista (resumen) | Lugar correcto | Sobre escondido en… |
 |---|---|---|---|
 | 1 | «Soy un armario que siempre tiene frío…» | 🧊 Nevera | La nevera |
 | 2 | «Por la noche vas a mí y con tu peluche duermes feliz…» | 🛏️ Cama | Bajo la almohada |
@@ -191,7 +195,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 
 ## Lista de comprobación antes de Reyes
 
-- [ ] Las 5 tarjetas con letras están escondidas en sus lugares.
+- [ ] Los 5 sobres con letras están escondidos en sus lugares.
 - [ ] El tesoro está donde indica el campo «Dónde está el tesoro».
 - [ ] He escaneado el QR con un móvil y la web carga con el nombre correcto.
 - [ ] El tema de colores es el correcto (rosa o azul).
@@ -207,9 +211,9 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 |---|---|
 | El QR no se escanea | Aumenta el tamaño, evita brillos y comprueba que el papel no está arrugado |
 | La web sale sin nombre | La URL no lleva `nombre=`. Genera otro QR con el generador |
-| Sale el tema equivocado | Falta `genero=nino` en la URL. Es rosa por defecto |
+| Sale el tema equivocado | Falta `tema=azul` en la URL. Es rosa por defecto |
 | La palabra final es siempre `REYES` | La palabra de la URL no tenía exactamente 5 letras |
-| Hay que empezar de nuevo | Pulsa «Jugar de nuevo» en la pantalla final, o abre la web en una pestaña privada |
+| Hay que empezar de nuevo | Recarga la página, pulsa el botón **↺** de la esquina superior derecha, o «Jugar de nuevo» en la pantalla final |
 | El botón 🔊 no suena | Revisa el volumen y el modo silencio. La voz depende del móvil |
 | No se ven los dibujos | Falta la imagen en `img/` o el nombre no coincide (distingue mayúsculas) |
 | El generador no dibuja el QR | Necesita conexión para cargar la librería de QR. Comprueba tu internet |
@@ -220,7 +224,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 
 - La web **no recoge ni envía datos**. No hay servidor, cuentas ni analítica.
 - El **nombre del niño** solo viaja dentro del enlace y del QR. No está escrito en el código del repositorio.
-- El progreso se guarda **solo en el móvil**, con almacenamiento local del navegador.
+- No se guarda ningún progreso: al recargar, la misión empieza de nuevo.
 - Las páginas llevan `noindex`, para que los buscadores no las indexen.
 - La voz (🔊) la genera el propio dispositivo.
 - El generador carga la librería `qrcode-generator` desde `unpkg.com`. No se envían datos del formulario.
@@ -247,7 +251,7 @@ No hace falta para usar el juego. Es solo para ajustar pistas, textos o imágene
     ├── sofa.png         ├── cocina.png   └── final.png
 ```
 
-Opcional: una carpeta `img-nino/` con las mismas imágenes en versión azul. Si falta alguna, el tema azul usa la de `img/`.
+Opcional: una carpeta `img-nino/` con las mismas imágenes en versión niño. Se usa cuando eliges «Niño» en las ilustraciones. Si falta alguna, se usa la de `img/`.
 
 ### Cambiar una pista
 
@@ -261,7 +265,7 @@ Los lugares disponibles están en el objeto `LUGARES`, con su nombre, emoji y de
 
 ### Cambiar los textos de bienvenida o final
 
-Edita `CONTENT.bienvenida.texto` y `CONTENT.final.texto`. Puedes usar `{nombre}`, `{peluche}`, `{lugar}`, `{explorador}` y `{un}`, que se sustituyen por los valores de la URL.
+Edita `CONTENT.bienvenida.texto` y `CONTENT.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los valores de la URL.
 
 ### Publicar los cambios
 

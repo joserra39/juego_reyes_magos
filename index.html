@@ -13,7 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
-        /* Tema niña (rosa) por defecto */
         --noche: #521640;
         --noche-rgb: 82 22 64;
         --noche-2: #a83a82;
@@ -21,19 +20,23 @@
         --escarcha: #fff1f8;
         --apagado: #f3c6dd;
         --ambar: #ffc857;
-        --ambar-osc: #cf8f17;
+        --ambar-2: #ffb02e;
+        --ambar-osc: #b97a0c;
         --tinta: #2a1b00;
         --menta: #7fd8b5;
         --coral: #ffc9b8;
         --pic: #ffe3f0;
         --tile-ink: #3d1030;
+        --glass: rgb(255 255 255/.08);
+        --glass-2: rgb(255 255 255/.14);
+        --borde: rgb(255 255 255/.18);
+        --sombra: 0 10px 30px rgb(0 0 0/.28);
         --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
         --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
         color-scheme: dark;
       }
 
-      /* Tema niño (azul) */
-      body.nino {
+      body.azul {
         --noche: #0b2a5b;
         --noche-rgb: 11 42 91;
         --noche-2: #2a7de1;
@@ -63,14 +66,31 @@
         margin: 0;
         min-height: 100vh;
         min-height: 100dvh;
-        background-color: var(--noche);
-        background-image: radial-gradient(120% 55% at 50% 0%, var(--noche-2), var(--noche) 72%);
-        background-repeat: no-repeat;
         color: var(--escarcha);
         font-family: var(--body);
-        font-weight: 700;
-        line-height: 1.5;
-        -webkit-tap-highlight-color: transparent
+        font-weight: 600;
+        line-height: 1.55;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--noche);
+        background-image: radial-gradient(90% 45% at 50% -5%, var(--noche-2), transparent 70%), linear-gradient(180deg, rgb(var(--noche-rgb)/0) 55%, rgb(0 0 0/.35));
+        background-repeat: no-repeat;
+        background-attachment: fixed
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: .55;
+        background-image:
+          radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 60%), radial-gradient(1px 1px at 28% 72%, #fff, transparent 60%),
+          radial-gradient(1.6px 1.6px at 44% 34%, #fff, transparent 60%), radial-gradient(1px 1px at 63% 12%, #fff, transparent 60%),
+          radial-gradient(1.4px 1.4px at 78% 58%, #fff, transparent 60%), radial-gradient(1px 1px at 90% 28%, #fff, transparent 60%),
+          radial-gradient(1.2px 1.2px at 8% 88%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 55% 90%, #fff, transparent 60%),
+          radial-gradient(1px 1px at 92% 82%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent 60%)
       }
 
       button {
@@ -91,39 +111,47 @@
         min-height: 100vh;
         min-height: 100dvh;
         margin: 0 auto;
-        padding: 0 16px;
-        padding-left: max(16px, env(safe-area-inset-left));
-        padding-right: max(16px, env(safe-area-inset-right));
+        padding: 0 18px;
+        padding-left: max(18px, env(safe-area-inset-left));
+        padding-right: max(18px, env(safe-area-inset-right));
         display: flex;
         flex-direction: column
       }
 
+      /* Cabecera */
       .top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: max(14px, env(safe-area-inset-top)) 0 12px
+        margin: 0 -18px 14px;
+        padding: max(12px, env(safe-area-inset-top)) 18px 12px;
+        background: linear-gradient(180deg, rgb(var(--noche-rgb)/.78), rgb(var(--noche-rgb)/.35));
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--borde)
       }
 
       .brand {
         margin: 0;
-        font: 700 1.05rem/1.1 var(--display);
+        font: 800 1.02rem/1.1 var(--display);
+        letter-spacing: .02em;
         color: var(--ambar);
-        white-space: nowrap
+        white-space: nowrap;
+        text-transform: uppercase
       }
 
       .stars {
         display: flex;
         gap: 6px;
-        margin: 0;
+        margin: 0 0 0 auto;
         padding: 0;
         list-style: none
       }
 
       .stars li {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         color: rgb(255 255 255/.2);
         transition: color .3s, transform .3s
       }
@@ -141,7 +169,7 @@
 
       .stars li.now {
         color: var(--ambar);
-        transform: scale(1.2);
+        transform: scale(1.18);
         filter: drop-shadow(0 0 6px rgb(255 200 87/.7))
       }
 
@@ -154,19 +182,24 @@
 
       .reset {
         flex: none;
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         display: grid;
         place-items: center;
         padding: 0;
-        border: 2px solid rgb(255 255 255/.28);
+        border: 1px solid var(--borde);
         border-radius: 50%;
-        background: transparent;
-        font: 800 1.4rem/1 var(--display)
+        background: var(--glass);
+        font: 800 1.3rem/1 var(--display);
+        transition: background .2s, transform .1s
+      }
+
+      .reset:hover {
+        background: var(--glass-2)
       }
 
       .reset:active {
-        background: rgb(255 255 255/.12)
+        transform: rotate(-90deg) scale(.94)
       }
 
       @media(max-width:440px) {
@@ -175,7 +208,7 @@
         }
 
         .brand {
-          font-size: .95rem
+          font-size: .92rem
         }
 
         .top {
@@ -187,14 +220,14 @@
         }
 
         .stars li {
-          width: 17px;
-          height: 17px
+          width: 16px;
+          height: 16px
         }
 
         .reset {
-          width: 38px;
-          height: 38px;
-          font-size: 1.25rem
+          width: 36px;
+          height: 36px;
+          font-size: 1.15rem
         }
       }
 
@@ -209,21 +242,24 @@
         display: flex;
         flex-direction: column;
         padding-bottom: 24px;
-        animation: entra .35s ease-out
+        animation: entra .4s cubic-bezier(.2, .8, .2, 1)
       }
 
       @keyframes entra {
         from {
           opacity: 0;
-          transform: translateY(8px)
+          transform: translateY(10px)
         }
       }
 
+      /* Tipografía */
       h2 {
-        margin: 4px 0 8px;
-        font: 800 1.85rem/1.1 var(--display);
+        margin: 2px 0 10px;
+        font: 800 1.75rem/1.12 var(--display);
         letter-spacing: -.01em;
-        text-wrap: balance
+        text-wrap: balance;
+        color: #fff;
+        text-shadow: 0 2px 12px rgb(0 0 0/.25)
       }
 
       h2:focus {
@@ -232,43 +268,59 @@
 
       .clue {
         margin: 0 0 16px;
-        font-size: 1.3rem;
-        line-height: 1.5;
-        max-width: 34ch;
-        text-wrap: pretty
+        padding: 16px 18px;
+        font-size: 1.18rem;
+        line-height: 1.55;
+        font-weight: 700;
+        text-wrap: pretty;
+        background: var(--glass);
+        border: 1px solid var(--borde);
+        border-radius: 20px;
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.12)
       }
 
+      /* Botones */
       .cta {
         display: block;
         width: 100%;
-        min-height: 62px;
+        min-height: 60px;
         padding: 0 24px;
         border: 0;
-        border-radius: 999px;
-        background: var(--ambar);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #ffd978, var(--ambar) 45%, var(--ambar-2));
         color: var(--tinta);
-        font: 800 1.35rem/1 var(--display);
-        box-shadow: 0 4px 0 var(--ambar-osc), 0 12px 24px rgb(0 0 0/.35);
-        transition: transform .08s, box-shadow .08s
+        font: 800 1.25rem/1 var(--display);
+        letter-spacing: .01em;
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.55), 0 3px 0 var(--ambar-osc), 0 14px 28px rgb(0 0 0/.35);
+        transition: transform .1s, box-shadow .1s, filter .2s
+      }
+
+      .cta:hover {
+        filter: brightness(1.05)
       }
 
       .cta:active {
         transform: translateY(3px);
-        box-shadow: 0 1px 0 var(--ambar-osc), 0 6px 14px rgb(0 0 0/.35)
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--ambar-osc), 0 6px 14px rgb(0 0 0/.35)
       }
 
       .ghost {
-        min-height: 48px;
+        min-height: 46px;
         padding: 0 18px;
-        border: 2px solid rgb(255 255 255/.28);
-        border-radius: 999px;
-        background: transparent;
-        font-size: 1rem;
-        font-weight: 800
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        background: var(--glass);
+        font-size: .98rem;
+        font-weight: 800;
+        transition: background .2s, transform .1s
+      }
+
+      .ghost:hover {
+        background: var(--glass-2)
       }
 
       .ghost:active {
-        background: rgb(255 255 255/.1)
+        transform: scale(.97)
       }
 
       .tools {
@@ -280,16 +332,29 @@
 
       .hint {
         margin: 0 0 14px;
-        padding: 12px 14px;
+        padding: 12px 16px;
+        border: 1px solid rgb(255 200 87/.35);
         border-left: 4px solid var(--ambar);
-        border-radius: 0 16px 16px 0;
+        border-radius: 14px;
         background: rgb(255 200 87/.12);
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         animation: entra .3s ease-out
       }
 
+      /* Imagen de portada */
       .hero {
-        margin: 0 -16px 18px
+        margin: 0 -18px 18px;
+        position: relative
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 38%;
+        border-radius: 0 0 32px 32px;
+        pointer-events: none;
+        background: linear-gradient(to top, rgb(var(--noche-rgb)/.75), transparent)
       }
 
       .hero img {
@@ -298,31 +363,37 @@
         aspect-ratio: 1/1;
         object-fit: cover;
         border-radius: 0 0 32px 32px;
-        background: var(--panel)
+        background: var(--panel);
+        box-shadow: var(--sombra)
       }
 
       .welcome h2 {
-        font-size: 2.2rem
+        font-size: 2.1rem
       }
 
+      /* Opciones */
       .grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px
+        gap: 14px
       }
 
       .tile {
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: 8px 8px 10px;
+        gap: 10px;
+        padding: 8px 8px 12px;
         border: 0;
         border-radius: 22px;
         background: #fff;
         color: var(--tile-ink);
-        box-shadow: 0 4px 0 rgb(0 0 0/.25);
-        transition: box-shadow .2s, background .2s, opacity .3s, transform .1s
+        box-shadow: 0 1px 0 rgb(255 255 255/.8) inset, 0 10px 22px rgb(0 0 0/.28);
+        transition: box-shadow .2s, background .2s, opacity .3s, transform .15s
+      }
+
+      .tile:hover:not(:disabled) {
+        transform: translateY(-2px)
       }
 
       .tile:active:not(:disabled) {
@@ -334,7 +405,7 @@
         display: grid;
         place-items: center;
         aspect-ratio: 1/1;
-        border-radius: 14px;
+        border-radius: 15px;
         overflow: hidden;
         background: var(--pic);
         font-size: 3.2rem
@@ -349,13 +420,14 @@
       }
 
       .tile .cap {
-        font: 700 1.15rem/1.1 var(--display);
-        text-align: center
+        font: 700 1.08rem/1.1 var(--display);
+        text-align: center;
+        letter-spacing: .01em
       }
 
       .tile.ok {
-        background: #d4f7e5;
-        box-shadow: 0 0 0 4px var(--menta)
+        background: #d9f8e8;
+        box-shadow: 0 0 0 4px var(--menta), 0 10px 22px rgb(0 0 0/.28)
       }
 
       .tile.ok::after {
@@ -370,12 +442,13 @@
         border-radius: 50%;
         background: var(--menta);
         color: #06281b;
-        font: 800 1.2rem/1 var(--display)
+        font: 800 1.2rem/1 var(--display);
+        box-shadow: 0 4px 10px rgb(0 0 0/.25)
       }
 
       .tile.ko {
-        background: #ffdada;
-        box-shadow: 0 0 0 4px #ff6f61;
+        background: #ffe1de;
+        box-shadow: 0 0 0 4px #ff6f61, 0 10px 22px rgb(0 0 0/.28);
         animation: sacude .4s
       }
 
@@ -397,26 +470,28 @@
         min-height: 1.6em;
         margin: 14px 0 0;
         text-align: center;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 800;
         color: var(--coral)
       }
 
+      /* Zona inferior fija */
       .dock {
         position: sticky;
         bottom: 0;
         display: grid;
         gap: 12px;
-        margin: auto -16px 0;
-        padding: 36px 16px max(16px, env(safe-area-inset-bottom));
-        background: linear-gradient(to top, var(--noche) 60%, rgb(var(--noche-rgb)/0));
+        margin: auto -18px 0;
+        padding: 40px 18px max(18px, env(safe-area-inset-bottom));
+        background: linear-gradient(to top, var(--noche) 62%, rgb(var(--noche-rgb)/0));
         text-align: center;
-        animation: sube .35s ease-out
+        animation: sube .4s cubic-bezier(.2, .8, .2, 1)
       }
 
       .dock p {
         margin: 0;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
+        font-weight: 800;
         color: var(--menta)
       }
 
@@ -436,30 +511,33 @@
         min-height: 20px
       }
 
+      /* Palabra secreta */
       .slots {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px;
+        gap: 10px;
         margin: 22px 0
       }
 
       .slot {
-        width: clamp(40px, 12vw, 62px);
-        height: clamp(54px, 17vw, 76px);
+        width: clamp(40px, 12vw, 60px);
+        height: clamp(54px, 17vw, 74px);
         display: grid;
         place-items: center;
-        border: 2px dashed rgb(255 200 87/.55);
+        border: 2px dashed rgb(255 200 87/.5);
         border-radius: 16px;
-        background: rgb(255 255 255/.05);
-        font: 800 2.2rem/1 var(--display);
-        transition: background .2s
+        background: var(--glass);
+        font: 800 2.1rem/1 var(--display);
+        transition: background .2s, transform .2s
       }
 
       .slot.full {
         border: 2px solid var(--ambar);
-        background: var(--ambar);
-        color: var(--tinta)
+        background: linear-gradient(180deg, #ffd978, var(--ambar));
+        color: var(--tinta);
+        box-shadow: 0 8px 18px rgb(0 0 0/.3);
+        transform: translateY(-2px)
       }
 
       .slots.shake {
@@ -470,25 +548,31 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px
+        gap: 12px
       }
 
       .key {
-        width: 64px;
-        height: 64px;
-        border: 2px solid rgb(255 255 255/.22);
+        width: 62px;
+        height: 62px;
+        border: 1px solid var(--borde);
         border-radius: 18px;
-        background: var(--panel);
-        font: 800 1.9rem/1 var(--display);
-        transition: transform .08s, opacity .2s
+        background: linear-gradient(180deg, var(--glass-2), var(--glass));
+        font: 800 1.8rem/1 var(--display);
+        box-shadow: 0 6px 14px rgb(0 0 0/.25);
+        transition: transform .1s, opacity .2s, background .2s
+      }
+
+      .key:hover:not(:disabled) {
+        background: var(--glass-2)
       }
 
       .key:active:not(:disabled) {
-        transform: scale(.94)
+        transform: scale(.93)
       }
 
       .key:disabled {
-        opacity: .22
+        opacity: .2;
+        box-shadow: none
       }
 
       .center {
@@ -512,6 +596,7 @@
         z-index: 10
       }
 
+      /* Pantallas que caben sin scroll (bienvenida y final) */
       body.fit .app {
         height: 100vh;
         height: 100dvh;
@@ -520,7 +605,7 @@
       }
 
       body.fit .top {
-        padding-bottom: 8px
+        margin-bottom: 10px
       }
 
       body.fit main,
@@ -533,7 +618,6 @@
       }
 
       body.fit .hero {
-        position: relative;
         flex: 1 1 0;
         min-height: 110px;
         margin-bottom: 12px
@@ -553,8 +637,9 @@
 
       body.fit .clue {
         margin: 0 0 10px;
-        font-size: clamp(1rem, 2.5vh, 1.2rem);
-        line-height: 1.4
+        padding: 12px 16px;
+        font-size: clamp(.98rem, 2.4vh, 1.12rem);
+        line-height: 1.45
       }
 
       body.fit .tools {
@@ -575,7 +660,8 @@
           margin: 0 0 18px
         }
 
-        .hero img {
+        .hero img,
+        .hero::after {
           border-radius: 32px
         }
 
@@ -610,9 +696,10 @@
     <script>
       /* =====================================================================
    PARÁMETROS DE LA URL (todo se personaliza desde el enlace / QR)
-   ?nombre=Lucía&genero=nina&peluche=Stitch&lugar=en el brasero&palabra=REYES&segundos=30
-   - nombre   : nombre del niño/a
-   - genero   : nina (tema rosa, por defecto) | nino (tema azul)
+   ?nombre=Lucía&tema=rosa&peluche=Stitch&lugar=en el brasero&palabra=REYES&segundos=30
+   - nombre   : nombre del niño o la niña
+   - tema     : rosa (por defecto) | azul
+   - imagenes : nina (carpeta img/, por defecto) | nino (carpeta img-nino/)
    - peluche  : peluche/objeto de la pista de la cama
    - lugar    : dónde están los regalos (frase que continúa "El tesoro está ...")
    - palabra  : palabra secreta final (exactamente 5 letras)
@@ -624,20 +711,18 @@
         return s || def;
       };
       const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-      const esNino = ["nino", "chico", "masculino", "hombre", "m", "o", "boy", "male"].includes(norm(P.get("genero") || P.get("g") || ""));
+      const esAzul = ["azul", "blue"].includes(norm(P.get("tema") || "")) || norm(P.get("genero") || "") === "nino"; /* "genero=nino" se mantiene por compatibilidad con enlaces antiguos */
       let palabra = clean(P.get("palabra"), "REYES", 20).toUpperCase().replace(/[^A-ZÑÁÉÍÓÚÜ]/g, "");
       if (palabra.length !== 5) palabra = "REYES";
       const segs = Math.min(300, Math.max(5, parseInt(P.get("segundos"), 10) || 30));
       const V = {
-        nombre: clean(P.get("nombre"), esNino ? "valiente explorador" : "valiente exploradora", 40),
+        nombre: clean(P.get("nombre"), "valiente", 40),
         peluche: clean(P.get("peluche"), "tu peluche", 40),
-        lugar: clean(P.get("lugar"), "donde los Reyes lo han escondido", 80),
-        explorador: esNino ? "explorador" : "exploradora",
-        un: esNino ? "un" : "una"
+        lugar: clean(P.get("lugar"), "donde los Reyes lo han escondido", 80)
       };
-      if (esNino) document.body.classList.add("nino");
-      document.getElementById("themeColor").content = esNino ? "#0b2a5b" : "#521640";
-      const IMG_DIR = esNino ? "img-nino/" : "img/"; /* si falta una imagen aquí, se usa la de img/ */
+      if (esAzul) document.body.classList.add("azul");
+      document.getElementById("themeColor").content = esAzul ? "#0b2a5b" : "#521640";
+      const IMG_DIR = norm(P.get("imagenes") || "") === "nino" ? "img-nino/" : "img/"; /* si falta una imagen aquí, se usa la de img/ */
       /* ============ CONTENIDO ============ */
       const LUGARES = {
         nevera: {
@@ -680,7 +765,7 @@
         bienvenida: {
           img: "bienvenida.png",
           alt: "Ilustración infantil estilo cuento: los tres Reyes Magos Melchor, Gaspar y Baltasar sobre sus camellos bajo una estrella brillante, con una caja pequeña de carbón dulce en primer plano, colores cálidos y noche azul",
-          texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo {un} gran {explorador} puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
+          texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo alguien muy valiente puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
         },
         pistas: [{
             titulo: "Pista 1: El frío",
@@ -988,7 +1073,7 @@
       const cv = $("#confetti"),
         cx = cv.getContext("2d");
       const calm = matchMedia("(prefers-reduced-motion: reduce)");
-      const COLS = esNino ? ["#ffc857", "#5fb3ff", "#7fd8b5", "#eef6ff", "#9ad0ff"] : ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"];
+      const COLS = esAzul ? ["#ffc857", "#5fb3ff", "#7fd8b5", "#eef6ff", "#9ad0ff"] : ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"];
       let parts = [],
         running = false;
 

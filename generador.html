@@ -7,27 +7,38 @@
     <meta name="theme-color" content="#521640" id="themeColor">
     <title>Generador de enlace y QR · Misión Reyes Magos</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
         --bg: #521640;
+        --bg-rgb: 82 22 64;
         --bg2: #a83a82;
         --card: #7d2a63;
         --field: #3d1030;
-        --line: rgb(255 241 248/.28);
         --txt: #fff1f8;
         --muted: #f3c6dd;
         --acc: #ffc857;
+        --acc-2: #ffb02e;
+        --acc-dark: #b97a0c;
         --acc-ink: #2a1b00;
         --bad: #ffc9b8;
-        --ok: #7fd8b5
+        --ok: #7fd8b5;
+        --glass: rgb(255 255 255/.08);
+        --glass-2: rgb(255 255 255/.14);
+        --line: rgb(255 255 255/.18);
+        --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
+        --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+        color-scheme: dark;
       }
 
-      body.nino {
+      body.azul {
         --bg: #0b2a5b;
+        --bg-rgb: 11 42 91;
         --bg2: #2a7de1;
         --card: #1c4f9c;
         --field: #0f2a52;
-        --line: rgb(238 246 255/.3);
         --txt: #eef6ff;
         --muted: #bcd8f5;
         --bad: #ffd0c0
@@ -40,28 +51,52 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background-color: var(--bg);
-        background-image: radial-gradient(120% 55% at 50% 0%, var(--bg2), var(--bg) 72%);
-        background-repeat: no-repeat;
         color: var(--txt);
-        transition: background-color .3s;
-        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+        font: 600 16px/1.55 var(--body);
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--bg);
+        background-image: radial-gradient(90% 45% at 50% -5%, var(--bg2), transparent 70%), linear-gradient(180deg, rgb(var(--bg-rgb)/0) 55%, rgb(0 0 0/.35));
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        transition: background-color .3s
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: .5;
+        background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 60%), radial-gradient(1px 1px at 28% 72%, #fff, transparent 60%),
+          radial-gradient(1.6px 1.6px at 44% 34%, #fff, transparent 60%), radial-gradient(1px 1px at 63% 12%, #fff, transparent 60%),
+          radial-gradient(1.4px 1.4px at 78% 58%, #fff, transparent 60%), radial-gradient(1px 1px at 90% 28%, #fff, transparent 60%),
+          radial-gradient(1.2px 1.2px at 8% 88%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 55% 90%, #fff, transparent 60%),
+          radial-gradient(1px 1px at 92% 82%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent 60%)
       }
 
       main {
-        max-width: 860px;
+        max-width: 900px;
         margin: 0 auto;
-        padding: 20px 16px 48px
+        padding: 24px 18px 56px
       }
 
       h1 {
-        font-size: 1.6rem;
-        margin: .2em 0
+        margin: .1em 0 .1em;
+        font: 800 1.7rem/1.15 var(--display);
+        letter-spacing: .01em;
+        color: #fff;
+        text-shadow: 0 2px 12px rgb(0 0 0/.25)
+      }
+
+      h1 span {
+        color: var(--acc)
       }
 
       p.sub {
         color: var(--muted);
-        margin: 0 0 20px
+        margin: 0 0 22px;
+        font-weight: 600
       }
 
       .cols {
@@ -78,32 +113,41 @@
       }
 
       .card {
-        background: var(--card);
+        background: linear-gradient(180deg, var(--glass-2), var(--glass));
         border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.14), 0 14px 34px rgb(0 0 0/.28);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px)
       }
 
       label {
         display: block;
-        font-weight: 600;
-        margin: 14px 0 4px
+        font-weight: 800;
+        margin: 16px 0 6px;
+        letter-spacing: .01em
       }
 
       .fixed {
-        margin: 0 0 4px;
+        margin: 0 0 6px;
+        padding: 10px 12px;
         color: var(--muted);
-        font-size: .9rem;
-        word-break: break-all
+        font-size: .88rem;
+        word-break: break-all;
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 12px
       }
 
       .fixed code {
-        color: var(--acc)
+        color: var(--acc);
+        font-weight: 700
       }
 
       small {
         color: var(--muted);
-        font-weight: 400
+        font-weight: 600
       }
 
       input[type=text],
@@ -111,18 +155,27 @@
       input[type=url],
       textarea {
         width: 100%;
-        padding: 11px 12px;
-        border-radius: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
         border: 1px solid var(--line);
         background: var(--field);
         color: var(--txt);
-        font: inherit
+        font: inherit;
+        font-weight: 700;
+        transition: border-color .2s, box-shadow .2s
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+        opacity: .55
       }
 
       input:focus,
       textarea:focus {
-        outline: 2px solid var(--acc);
-        outline-offset: 1px
+        outline: none;
+        border-color: var(--acc);
+        box-shadow: 0 0 0 3px rgb(255 200 87/.28)
       }
 
       .radios {
@@ -133,13 +186,18 @@
       .radios label {
         flex: 1;
         margin: 0;
-        font-weight: 600;
+        font-weight: 800;
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 10px;
+        border-radius: 14px;
+        padding: 12px 10px;
         cursor: pointer;
         text-align: center;
-        background: var(--field)
+        background: var(--field);
+        transition: border-color .2s, box-shadow .2s, transform .1s
+      }
+
+      .radios label:active {
+        transform: scale(.98)
       }
 
       .radios input {
@@ -149,85 +207,135 @@
 
       .radios label:has(input:checked) {
         border-color: var(--acc);
-        outline: 2px solid var(--acc)
+        box-shadow: 0 0 0 3px rgb(255 200 87/.28)
       }
 
-      .radios .g {
-        border-left: 6px solid #ff7fbf
-      }
-
+      .radios .g,
       .radios .b {
-        border-left: 6px solid #3f8cff
+        border-left: 0
+      }
+
+      .dot {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin: 0 4px 0 2px;
+        vertical-align: -2px;
+        border: 2px solid rgb(255 255 255/.7)
+      }
+
+      .dot.rosa {
+        background: linear-gradient(135deg, #ff7fbf, #a83a82)
+      }
+
+      .dot.azul {
+        background: linear-gradient(135deg, #5fb3ff, #1c4f9c)
       }
 
       .check {
         display: flex;
-        gap: 8px;
+        gap: 10px;
         align-items: center;
-        font-weight: 400;
-        margin-top: 14px
+        font-weight: 600;
+        margin-top: 16px
+      }
+
+      .check input {
+        accent-color: var(--acc);
+        width: 18px;
+        height: 18px
       }
 
       button,
       .btn {
         font: inherit;
-        font-weight: 700;
+        font-weight: 800;
         border: 0;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 12px 18px;
         cursor: pointer;
         text-decoration: none;
         display: inline-block;
-        text-align: center
+        text-align: center;
+        transition: transform .1s, filter .2s, background .2s, box-shadow .1s
+      }
+
+      button:disabled {
+        opacity: .4;
+        cursor: not-allowed
       }
 
       .primary {
-        background: var(--acc);
-        color: var(--acc-ink);
         width: 100%;
-        margin-top: 18px;
-        font-size: 1.1rem
+        margin-top: 20px;
+        padding: 15px 18px;
+        font: 800 1.2rem/1 var(--display);
+        letter-spacing: .01em;
+        color: var(--acc-ink);
+        background: linear-gradient(180deg, #ffd978, var(--acc) 45%, var(--acc-2));
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.55), 0 3px 0 var(--acc-dark), 0 14px 28px rgb(0 0 0/.35)
+      }
+
+      .primary:hover {
+        filter: brightness(1.05)
+      }
+
+      .primary:active {
+        transform: translateY(3px);
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--acc-dark), 0 6px 14px rgb(0 0 0/.35)
       }
 
       .sec {
-        background: transparent;
+        background: var(--glass);
         color: var(--txt);
         border: 1px solid var(--line)
+      }
+
+      .sec:hover:not(:disabled) {
+        background: var(--glass-2)
+      }
+
+      .sec:active:not(:disabled) {
+        transform: scale(.97)
       }
 
       .row {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 10px
+        margin-top: 12px
       }
 
       textarea {
         resize: vertical;
-        min-height: 110px;
-        word-break: break-all
+        min-height: 112px;
+        word-break: break-all;
+        line-height: 1.5
       }
 
       #err {
         color: var(--bad);
         min-height: 1.4em;
-        margin: 10px 0 0;
-        font-weight: 600
+        margin: 12px 0 0;
+        font-weight: 800
       }
 
       #msg {
         color: var(--ok);
         min-height: 1.4em;
-        font-weight: 600
+        font-weight: 800;
+        margin: 12px 0 0
       }
 
       .qrbox {
         background: #fff;
-        border-radius: 12px;
-        padding: 10px;
+        border-radius: 18px;
+        padding: 12px;
         display: grid;
         place-items: center;
-        margin-top: 10px
+        margin-top: 8px;
+        box-shadow: 0 10px 24px rgb(0 0 0/.3)
       }
 
       canvas {
@@ -237,9 +345,10 @@
       }
 
       .empty {
-        color: var(--muted);
+        color: #6a6f85;
         text-align: center;
-        padding: 30px 0
+        padding: 34px 0;
+        font-weight: 700
       }
 
       .hist li {
@@ -252,7 +361,7 @@
   </head>
   <body>
     <main>
-      <h1>🔗 Generador de enlace y QR</h1>
+      <h1>🔗 Generador de <span>enlace y QR</span></h1>
       <p class="sub">Rellena los datos, pulsa «Generar» y obtén la URL de la misión y su código QR.</p>
 
       <div class="cols">
@@ -262,10 +371,16 @@
           <label for="nombre" style="margin-top:6px">Nombre *</label>
           <input type="text" id="nombre" maxlength="40" required>
 
-          <label>Género * <small>(define el tema de colores)</small></label>
+          <label>Tema de colores * <small>(elige el que más le guste)</small></label>
           <div class="radios">
-            <label class="g"><input type="radio" name="genero" value="nina" checked> 👧 Niña · rosa</label>
-            <label class="b"><input type="radio" name="genero" value="nino"> 👦 Niño · azul</label>
+            <label class="g"><input type="radio" name="tema" value="rosa" checked> <span class="dot rosa"></span> Rosa</label>
+            <label class="b"><input type="radio" name="tema" value="azul"> <span class="dot azul"></span> Azul</label>
+          </div>
+
+          <label>Ilustraciones * <small>(qué dibujos usa el juego)</small></label>
+          <div class="radios">
+            <label class="g"><input type="radio" name="imagenes" value="nina" checked> 👧 Niña</label>
+            <label class="b"><input type="radio" name="imagenes" value="nino"> 👦 Niño</label>
           </div>
 
           <label for="lugar">Dónde está el tesoro * <small>(«¡El tesoro está …!»)</small></label>
@@ -313,11 +428,11 @@
       const BASE_URL = "https://joserra39.github.io/juego_reyes_magos/index.html";
       /* Tema según género (mismos tonos que index.html) */
       function aplicarTema() {
-        const nino = document.querySelector('input[name="genero"]:checked').value === "nino";
-        document.body.classList.toggle("nino", nino);
-        $("#themeColor").content = nino ? "#0b2a5b" : "#521640";
+        const azul = document.querySelector('input[name="tema"]:checked').value === "azul";
+        document.body.classList.toggle("azul", azul);
+        $("#themeColor").content = azul ? "#0b2a5b" : "#521640";
       }
-      document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener("change", aplicarTema));
+      document.querySelectorAll('input[name="tema"]').forEach(r => r.addEventListener("change", aplicarTema));
       aplicarTema();
       const val = id => $("#" + id).value.trim();
       const setMsg = (t, bad) => {
@@ -353,7 +468,8 @@
         }
         const p = new URLSearchParams();
         p.set("nombre", nombre);
-        p.set("genero", document.querySelector('input[name="genero"]:checked').value);
+        p.set("tema", document.querySelector('input[name="tema"]:checked').value);
+        if (document.querySelector('input[name="imagenes"]:checked').value === "nino") p.set("imagenes", "nino");
         if (val("peluche")) p.set("peluche", val("peluche"));
         p.set("lugar", val("lugar"));
         if (palabra) p.set("palabra", palabra);
