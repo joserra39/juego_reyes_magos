@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#521640" id="themeColor">
+    <title>Generador de enlace y QR · Misión Reyes Magos</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    <style>
+      :root {
+        --bg: #521640;
+        --bg2: #a83a82;
+        --card: #7d2a63;
+        --field: #3d1030;
+        --line: rgb(255 241 248/.28);
+        --txt: #fff1f8;
+        --muted: #f3c6dd;
+        --acc: #ffc857;
+        --acc-ink: #2a1b00;
+        --bad: #ffc9b8;
+        --ok: #7fd8b5
+      }
+
+      body.nino {
+        --bg: #0b2a5b;
+        --bg2: #2a7de1;
+        --card: #1c4f9c;
+        --field: #0f2a52;
+        --line: rgb(238 246 255/.3);
+        --txt: #eef6ff;
+        --muted: #bcd8f5;
+        --bad: #ffd0c0
+      }
+
+      * {
+        box-sizing: border-box
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image: radial-gradient(120% 55% at 50% 0%, var(--bg2), var(--bg) 72%);
+        background-repeat: no-repeat;
+        color: var(--txt);
+        transition: background-color .3s;
+        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 20px 16px 48px
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        margin: .2em 0
+      }
+
+      p.sub {
+        color: var(--muted);
+        margin: 0 0 20px
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px
+      }
+
+      @media(min-width:760px) {
+        .cols {
+          grid-template-columns: 1fr 1fr;
+          align-items: start
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 14px 0 4px
+      }
+
+      .fixed {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: .9rem;
+        word-break: break-all
+      }
+
+      .fixed code {
+        color: var(--acc)
+      }
+
+      small {
+        color: var(--muted);
+        font-weight: 400
+      }
+
+      input[type=text],
+      input[type=number],
+      input[type=url],
+      textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--field);
+        color: var(--txt);
+        font: inherit
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 2px solid var(--acc);
+        outline-offset: 1px
+      }
+
+      .radios {
+        display: flex;
+        gap: 10px
+      }
+
+      .radios label {
+        flex: 1;
+        margin: 0;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        text-align: center;
+        background: var(--field)
+      }
+
+      .radios input {
+        position: absolute;
+        opacity: 0
+      }
+
+      .radios label:has(input:checked) {
+        border-color: var(--acc);
+        outline: 2px solid var(--acc)
+      }
+
+      .radios .g {
+        border-left: 6px solid #ff7fbf
+      }
+
+      .radios .b {
+        border-left: 6px solid #3f8cff
+      }
+
+      .check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 400;
+        margin-top: 14px
+      }
+
+      button,
+      .btn {
+        font: inherit;
+        font-weight: 700;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center
+      }
+
+      .primary {
+        background: var(--acc);
+        color: var(--acc-ink);
+        width: 100%;
+        margin-top: 18px;
+        font-size: 1.1rem
+      }
+
+      .sec {
+        background: transparent;
+        color: var(--txt);
+        border: 1px solid var(--line)
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+        word-break: break-all
+      }
+
+      #err {
+        color: var(--bad);
+        min-height: 1.4em;
+        margin: 10px 0 0;
+        font-weight: 600
+      }
+
+      #msg {
+        color: var(--ok);
+        min-height: 1.4em;
+        font-weight: 600
+      }
+
+      .qrbox {
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px;
+        display: grid;
+        place-items: center;
+        margin-top: 10px
+      }
+
+      canvas {
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated
+      }
+
+      .empty {
+        color: var(--muted);
+        text-align: center;
+        padding: 30px 0
+      }
+
+      .hist li {
+        margin: 4px 0;
+        word-break: break-all;
+        font-size: .9rem;
+        color: var(--muted)
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🔗 Generador de enlace y QR</h1>
+      <p class="sub">Rellena los datos, pulsa «Generar» y obtén la URL de la misión y su código QR.</p>
+
+      <div class="cols">
+        <form class="card" id="f" autocomplete="off" novalidate>
+          <p class="fixed">🌐 Juego: <code>https://joserra39.github.io/juego_reyes_magos/index.html</code></p>
+
+          <label for="nombre" style="margin-top:6px">Nombre *</label>
+          <input type="text" id="nombre" maxlength="40" required>
+
+          <label>Género * <small>(define el tema de colores)</small></label>
+          <div class="radios">
+            <label class="g"><input type="radio" name="genero" value="nina" checked> 👧 Niña · rosa</label>
+            <label class="b"><input type="radio" name="genero" value="nino"> 👦 Niño · azul</label>
+          </div>
+
+          <label for="lugar">Dónde está el tesoro * <small>(«¡El tesoro está …!»)</small></label>
+          <input type="text" id="lugar" maxlength="80" required>
+
+          <label for="peluche">Peluche <small>(opcional)</small></label>
+          <input type="text" id="peluche" maxlength="40">
+
+          <label for="palabra">Palabra secreta <small>(opcional · exactamente 5 letras)</small></label>
+          <input type="text" id="palabra" maxlength="5" placeholder="REYES" style="text-transform:uppercase">
+
+          <label for="segundos">Segundos hasta la pista extra <small>(opcional · 5 a 300)</small></label>
+          <input type="number" id="segundos" min="5" max="300" inputmode="numeric" placeholder="30">
+
+          <label class="check"><input type="checkbox" id="rotular" checked> Mostrar el nombre bajo el QR al descargarlo</label>
+
+          <button class="primary" type="submit">✨ Generar URL y QR</button>
+          <p id="err" role="alert"></p>
+        </form>
+
+        <section class="card" aria-live="polite">
+          <label for="out">URL generada</label>
+          <textarea id="out" readonly placeholder="Aquí aparecerá la URL…"></textarea>
+          <div class="row">
+            <button class="sec" id="copy" type="button" disabled>📋 Copiar URL</button>
+            <a class="btn sec" id="open" href="#" target="_blank" rel="noopener" hidden>↗️ Probar enlace</a>
+          </div>
+          <p id="msg"></p>
+
+          <label>Código QR</label>
+          <div class="qrbox" id="qrbox">
+            <div class="empty" id="empty">El QR aparecerá aquí</div><canvas id="qr" hidden></canvas>
+          </div>
+          <div class="row">
+            <button class="sec" id="dl" type="button" disabled>⬇️ Descargar PNG</button>
+            <button class="sec" id="print" type="button" disabled>🖨️ Imprimir</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script>
+      const $ = s => document.querySelector(s);
+      const BASE_URL = "https://joserra39.github.io/juego_reyes_magos/index.html";
+      /* Tema según género (mismos tonos que index.html) */
+      function aplicarTema() {
+        const nino = document.querySelector('input[name="genero"]:checked').value === "nino";
+        document.body.classList.toggle("nino", nino);
+        $("#themeColor").content = nino ? "#0b2a5b" : "#521640";
+      }
+      document.querySelectorAll('input[name="genero"]').forEach(r => r.addEventListener("change", aplicarTema));
+      aplicarTema();
+      const val = id => $("#" + id).value.trim();
+      const setMsg = (t, bad) => {
+        $("#msg").textContent = bad ? "" : t;
+      };
+
+      function buildUrl() {
+        const err = $("#err");
+        err.textContent = "";
+        const url = new URL(BASE_URL);
+        const nombre = val("nombre");
+        if (!nombre) {
+          err.textContent = "El nombre es obligatorio.";
+          $("#nombre").focus();
+          return null;
+        }
+        if (!val("lugar")) {
+          err.textContent = "Indica dónde está el tesoro.";
+          $("#lugar").focus();
+          return null;
+        }
+        const palabra = val("palabra").toUpperCase();
+        if (palabra && !/^[A-ZÑÁÉÍÓÚÜ]{5}$/.test(palabra)) {
+          err.textContent = "La palabra secreta debe tener exactamente 5 letras, sin espacios ni números.";
+          $("#palabra").focus();
+          return null;
+        }
+        const seg = val("segundos");
+        if (seg && !(Number.isInteger(+seg) && +seg >= 5 && +seg <= 300)) {
+          err.textContent = "Los segundos deben ser un número entre 5 y 300.";
+          $("#segundos").focus();
+          return null;
+        }
+        const p = new URLSearchParams();
+        p.set("nombre", nombre);
+        p.set("genero", document.querySelector('input[name="genero"]:checked').value);
+        if (val("peluche")) p.set("peluche", val("peluche"));
+        p.set("lugar", val("lugar"));
+        if (palabra) p.set("palabra", palabra);
+        if (seg) p.set("segundos", seg);
+        return url.href + "?" + p.toString().replace(/\+/g, "%20");
+      }
+      const cv = $("#qr");
+
+      function drawQR(text, label) {
+        if (typeof qrcode === "undefined") throw new Error("No se pudo cargar la librería de QR. Comprueba tu conexión a Internet.");
+        const qr = qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        const n = qr.getModuleCount(),
+          cell = 10,
+          quiet = 4;
+        const side = (n + quiet * 2) * cell;
+        const cap = label ? 70 : 0;
+        cv.width = side;
+        cv.height = side + cap;
+        const cx = cv.getContext("2d");
+        cx.fillStyle = "#fff";
+        cx.fillRect(0, 0, cv.width, cv.height);
+        cx.fillStyle = "#000";
+        for (let r = 0; r < n; r++)
+          for (let c = 0; c < n; c++)
+            if (qr.isDark(r, c)) cx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+        if (label) {
+          cx.fillStyle = "#000";
+          cx.textAlign = "center";
+          cx.textBaseline = "middle";
+          let fs = 36;
+          cx.font = `700 ${fs}px system-ui,sans-serif`;
+          while (cx.measureText(label).width > side - 40 && fs > 14) {
+            fs -= 2;
+            cx.font = `700 ${fs}px system-ui,sans-serif`;
+          }
+          cx.fillText(label, side / 2, side + cap / 2 - 6);
+        }
+      }
+      let lastName = "";
+      $("#f").addEventListener("submit", e => {
+        e.preventDefault();
+        const url = buildUrl();
+        if (!url) return;
+        $("#out").value = url;
+        const a = $("#open");
+        a.href = url;
+        a.hidden = false;
+        lastName = val("nombre");
+        try {
+          drawQR(url, $("#rotular").checked ? lastName : "");
+          cv.hidden = false;
+          $("#empty").hidden = true;
+          ["copy", "dl", "print"].forEach(id => $("#" + id).disabled = false);
+          setMsg(url.length > 300 ? "URL generada (es larga: el QR será denso, pruébalo bien al escanear)." : "✅ URL y QR generados.");
+        } catch (ex) {
+          $("#err").textContent = ex.message;
+        }
+      });
+      $("#rotular").addEventListener("change", () => {
+        if (!cv.hidden && $("#out").value) drawQR($("#out").value, $("#rotular").checked ? lastName : "");
+      });
+      $("#copy").onclick = async () => {
+        const t = $("#out").value;
+        try {
+          await navigator.clipboard.writeText(t);
+        } catch (e) {
+          $("#out").select();
+          document.execCommand("copy");
+        }
+        setMsg("📋 URL copiada al portapapeles.");
+      };
+      $("#dl").onclick = () => {
+        const safe = lastName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "_").toLowerCase() || "reyes";
+        const a = document.createElement("a");
+        a.href = cv.toDataURL("image/png");
+        a.download = "qr_reyes_" + safe + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      $("#print").onclick = () => {
+        const w = window.open("", "_blank");
+        if (!w) {
+          $("#err").textContent = "El navegador bloqueó la ventana de impresión.";
+          return;
+        }
+        w.document.write(`<!doctype html><title>QR</title><body style="margin:0;display:grid;place-items:center;min-height:100vh"><img src="${cv.toDataURL("image/png")}" style="width:6cm"><script>onload=()=>{print()}<\/script>`);
+        w.document.close();
+      };
+    </script>
+  </body>
+</html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#521640">
+    <meta name="theme-color" content="#521640" id="themeColor">
     <meta name="color-scheme" content="dark">
     <meta name="robots" content="noindex, nofollow">
     <title>La Misión de los Reyes Magos</title>
@@ -13,8 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
-        /* Paleta rosa: ciruela de fondo, rosa frambuesa arriba y dorado de lámpara como acento */
+        /* Tema niña (rosa) por defecto */
         --noche: #521640;
+        --noche-rgb: 82 22 64;
         --noche-2: #a83a82;
         --panel: #7d2a63;
         --escarcha: #fff1f8;
@@ -24,25 +25,38 @@
         --tinta: #2a1b00;
         --menta: #7fd8b5;
         --coral: #ffc9b8;
-
+        --pic: #ffe3f0;
+        --tile-ink: #3d1030;
         --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
         --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
-
         color-scheme: dark;
+      }
+
+      /* Tema niño (azul) */
+      body.nino {
+        --noche: #0b2a5b;
+        --noche-rgb: 11 42 91;
+        --noche-2: #2a7de1;
+        --panel: #1c4f9c;
+        --escarcha: #eef6ff;
+        --apagado: #bcd8f5;
+        --coral: #ffd0c0;
+        --pic: #dcecff;
+        --tile-ink: #0f2a52;
       }
 
       *,
       *::before,
       *::after {
-        box-sizing: border-box;
+        box-sizing: border-box
       }
 
       [hidden] {
-        display: none !important;
+        display: none !important
       }
 
       html {
-        -webkit-text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%
       }
 
       body {
@@ -56,31 +70,21 @@
         font-family: var(--body);
         font-weight: 700;
         line-height: 1.5;
-        -webkit-tap-highlight-color: transparent;
+        -webkit-tap-highlight-color: transparent
       }
 
       button {
         font: inherit;
         color: inherit;
         cursor: pointer;
-        touch-action: manipulation;
+        touch-action: manipulation
       }
 
       :focus-visible {
         outline: 3px solid var(--ambar);
-        outline-offset: 3px;
+        outline-offset: 3px
       }
 
-      .sr {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-
-      /* ---------- Estructura ---------- */
       .app {
         width: 100%;
         max-width: 480px;
@@ -91,7 +95,7 @@
         padding-left: max(16px, env(safe-area-inset-left));
         padding-right: max(16px, env(safe-area-inset-right));
         display: flex;
-        flex-direction: column;
+        flex-direction: column
       }
 
       .top {
@@ -99,14 +103,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: max(14px, env(safe-area-inset-top)) 0 12px;
+        padding: max(14px, env(safe-area-inset-top)) 0 12px
       }
 
       .brand {
         margin: 0;
         font: 700 1.05rem/1.1 var(--display);
         color: var(--ambar);
-        white-space: nowrap;
+        white-space: nowrap
       }
 
       .stars {
@@ -114,44 +118,44 @@
         gap: 6px;
         margin: 0;
         padding: 0;
-        list-style: none;
+        list-style: none
       }
 
       .stars li {
         width: 22px;
         height: 22px;
-        color: rgba(255, 241, 248, .2);
-        transition: color .3s, transform .3s;
+        color: rgb(255 255 255/.2);
+        transition: color .3s, transform .3s
       }
 
       .stars svg {
         display: block;
         width: 100%;
         height: 100%;
-        fill: currentColor;
+        fill: currentColor
       }
 
       .stars li.done {
-        color: var(--ambar);
+        color: var(--ambar)
       }
 
       .stars li.now {
         color: var(--ambar);
         transform: scale(1.2);
-        filter: drop-shadow(0 0 6px rgba(255, 200, 87, .7));
+        filter: drop-shadow(0 0 6px rgb(255 200 87/.7))
       }
 
       .stars li.now svg {
         fill: none;
         stroke: currentColor;
         stroke-width: 2;
-        stroke-linejoin: round;
+        stroke-linejoin: round
       }
 
       main {
         flex: 1;
         display: flex;
-        flex-direction: column;
+        flex-direction: column
       }
 
       .screen {
@@ -159,26 +163,25 @@
         display: flex;
         flex-direction: column;
         padding-bottom: 24px;
-        animation: entra .35s ease-out;
+        animation: entra .35s ease-out
       }
 
       @keyframes entra {
         from {
           opacity: 0;
-          transform: translateY(8px);
+          transform: translateY(8px)
         }
       }
 
-      /* ---------- Tipografía ---------- */
       h2 {
         margin: 4px 0 8px;
         font: 800 1.85rem/1.1 var(--display);
         letter-spacing: -.01em;
-        text-wrap: balance;
+        text-wrap: balance
       }
 
       h2:focus {
-        outline: none;
+        outline: none
       }
 
       .clue {
@@ -186,10 +189,9 @@
         font-size: 1.3rem;
         line-height: 1.5;
         max-width: 34ch;
-        text-wrap: pretty;
+        text-wrap: pretty
       }
 
-      /* ---------- Botones ---------- */
       .cta {
         display: block;
         width: 100%;
@@ -200,34 +202,34 @@
         background: var(--ambar);
         color: var(--tinta);
         font: 800 1.35rem/1 var(--display);
-        box-shadow: 0 4px 0 var(--ambar-osc), 0 12px 24px rgba(0, 0, 0, .35);
-        transition: transform .08s, box-shadow .08s;
+        box-shadow: 0 4px 0 var(--ambar-osc), 0 12px 24px rgb(0 0 0/.35);
+        transition: transform .08s, box-shadow .08s
       }
 
       .cta:active {
         transform: translateY(3px);
-        box-shadow: 0 1px 0 var(--ambar-osc), 0 6px 14px rgba(0, 0, 0, .35);
+        box-shadow: 0 1px 0 var(--ambar-osc), 0 6px 14px rgb(0 0 0/.35)
       }
 
       .ghost {
         min-height: 48px;
         padding: 0 18px;
-        border: 2px solid rgba(255, 241, 248, .28);
+        border: 2px solid rgb(255 255 255/.28);
         border-radius: 999px;
         background: transparent;
         font-size: 1rem;
-        font-weight: 800;
+        font-weight: 800
       }
 
       .ghost:active {
-        background: rgba(255, 241, 248, .1);
+        background: rgb(255 255 255/.1)
       }
 
       .tools {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 14px;
+        margin-bottom: 14px
       }
 
       .hint {
@@ -235,34 +237,32 @@
         padding: 12px 14px;
         border-left: 4px solid var(--ambar);
         border-radius: 0 16px 16px 0;
-        background: rgba(255, 200, 87, .12);
+        background: rgb(255 200 87/.12);
         font-size: 1.05rem;
-        animation: entra .3s ease-out;
+        animation: entra .3s ease-out
       }
 
-      /* ---------- Bienvenida / final ---------- */
       .hero {
-        margin: 0 -16px 18px;
+        margin: 0 -16px 18px
       }
 
       .hero img {
         display: block;
         width: 100%;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 1/1;
         object-fit: cover;
         border-radius: 0 0 32px 32px;
-        background: var(--panel);
+        background: var(--panel)
       }
 
       .welcome h2 {
-        font-size: 2.2rem;
+        font-size: 2.2rem
       }
 
-      /* ---------- Opciones ---------- */
       .grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 12px
       }
 
       .tile {
@@ -274,24 +274,24 @@
         border: 0;
         border-radius: 22px;
         background: #fff;
-        color: #3d1030;
-        box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
-        transition: box-shadow .2s, background .2s, opacity .3s, transform .1s;
+        color: var(--tile-ink);
+        box-shadow: 0 4px 0 rgb(0 0 0/.25);
+        transition: box-shadow .2s, background .2s, opacity .3s, transform .1s
       }
 
       .tile:active:not(:disabled) {
-        transform: scale(.97);
+        transform: scale(.97)
       }
 
       .tile .pic {
         position: relative;
         display: grid;
         place-items: center;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 1/1;
         border-radius: 14px;
         overflow: hidden;
-        background: #ffe3f0;
-        font-size: 3.2rem;
+        background: var(--pic);
+        font-size: 3.2rem
       }
 
       .tile img {
@@ -299,17 +299,17 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: cover
       }
 
       .tile .cap {
         font: 700 1.15rem/1.1 var(--display);
-        text-align: center;
+        text-align: center
       }
 
       .tile.ok {
         background: #d4f7e5;
-        box-shadow: 0 0 0 4px var(--menta);
+        box-shadow: 0 0 0 4px var(--menta)
       }
 
       .tile.ok::after {
@@ -324,26 +324,26 @@
         border-radius: 50%;
         background: var(--menta);
         color: #06281b;
-        font: 800 1.2rem/1 var(--display);
+        font: 800 1.2rem/1 var(--display)
       }
 
       .tile.ko {
         background: #ffdada;
         box-shadow: 0 0 0 4px #ff6f61;
-        animation: sacude .4s;
+        animation: sacude .4s
       }
 
       .tile.dim {
-        opacity: .38;
+        opacity: .38
       }
 
       @keyframes sacude {
         25% {
-          transform: translateX(-7px);
+          transform: translateX(-7px)
         }
 
         75% {
-          transform: translateX(7px);
+          transform: translateX(7px)
         }
       }
 
@@ -353,10 +353,9 @@
         text-align: center;
         font-size: 1.15rem;
         font-weight: 800;
-        color: var(--coral);
+        color: var(--coral)
       }
 
-      /* ---------- Barra inferior ---------- */
       .dock {
         position: sticky;
         bottom: 0;
@@ -364,99 +363,98 @@
         gap: 12px;
         margin: auto -16px 0;
         padding: 36px 16px max(16px, env(safe-area-inset-bottom));
-        background: linear-gradient(to top, var(--noche) 60%, rgba(82, 22, 64, 0));
+        background: linear-gradient(to top, var(--noche) 60%, rgb(var(--noche-rgb)/0));
         text-align: center;
-        animation: sube .35s ease-out;
+        animation: sube .35s ease-out
       }
 
       .dock p {
         margin: 0;
         font-size: 1.15rem;
-        color: var(--menta);
+        color: var(--menta)
       }
 
       .dock .ghost {
-        justify-self: center;
+        justify-self: center
       }
 
       @keyframes sube {
         from {
           opacity: 0;
-          transform: translateY(24px);
+          transform: translateY(24px)
         }
       }
 
       .spacer {
         flex: 1;
-        min-height: 20px;
+        min-height: 20px
       }
 
-      /* ---------- Palabra secreta ---------- */
       .slots {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
-        margin: 22px 0;
+        margin: 22px 0
       }
 
       .slot {
-        width: clamp(46px, 15vw, 62px);
-        height: clamp(58px, 19vw, 76px);
+        width: clamp(40px, 12vw, 62px);
+        height: clamp(54px, 17vw, 76px);
         display: grid;
         place-items: center;
-        border: 2px dashed rgba(255, 200, 87, .55);
+        border: 2px dashed rgb(255 200 87/.55);
         border-radius: 16px;
-        background: rgba(255, 255, 255, .05);
+        background: rgb(255 255 255/.05);
         font: 800 2.2rem/1 var(--display);
-        transition: background .2s;
+        transition: background .2s
       }
 
       .slot.full {
         border: 2px solid var(--ambar);
         background: var(--ambar);
-        color: var(--tinta);
+        color: var(--tinta)
       }
 
       .slots.shake {
-        animation: sacude .4s;
+        animation: sacude .4s
       }
 
       .keys {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: 10px
       }
 
       .key {
         width: 64px;
         height: 64px;
-        border: 2px solid rgba(255, 241, 248, .22);
+        border: 2px solid rgb(255 255 255/.22);
         border-radius: 18px;
         background: var(--panel);
         font: 800 1.9rem/1 var(--display);
-        transition: transform .08s, opacity .2s;
+        transition: transform .08s, opacity .2s
       }
 
       .key:active:not(:disabled) {
-        transform: scale(.94);
+        transform: scale(.94)
       }
 
       .key:disabled {
-        opacity: .22;
+        opacity: .22
       }
 
       .center {
-        text-align: center;
+        text-align: center
       }
 
       .center .clue {
-        margin-inline: auto;
+        margin-inline: auto
       }
 
       .center .tools {
-        justify-content: center;
+        justify-content: center
       }
 
       canvas {
@@ -465,89 +463,88 @@
         width: 100%;
         height: 100%;
         pointer-events: none;
-        z-index: 10;
+        z-index: 10
       }
 
-      /* ---------- Pantallas que caben sin scroll (bienvenida y final) ---------- */
       body.fit .app {
         height: 100vh;
         height: 100dvh;
         min-height: 0;
-        overflow: hidden;
+        overflow: hidden
       }
 
       body.fit .top {
-        padding-bottom: 8px;
+        padding-bottom: 8px
       }
 
       body.fit main,
       body.fit .screen {
-        min-height: 0;
+        min-height: 0
       }
 
       body.fit .screen {
-        padding-bottom: 0;
+        padding-bottom: 0
       }
 
       body.fit .hero {
         position: relative;
         flex: 1 1 0;
         min-height: 110px;
-        margin-bottom: 12px;
+        margin-bottom: 12px
       }
 
       body.fit .hero img {
         position: absolute;
         inset: 0;
         height: 100%;
-        aspect-ratio: auto;
+        aspect-ratio: auto
       }
 
       body.fit h2 {
         margin: 0 0 6px;
-        font-size: clamp(1.5rem, 4vh, 2rem);
+        font-size: clamp(1.5rem, 4vh, 2rem)
       }
 
       body.fit .clue {
         margin: 0 0 10px;
         font-size: clamp(1rem, 2.5vh, 1.2rem);
-        line-height: 1.4;
+        line-height: 1.4
       }
 
       body.fit .tools {
-        margin-bottom: 4px;
+        margin-bottom: 4px
       }
 
       body.fit .spacer {
-        display: none;
+        display: none
       }
 
       body.fit .dock {
         margin-top: 0;
-        padding-top: 12px;
+        padding-top: 12px
       }
 
-      @media (min-width: 520px) {
+      @media(min-width:520px) {
         .hero {
-          margin: 0 0 18px;
+          margin: 0 0 18px
         }
 
         .hero img {
-          border-radius: 32px;
+          border-radius: 32px
         }
 
         body.fit .hero {
-          margin-bottom: 12px;
+          margin-bottom: 12px
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
+      @media(prefers-reduced-motion:reduce) {
 
         *,
         *::before,
         *::after {
           animation: none !important;
-          transition: none !important;
+          transition: none !important
         }
       }
     </style>
@@ -564,213 +561,128 @@
     <noscript>Esta aventura necesita JavaScript activado para funcionar.</noscript>
 
     <script>
-      /* ============ CONFIGURACIÓN (edita aquí) ============ */
-      const CONFIG = {
-        nombre: "Dahlia",
-        peluche: "Stich",
-        palabraSecreta: "REYES",
-        segundosPistaExtra: 30,
-        lugarFinal: "en el brasero",
+      /* =====================================================================
+   PARÁMETROS DE LA URL (todo se personaliza desde el enlace / QR)
+   ?nombre=Lucía&genero=nina&peluche=Stitch&lugar=en el brasero&palabra=REYES&segundos=30
+   - nombre   : nombre del niño/a
+   - genero   : nina (tema rosa, por defecto) | nino (tema azul)
+   - peluche  : peluche/objeto de la pista de la cama
+   - lugar    : dónde están los regalos (frase que continúa "El tesoro está ...")
+   - palabra  : palabra secreta final (exactamente 5 letras)
+   - segundos : segundos hasta que aparece la pista extra (5-300)
+   ===================================================================== */
+      const P = new URLSearchParams(location.search);
+      const clean = (v, def, max) => {
+        const s = (v == null ? "" : String(v)).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+        return s || def;
+      };
+      const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+      const esNino = ["nino", "chico", "masculino", "hombre", "m", "o", "boy", "male"].includes(norm(P.get("genero") || P.get("g") || ""));
+      let palabra = clean(P.get("palabra"), "REYES", 20).toUpperCase().replace(/[^A-ZÑÁÉÍÓÚÜ]/g, "");
+      if (palabra.length !== 5) palabra = "REYES";
+      const segs = Math.min(300, Math.max(5, parseInt(P.get("segundos"), 10) || 30));
+      const V = {
+        nombre: clean(P.get("nombre"), esNino ? "valiente explorador" : "valiente exploradora", 40),
+        peluche: clean(P.get("peluche"), "tu peluche", 40),
+        lugar: clean(P.get("lugar"), "donde los Reyes lo han escondido", 80),
+        explorador: esNino ? "explorador" : "exploradora",
+        un: esNino ? "un" : "una"
+      };
+      if (esNino) document.body.classList.add("nino");
+      document.getElementById("themeColor").content = esNino ? "#0b2a5b" : "#521640";
+      const IMG_DIR = esNino ? "img-nino/" : "img/"; /* si falta una imagen aquí, se usa la de img/ */
+      /* ============ CONTENIDO ============ */
+      const LUGARES = {
+        nevera: {
+          label: "Nevera",
+          emoji: "🧊",
+          alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
+        },
+        cama: {
+          label: "Cama",
+          emoji: "🛏️",
+          alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
+        },
+        bano: {
+          label: "Baño",
+          emoji: "🛁",
+          alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
+        },
+        zapatos: {
+          label: "Zapatos",
+          emoji: "👟",
+          alt: "Ilustración infantil de un par de zapatos infantiles junto a una puerta, estilo cuento colorido"
+        },
+        sofa: {
+          label: "Sofá",
+          emoji: "🛋️",
+          alt: "Ilustración infantil de un sofá cómodo de salón con cojines de colores, estilo cuento"
+        },
+        cocina: {
+          label: "Cocina",
+          emoji: "🍳",
+          alt: "Ilustración infantil de una cocina alegre con olla humeante y sartén, estilo cuento colorido"
+        },
+        arbol: {
+          label: "Árbol",
+          emoji: "🎄",
+          alt: "Ilustración infantil de un árbol de Navidad verde con luces, bolas de colores y estrella dorada, estilo cuento"
+        }
+      };
+      const CONTENT = {
         bienvenida: {
-          img: "img/bienvenida.png",
+          img: "bienvenida.png",
           alt: "Ilustración infantil estilo cuento: los tres Reyes Magos Melchor, Gaspar y Baltasar sobre sus camellos bajo una estrella brillante, con una caja pequeña de carbón dulce en primer plano, colores cálidos y noche azul",
-          texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo una gran exploradora puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
+          texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo {un} gran {explorador} puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
         },
         pistas: [{
             titulo: "Pista 1: El frío",
             texto: "Soy un armario que siempre tiene frío y guardo la leche y el yogur. ¿Dónde estoy?",
             extra: "Si me abres, se enciende una lucecita.",
             correcta: "nevera",
-            letra: "R",
-            opciones: [{
-                id: "nevera",
-                label: "Nevera",
-                emoji: "🧊",
-                img: "img/nevera.png",
-                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
-              },
-              {
-                id: "cama",
-                label: "Cama",
-                emoji: "🛏️",
-                img: "img/cama.png",
-                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
-              },
-              {
-                id: "bano",
-                label: "Baño",
-                emoji: "🛁",
-                img: "img/bano.png",
-                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
-              },
-              {
-                id: "zapatos",
-                label: "Zapatos",
-                emoji: "👟",
-                img: "img/zapatos.png",
-                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
-              }
-            ]
+            opciones: ["nevera", "cama", "bano", "zapatos"]
           },
           {
             titulo: "Pista 2: El sueño",
             texto: "Por la noche vas a mí y con {peluche} duermes feliz. Mira bajo mi almohada.",
             extra: "Soy blandita y estoy en tu habitación.",
             correcta: "cama",
-            letra: "E",
-            opciones: [{
-                id: "sofa",
-                label: "Sofá",
-                emoji: "🛋️",
-                img: "img/sofa.png",
-                alt: "Ilustración infantil de un sofá cómodo de salón con cojines de colores, estilo cuento"
-              },
-              {
-                id: "cama",
-                label: "Cama",
-                emoji: "🛏️",
-                img: "img/cama.png",
-                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
-              },
-              {
-                id: "cocina",
-                label: "Cocina",
-                emoji: "🍳",
-                img: "img/cocina.png",
-                alt: "Ilustración infantil de una cocina alegre con olla humeante y sartén, estilo cuento colorido"
-              },
-              {
-                id: "bano",
-                label: "Baño",
-                emoji: "🛁",
-                img: "img/bano.png",
-                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
-              }
-            ]
+            opciones: ["sofa", "cama", "cocina", "bano"]
           },
           {
             titulo: "Pista 3: El lavabo",
             texto: "Con agua y jabón me usas y los dientes te dejo como lunas. ¿Dónde guardas tu cepillo?",
             extra: "Aquí te lavas las manos antes de comer.",
             correcta: "bano",
-            letra: "Y",
-            opciones: [{
-                id: "bano",
-                label: "Baño",
-                emoji: "🛁",
-                img: "img/bano.png",
-                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
-              },
-              {
-                id: "nevera",
-                label: "Nevera",
-                emoji: "🧊",
-                img: "img/nevera.png",
-                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
-              },
-              {
-                id: "arbol",
-                label: "Árbol",
-                emoji: "🎄",
-                img: "img/arbol.png",
-                alt: "Ilustración infantil de un árbol de Navidad verde con luces, bolas de colores y estrella dorada, estilo cuento"
-              },
-              {
-                id: "zapatos",
-                label: "Zapatos",
-                emoji: "👟",
-                img: "img/zapatos.png",
-                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
-              }
-            ]
+            opciones: ["bano", "nevera", "arbol", "zapatos"]
           },
           {
             titulo: "Pista 4: Los zapatos",
             texto: "Siempre en pareja, junto a la puerta, esperando para salir a la calle.",
             extra: "Te los pones antes de salir de casa.",
             correcta: "zapatos",
-            letra: "E",
-            opciones: [{
-                id: "cama",
-                label: "Cama",
-                emoji: "🛏️",
-                img: "img/cama.png",
-                alt: "Ilustración infantil de una cama con edredón de estrellas y un osito de peluche sobre la almohada, estilo cuento"
-              },
-              {
-                id: "zapatos",
-                label: "Zapatos",
-                emoji: "👟",
-                img: "img/zapatos.png",
-                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
-              },
-              {
-                id: "sofa",
-                label: "Sofá",
-                emoji: "🛋️",
-                img: "img/sofa.png",
-                alt: "Ilustración infantil de un sofá cómodo de salón con cojines de colores, estilo cuento"
-              },
-              {
-                id: "cocina",
-                label: "Cocina",
-                emoji: "🍳",
-                img: "img/cocina.png",
-                alt: "Ilustración infantil de una cocina alegre con olla humeante y sartén, estilo cuento colorido"
-              }
-            ]
+            opciones: ["cama", "zapatos", "sofa", "cocina"]
           },
           {
             titulo: "Pista 5: El árbol",
             texto: "Soy verde y brillante, con luces y bolas. Bajo mis ramas hay algo que ronda.",
             extra: "Solo me ves en Navidad.",
             correcta: "arbol",
-            letra: "S",
-            opciones: [{
-                id: "bano",
-                label: "Baño",
-                emoji: "🛁",
-                img: "img/bano.png",
-                alt: "Ilustración infantil de un cuarto de baño con bañera, pompas de jabón y patito de goma, estilo cuento"
-              },
-              {
-                id: "nevera",
-                label: "Nevera",
-                emoji: "🧊",
-                img: "img/nevera.png",
-                alt: "Ilustración infantil de una nevera blanca sonriente con la puerta entreabierta y una lucecita dentro, estilo cuento colorido"
-              },
-              {
-                id: "arbol",
-                label: "Árbol",
-                emoji: "🎄",
-                img: "img/arbol.png",
-                alt: "Ilustración infantil de un árbol de Navidad verde con luces, bolas de colores y estrella dorada, estilo cuento"
-              },
-              {
-                id: "zapatos",
-                label: "Zapatos",
-                emoji: "👟",
-                img: "img/zapatos.png",
-                alt: "Ilustración infantil de un par de zapatos de niña junto a una puerta, estilo cuento colorido"
-              }
-            ]
+            opciones: ["bano", "nevera", "arbol", "zapatos"]
           }
         ],
         final: {
-          img: "img/final.png",
+          img: "final.png",
           alt: "Ilustración infantil festiva: un cofre del tesoro dorado abierto lleno de regalos envueltos con lazos de colores junto a un Belén, con estrellas y confeti brillando, estilo cuento",
           texto: "¡LO CONSEGUISTE, {nombre}! Los Reyes Magos están muy orgullosos de ti. ¡El tesoro está {lugar}!"
         }
       };
-      /* ====================================================== */
-
+      /* ============ FIN CONTENIDO ============ */
       const $ = s => document.querySelector(s);
       const app = $("#app"),
         prog = $("#progress");
-      const total = CONFIG.pistas.length + 1;
+      const total = CONTENT.pistas.length + 1;
       const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.5 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg>';
-
       const esc = s => String(s).replace(/[&<>"']/g, c => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -778,24 +690,32 @@
         '"': "&quot;",
         "'": "&#39;"
       } [c]));
-      const fill = t => esc(t.replaceAll("{nombre}", CONFIG.nombre).replaceAll("{peluche}", CONFIG.peluche).replaceAll("{lugar}", CONFIG.lugarFinal));
+      const fill = t => esc(t.replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)));
+      const imgTag = (file, alt, extra = "") =>
+        `<img src="${esc(IMG_DIR + file)}" data-fb="img/${esc(file)}" alt="${esc(alt)}" ${extra} decoding="async" onerror="imgFail(this)">`;
 
-      /* Guardado del progreso (con protección si el navegador bloquea el almacenamiento) */
+      function imgFail(el) {
+        if (!el.dataset.f && el.dataset.fb && !el.src.endsWith(el.dataset.fb)) {
+          el.dataset.f = 1;
+          el.src = el.dataset.fb;
+        } else el.hidden = true;
+      }
+      /* Progreso guardado por niño/a (nombre + tema) */
+      const KEY = "reyes_step_" + norm(V.nombre) + "_" + (esNino ? "o" : "a");
       const store = {
         get() {
           try {
-            return Number(localStorage.getItem("reyes_step")) || 0;
+            return Number(localStorage.getItem(KEY)) || 0;
           } catch (e) {
             return 0;
           }
         },
         set(n) {
           try {
-            localStorage.setItem("reyes_step", n);
+            localStorage.setItem(KEY, n);
           } catch (e) {}
         }
       };
-
       let step = Math.min(Math.max(0, store.get()), total);
       let hintTimer = null;
 
@@ -807,8 +727,6 @@
         u.rate = .9;
         speechSynthesis.speak(u);
       }
-
-      /* El texto hablado no debe llevar entidades HTML */
       const plain = html => {
         const d = document.createElement("div");
         d.innerHTML = html;
@@ -838,7 +756,7 @@
         document.body.classList.toggle("fit", step === 0);
         drawProgress(false);
         if (step === 0) renderWelcome();
-        else if (step <= CONFIG.pistas.length) renderClue(step - 1);
+        else if (step <= CONTENT.pistas.length) renderClue(step - 1);
         else renderFinalWord();
         window.scrollTo(0, 0);
         const h = app.querySelector("h2");
@@ -846,57 +764,52 @@
           preventScroll: true
         });
       }
-
-      const hero = (src, alt, eager) => `
-        <figure class="hero">
-          <img src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.hidden=true">
-        </figure>`;
+      const hero = (file, alt, eager) =>
+        `<figure class="hero">${imgTag(file, alt, eager ? 'fetchpriority="high"' : 'loading="lazy"')}</figure>`;
 
       function renderWelcome() {
-        const t = fill(CONFIG.bienvenida.texto);
+        const t = fill(CONTENT.bienvenida.texto);
         app.innerHTML = `
-          <section class="screen welcome">
-            ${hero(CONFIG.bienvenida.img, CONFIG.bienvenida.alt, true)}
-            <h2 tabindex="-1">La misión de los Reyes Magos</h2>
-            <p class="clue">${t}</p>
-            <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
-            <div class="spacer"></div>
-            <div class="dock"><button class="cta" id="go" type="button">¡Acepto! 🌟</button></div>
-          </section>`;
+    <section class="screen welcome">
+      ${hero(CONTENT.bienvenida.img, CONTENT.bienvenida.alt, true)}
+      <h2 tabindex="-1">La misión de los Reyes Magos</h2>
+      <p class="clue">${t}</p>
+      <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
+      <div class="spacer"></div>
+      <div class="dock"><button class="cta" id="go" type="button">¡Acepto! 🌟</button></div>
+    </section>`;
         $("#say").onclick = () => speak(plain(t));
         $("#go").onclick = () => go(1);
       }
 
       function renderClue(i) {
-        const p = CONFIG.pistas[i];
+        const p = CONTENT.pistas[i];
         const texto = fill(p.texto),
           extra = fill(p.extra);
         app.innerHTML = `
-          <section class="screen">
-            <h2 tabindex="-1">${esc(p.titulo)}</h2>
-            <p class="clue">${texto}</p>
-            <div class="tools">
-              <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
-              <button class="ghost" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint">💡 Necesito ayuda</button>
-            </div>
-            <p class="hint" id="hint" hidden>💡 ${extra}</p>
-            <div class="grid" role="group" aria-label="¿Dónde está?">
-              ${p.opciones.map(o => `
-                <button class="tile" type="button" data-id="${esc(o.id)}">
-                  <span class="pic">
-                    <span aria-hidden="true">${esc(o.emoji)}</span>
-                    <img src="${esc(o.img)}" alt="${esc(o.alt)}" loading="lazy" decoding="async" onerror="this.hidden=true">
-                  </span>
-                  <span class="cap"><span aria-hidden="true">${esc(o.emoji)}</span> ${esc(o.label)}</span>
-                </button>`).join("")}
-            </div>
-            <p class="msg" id="msg" role="status"></p>
-            <div class="spacer"></div>
-            <div class="dock" id="dock" hidden></div>
-          </section>`;
-
+    <section class="screen">
+      <h2 tabindex="-1">${esc(p.titulo)}</h2>
+      <p class="clue">${texto}</p>
+      <div class="tools">
+        <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
+        <button class="ghost" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint">💡 Necesito ayuda</button>
+      </div>
+      <p class="hint" id="hint" hidden>💡 ${extra}</p>
+      <div class="grid" role="group" aria-label="¿Dónde está?">
+        ${p.opciones.map(id => { const o = LUGARES[id]; return `
+          <button class="tile" type="button" data-id="${esc(id)}">
+            <span class="pic">
+              <span aria-hidden="true">${esc(o.emoji)}</span>
+              ${imgTag(id + ".png", o.alt, 'loading="lazy"')}
+            </span>
+            <span class="cap"><span aria-hidden="true">${esc(o.emoji)}</span> ${esc(o.label)}</span>
+          </button>`; }).join("")}
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="spacer"></div>
+      <div class="dock" id="dock" hidden></div>
+    </section>`;
         $("#say").onclick = () => speak(plain(texto));
-
         const hint = $("#hint"),
           hintBtn = $("#hintBtn");
         const showHint = () => {
@@ -907,8 +820,7 @@
           showHint();
           speak(plain(extra));
         };
-        hintTimer = setTimeout(showHint, CONFIG.segundosPistaExtra * 1000);
-
+        hintTimer = setTimeout(showHint, segs * 1000);
         const tiles = [...document.querySelectorAll(".tile")];
         tiles.forEach(b => {
           b.onclick = () => {
@@ -920,7 +832,7 @@
               });
               b.classList.add("ok");
               $("#msg").textContent = "";
-              const m = "¡Muy bien! Ve a ese sitio y busca un sobre con una letra. Cuando lo tengas, pulsa el botón.";
+              const m = "¡Muy bien! Ve a ese sitio y busca una tarjeta con una letra. Cuando lo tengas, pulsa el botón.";
               const dock = $("#dock");
               dock.innerHTML = `<p>${m}</p><button class="cta" id="next" type="button">¡Ya tengo la letra! ✉️</button>`;
               dock.hidden = false;
@@ -951,30 +863,28 @@
       }
 
       function renderFinalWord() {
-        const word = CONFIG.palabraSecreta.toUpperCase();
+        const word = palabra;
         const pieces = [...word].map((c, i) => ({
           c,
           i
         }));
         let shuffled = shuffle(pieces);
-        if (word.length > 2) {
-          let guard = 0;
-          while (shuffled.map(l => l.c).join("") === word && guard++ < 10) shuffled = shuffle(pieces);
-        }
-        let typed = [];
-        let locked = false;
-        const intro = "Ahora junta todas las letras de los sobres y forma la palabra secreta. ¡Toca las letras en orden!";
+        let guard = 0;
+        while (new Set(word).size > 1 && shuffled.map(l => l.c).join("") === word && guard++ < 10) shuffled = shuffle(pieces);
+        let typed = [],
+          locked = false;
+        const intro = "Ahora junta todas las letras y forma la palabra secreta. ¡Toca las letras en orden!";
         app.innerHTML = `
-          <section class="screen center">
-            <h2 tabindex="-1">🔐 La palabra secreta</h2>
-            <p class="clue">${intro}</p>
-            <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
-            <div class="slots" id="slots" aria-live="polite"></div>
-            <div class="keys" id="letters"></div>
-            <p class="msg" id="msg" role="status"></p>
-            <div class="spacer"></div>
-            <div class="dock"><button class="ghost" id="undo" type="button">↩️ Borrar la última</button></div>
-          </section>`;
+    <section class="screen center">
+      <h2 tabindex="-1">🔐 La palabra secreta</h2>
+      <p class="clue">${intro}</p>
+      <div class="tools"><button class="ghost" id="say" type="button">🔊 Escúchalo</button></div>
+      <div class="slots" id="slots" aria-live="polite"></div>
+      <div class="keys" id="letters"></div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="spacer"></div>
+      <div class="dock"><button class="ghost" id="undo" type="button">↩️ Borrar la última</button></div>
+    </section>`;
         $("#say").onclick = () => speak(intro);
         const slots = $("#slots"),
           letters = $("#letters");
@@ -992,11 +902,9 @@
 
         function check() {
           draw();
-          if (typed.map(t => t.c).join("") === word) {
-            locked = true;
-            setTimeout(win, 450);
-          } else {
-            locked = true;
+          locked = true;
+          if (typed.map(t => t.c).join("") === word) setTimeout(win, 450);
+          else {
             slots.classList.add("shake");
             $("#msg").textContent = "Mmm, ese orden no es. ¡Inténtalo otra vez! 💪";
             setTimeout(() => {
@@ -1017,30 +925,30 @@
       }
 
       function win() {
-        const t = fill(CONFIG.final.texto);
+        const t = fill(CONTENT.final.texto);
         drawProgress(true);
         document.body.classList.add("fit");
         app.innerHTML = `
-          <section class="screen center">
-            ${hero(CONFIG.final.img, CONFIG.final.alt, true)}
-            <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
-            <p class="clue">${t}</p>
-            <div class="tools">
-              <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
-              <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
-            </div>
-          </section>`;
+    <section class="screen center">
+      ${hero(CONTENT.final.img, CONTENT.final.alt, true)}
+      <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
+      <p class="clue">${t}</p>
+      <div class="tools">
+        <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
+        <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
+      </div>
+    </section>`;
         $("#say").onclick = () => speak(plain(t));
         $("#again").onclick = () => go(0);
         window.scrollTo(0, 0);
         speak(plain(t));
         for (let i = 0; i < 4; i++) setTimeout(burst, i * 500);
       }
-
       /* Confeti */
       const cv = $("#confetti"),
         cx = cv.getContext("2d");
       const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      const COLS = esNino ? ["#ffc857", "#5fb3ff", "#7fd8b5", "#eef6ff", "#9ad0ff"] : ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"];
       let parts = [],
         running = false;
 
@@ -1055,7 +963,6 @@
 
       function burst() {
         if (calm.matches) return;
-        const cols = ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"];
         for (let i = 0; i < 110; i++) parts.push({
           x: innerWidth / 2,
           y: innerHeight / 3,
@@ -1065,7 +972,7 @@
           h: Math.random() * 5 + 3,
           r: Math.random() * 6,
           vr: (Math.random() - .5) * .4,
-          c: cols[i % cols.length],
+          c: COLS[i % COLS.length],
           l: 120
         });
         if (!running) {
@@ -1094,7 +1001,6 @@
         if (parts.length) requestAnimationFrame(loop);
         else running = false;
       }
-
       render();
     </script>
   </body>
