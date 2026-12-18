@@ -866,18 +866,60 @@
     <noscript>Esta aventura necesita JavaScript activado para funcionar.</noscript>
 
     <script>
+      /* Los datos viajan cifrados en un único parámetro "d" creado por generador.html.
+         Sin un enlace válido el juego no arranca. */
+      (async () => {
+        const CLAVE = "reyes-magos-2027";
+        try {
+          const d = new URLSearchParams(location.search).get("d");
+          if (!d) throw 0;
+          const raw = Uint8Array.from(atob(d.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+          const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CLAVE)), "AES-GCM", false, ["decrypt"]);
+          const pt = await crypto.subtle.decrypt({
+            name: "AES-GCM",
+            iv: raw.slice(0, 8),
+            tagLength: 64
+          }, key, raw.slice(8));
+          const t = new TextDecoder().decode(pt);
+          const f = +t[0];
+          const c = t.slice(1).split("\n");
+          if (!(f >= 0 && f <= 3) || c.length < 2) throw 0;
+          window.__CFG = {
+            nombre: c[0],
+            lugar: c[1],
+            peluche: c[2],
+            palabra: c[3],
+            segundos: c[4],
+            mejora: c[5],
+            tema: f & 1 ? "azul" : "rosa",
+            imagenes: f & 2 ? "nino" : "nina"
+          };
+        } catch (e) {
+          if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
+          const falta = !new URLSearchParams(location.search).get("d");
+          document.getElementById("app").innerHTML = `<div style="padding:32px 20px;text-align:center"><p style="font-weight:800;margin:0 0 24px">${falta ? "Para jugar necesitas un enlace personalizado." : "Este enlace no es válido. Escanea el código QR original o crea un enlace nuevo."}</p><a class="cta" href="generador.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Crear mi enlace 🔗</a></div>`;
+          return;
+        }
+        if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
+        const s = document.createElement("script");
+        s.textContent = document.getElementById("juego").textContent;
+        document.body.appendChild(s);
+      })();
+    </script>
+    <script type="text/plain" id="juego">
       /* =====================================================================
-   PARÁMETROS DE LA URL (todo se personaliza desde el enlace / QR)
-   ?nombre=Lucía&tema=rosa&peluche=Stitch&lugar=en el brasero&palabra=REYES&segundos=30
+   PARÁMETROS (llegan descifrados desde el parámetro único "d")
+   index.html?d=<datos cifrados generados por generador.html>
    - nombre   : nombre del niño o la niña
    - tema     : rosa (por defecto) | azul
-   - imagenes : nina (carpeta img/, por defecto) | nino (carpeta img-nino/)
+   - mejora   : código personal secreto de 20 caracteres alfanuméricos; usa las imágenes de img/<código>/
+   - imagenes : nina (carpeta img/nina/, por defecto) | nino (carpeta img/nino/)
    - peluche  : peluche/objeto de la pista de la cama
    - lugar    : dónde están los regalos (frase que continúa "El tesoro está ...")
    - palabra  : palabra secreta final (exactamente 5 letras)
    - segundos : segundos hasta que aparece la pista extra (5-300)
    ===================================================================== */
-      const P = new URLSearchParams(location.search);
+      const P = new Map(Object.entries(window.__CFG || {}));
       const clean = (v, def, max) => {
         const s = (v == null ? "" : String(v)).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
         return s || def;
@@ -894,7 +936,13 @@
       };
       if (esAzul) document.body.classList.add("azul");
       document.getElementById("themeColor").content = esAzul ? "#0b2a5b" : "#521640";
-      const IMG_DIR = norm(P.get("imagenes") || "") === "nino" ? "img-nino/" : "img/"; /* si falta una imagen aquí, se usa la de img/ */
+      /* Imágenes: img/nina/, img/nino/ e img/<código personal>/
+         - Sin código personal: se usan las de img/nina/ o img/nino/ según el parámetro "imagenes".
+         - Con código personal (20 caracteres alfanuméricos): se usan las de img/<código>/ y, si falta
+           alguna, las de img/nina/ o img/nino/ y, por último, las de img/nina/. */
+      const SEXO_DIR = "img/" + (norm(P.get("imagenes") || "") === "nino" ? "nino" : "nina") + "/";
+      const CODIGO = /^[A-Za-z0-9]{20}$/.test(String(P.get("mejora") || "").trim()) ? String(P.get("mejora")).trim() : "";
+      const IMG_DIR = CODIGO ? "img/" + CODIGO + "/" : SEXO_DIR;
       /* ============ CONTENIDO ============ */
       const LUGARES = {
         nevera: {
@@ -935,7 +983,7 @@
       };
       const CONTENT = {
         bienvenida: {
-          img: "bienvenida.png",
+          img: "bienvenida.webp",
           alt: "Ilustración infantil estilo cuento: los tres Reyes Magos Melchor, Gaspar y Baltasar sobre sus camellos bajo una estrella brillante, con una caja pequeña de carbón dulce en primer plano, colores cálidos y noche azul",
           texto: "¡Hola {nombre}! Los Reyes Magos se han quedado sin energía mágica y han dejado carbón. Solo alguien muy valiente puede devolver la magia y encontrar su tesoro. ¿Aceptas la misión?"
         },
@@ -976,7 +1024,7 @@
           }
         ],
         final: {
-          img: "final.png",
+          img: "final.webp",
           alt: "Ilustración infantil festiva: un cofre del tesoro dorado abierto lleno de regalos envueltos con lazos de colores junto a un Belén, con estrellas y confeti brillando, estilo cuento",
           texto: "¡LO CONSEGUISTE, {nombre}! Los Reyes Magos están muy orgullosos de ti. ¡El tesoro está {lugar}!"
         }
@@ -996,12 +1044,14 @@
       } [c]));
       const fill = t => esc(t.replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)));
       const imgTag = (file, alt, extra = "") =>
-        `<img src="${esc(IMG_DIR + file)}" data-fb="img/${esc(file)}" alt="${esc(alt)}" ${extra} decoding="async" onerror="imgFail(this)">`;
+        `<img src="${esc(IMG_DIR + file)}" data-fb="${esc([...(CODIGO ? [SEXO_DIR] : []), "img/nina/"].filter((d, k, a) => a.indexOf(d) === k).map(d => d + file).join("|"))}" alt="${esc(alt)}" ${extra} decoding="async" onerror="imgFail(this)">`;
 
       function imgFail(el) {
-        if (!el.dataset.f && el.dataset.fb && !el.src.endsWith(el.dataset.fb)) {
-          el.dataset.f = 1;
-          el.src = el.dataset.fb;
+        const cola = (el.dataset.fb || "").split("|").filter(Boolean);
+        const n = +(el.dataset.f || 0);
+        if (n < cola.length) {
+          el.dataset.f = n + 1;
+          el.src = cola[n];
         } else el.hidden = true;
       }
       /* Sin progreso guardado: al cargar o recargar la página siempre se empieza desde el principio */
@@ -1278,7 +1328,7 @@
           <button class="tile" type="button" data-id="${esc(id)}">
             <span class="pic">
               <span aria-hidden="true">${esc(o.emoji)}</span>
-              ${imgTag(id + ".png", o.alt, 'loading="lazy"')}
+              ${imgTag(id + ".webp", o.alt, 'loading="lazy"')}
             </span>
             <span class="cap"><span aria-hidden="true">${esc(o.emoji)}</span> ${esc(o.label)}</span>
           </button>`; }).join("")}

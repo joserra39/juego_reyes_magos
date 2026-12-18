@@ -362,11 +362,11 @@
   <body>
     <main>
       <h1>🔗 Generador de <span>enlace y QR</span></h1>
-      <p class="sub">Rellena los datos, pulsa «Generar» y obtén la URL de la misión y su código QR.</p>
+      <p class="sub">Rellena los datos, pulsa «Generar» y obtén la URL cifrada de la misión y su código QR. El juego solo funciona con enlaces creados aquí.</p>
 
       <div class="cols">
         <form class="card" id="f" autocomplete="off" novalidate>
-          <p class="fixed">🌐 Juego: <code>https://joserra39.github.io/juego_reyes_magos/index.html</code></p>
+          <p class="fixed">🌐 Juego: <code id="base"></code></p>
 
           <label for="nombre" style="margin-top:6px">Nombre *</label>
           <input type="text" id="nombre" maxlength="40" required>
@@ -394,6 +394,9 @@
 
           <label for="segundos">Segundos hasta la pista extra <small>(opcional · 5 a 300)</small></label>
           <input type="number" id="segundos" min="5" max="300" inputmode="numeric" placeholder="30">
+
+          <label for="mejora">Código personal secreto <small>(opcional · 20 caracteres)</small></label>
+          <input type="text" id="mejora" maxlength="20" spellcheck="false" autocapitalize="off" style="font-family:var(--mono,monospace)">
 
           <label class="check"><input type="checkbox" id="rotular" checked> Mostrar el nombre bajo el QR al descargarlo</label>
 
@@ -425,7 +428,8 @@
     <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
     <script>
       const $ = s => document.querySelector(s);
-      const BASE_URL = "https://joserra39.github.io/juego_reyes_magos/index.html";
+      /* Dirección del juego: index.html en la misma carpeta que este generador */
+      const BASE_URL = new URL("index.html", location.href).href;
       /* Tema según género (mismos tonos que index.html) */
       function aplicarTema() {
         const azul = document.querySelector('input[name="tema"]:checked').value === "azul";
@@ -434,12 +438,36 @@
       }
       document.querySelectorAll('input[name="tema"]').forEach(r => r.addEventListener("change", aplicarTema));
       aplicarTema();
+      $("#base").textContent = BASE_URL;
       const val = id => $("#" + id).value.trim();
       const setMsg = (t, bad) => {
         $("#msg").textContent = bad ? "" : t;
       };
 
-      function buildUrl() {
+      /* Cifrado AES-GCM de todos los datos en un único parámetro "d" (misma clave que index.html) */
+      const CLAVE = "reyes-magos-2027";
+      async function cifrar(o) {
+        /* Formato compacto: 1.er carácter = banderas (1 = tema azul, 2 = imágenes de niño); después, campos separados por salto de línea */
+        const flags = (o.t === "azul" ? 1 : 0) + (o.i === "nino" ? 2 : 0);
+        const campos = [o.n, o.l, o.p || "", o.w || "", o.s || "", o.m || ""];
+        while (campos.length && campos[campos.length - 1] === "") campos.pop();
+        const texto = flags + campos.join("\n");
+        const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CLAVE)), "AES-GCM", false, ["encrypt"]);
+        const iv = crypto.getRandomValues(new Uint8Array(8));
+        const ct = new Uint8Array(await crypto.subtle.encrypt({
+          name: "AES-GCM",
+          iv,
+          tagLength: 64
+        }, key, new TextEncoder().encode(texto)));
+        const all = new Uint8Array(8 + ct.length);
+        all.set(iv);
+        all.set(ct, 8);
+        let bin = "";
+        all.forEach(b => bin += String.fromCharCode(b));
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      async function buildUrl() {
         const err = $("#err");
         err.textContent = "";
         const url = new URL(BASE_URL);
@@ -460,21 +488,28 @@
           $("#palabra").focus();
           return null;
         }
+        if (val("mejora") && !/^[A-Za-z0-9]{20}$/.test(val("mejora"))) {
+          err.textContent = "El código personal secreto debe tener exactamente 20 letras y números, sin espacios ni símbolos.";
+          $("#mejora").focus();
+          return null;
+        }
         const seg = val("segundos");
         if (seg && !(Number.isInteger(+seg) && +seg >= 5 && +seg <= 300)) {
           err.textContent = "Los segundos deben ser un número entre 5 y 300.";
           $("#segundos").focus();
           return null;
         }
-        const p = new URLSearchParams();
-        p.set("nombre", nombre);
-        p.set("tema", document.querySelector('input[name="tema"]:checked').value);
-        if (document.querySelector('input[name="imagenes"]:checked').value === "nino") p.set("imagenes", "nino");
-        if (val("peluche")) p.set("peluche", val("peluche"));
-        p.set("lugar", val("lugar"));
-        if (palabra) p.set("palabra", palabra);
-        if (seg) p.set("segundos", seg);
-        return url.href + "?" + p.toString().replace(/\+/g, "%20");
+        const o = {
+          n: nombre,
+          t: document.querySelector('input[name="tema"]:checked').value,
+          l: val("lugar")
+        };
+        if (document.querySelector('input[name="imagenes"]:checked').value === "nino") o.i = "nino";
+        if (val("peluche")) o.p = val("peluche");
+        if (palabra) o.w = palabra;
+        if (seg) o.s = +seg;
+        if (val("mejora")) o.m = val("mejora");
+        return url.href + "?d=" + await cifrar(o);
       }
       const cv = $("#qr");
 
@@ -511,9 +546,15 @@
         }
       }
       let lastName = "";
-      $("#f").addEventListener("submit", e => {
+      $("#f").addEventListener("submit", async e => {
         e.preventDefault();
-        const url = buildUrl();
+        let url;
+        try {
+          url = await buildUrl();
+        } catch (ex) {
+          $("#err").textContent = "No se pudo cifrar el enlace. Abre el generador desde una dirección HTTPS.";
+          return;
+        }
         if (!url) return;
         $("#out").value = url;
         const a = $("#open");
