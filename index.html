@@ -1048,8 +1048,7 @@
       const SEXO_DIR = "img/" + (norm(P.get("imagenes") || "") === "nino" ? "nino" : "nina") + "/";
       const CODIGO = /^[A-Za-z0-9]{20}$/.test(String(P.get("mejora") || "").trim()) ? String(P.get("mejora")).trim() : "";
       const IMG_DIR = CODIGO ? "img/" + CODIGO + "/" : SEXO_DIR;
-      /* Enlace de donación (Ko-fi, Buy Me a Coffee, PayPal.me…). Sustitúyelo por el tuyo. */
-      const DONACION_URL = "https://ko-fi.com/";
+      const DONACION_URL = "https://buy.stripe.com/3cIeVd8QZdld8Qb3L05J600";
       /* ============ CONTENIDO ============ */
       const LUGARES = {
         nevera: {
@@ -1579,11 +1578,11 @@
       <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
       <p class="clue">${t}</p>
       <div class="final-bar">
-        <a class="donar" href="${esc(DONACION_URL)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>con una donación voluntaria, gracias!</small></span></a>
         <div class="mini">
           <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
           <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
         </div>
+        <a class="donar" href="${esc(DONACION_URL)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>con una donación voluntaria, gracias!</small></span></a>
         <a class="contacto-mini" href="${esc(CONTACTO_URL)}" target="_blank">✉️ ¿Quieres una versión personalizada? Escríbeme</a>
       </div>
     </section>`;
