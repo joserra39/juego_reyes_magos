@@ -643,6 +643,36 @@
         }
       }
 
+      .contacto {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border: 1px solid var(--borde);
+        border-radius: 14px;
+        background: var(--glass);
+        color: inherit;
+        font-size: .98rem;
+        font-weight: 800;
+        text-decoration: none
+      }
+
+      .contacto:hover {
+        background: var(--glass-2)
+      }
+
+      .contacto-mini {
+        justify-self: center;
+        padding: 2px 8px;
+        color: inherit;
+        font-size: .82rem;
+        font-weight: 700;
+        opacity: .85;
+        text-decoration: underline;
+        text-underline-offset: 3px
+      }
+
       .final-bar .mini {
         display: flex;
         gap: 10px
@@ -940,6 +970,9 @@
     <script>
       /* Los datos viajan cifrados en un único parámetro "d" creado por generador.html.
          Sin un enlace válido el juego no arranca. */
+      /* Correo para quien quiera una versión personalizada. Sustitúyelo por el tuyo. */
+      const CONTACTO_EMAIL = "daliax.agencia@gmail.com";
+      const CONTACTO_URL = "mailto:" + CONTACTO_EMAIL + "?subject=" + encodeURIComponent("Quiero una versión personalizada de la Misión Reyes Magos") + "&body=" + encodeURIComponent("Hola, me gustaría una versión personalizada del juego.\n\nNombre del niño o la niña:\nImágenes propias (sí/no):\nComentarios:\n");
       (async () => {
         const CLAVE = "reyes-magos-2027";
         try {
@@ -969,7 +1002,7 @@
         } catch (e) {
           if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
           const falta = !new URLSearchParams(location.search).get("d");
-          document.getElementById("app").innerHTML = `<div style="padding:32px 20px;text-align:center"><p style="font-weight:800;margin:0 0 24px">${falta ? "Para jugar necesitas un enlace personalizado." : "Este enlace no es válido. Escanea el código QR original o crea un enlace nuevo."}</p><a class="cta" href="generador.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Crear mi enlace 🔗</a></div>`;
+          document.getElementById("app").innerHTML = `<div style="padding:32px 20px;text-align:center"><p style="font-weight:800;margin:0 0 24px">${falta ? "Para jugar necesitas un enlace personalizado." : "Este enlace no es válido. Escanea el código QR original o crea un enlace nuevo."}</p><a class="cta" href="generador.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Crear mi enlace 🔗</a><a class="contacto" href="${CONTACTO_URL}" style="margin-top:12px" target="_blank">✉️ Quiero una versión personalizada</a></div>`;
           return;
         }
         if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
@@ -1546,11 +1579,12 @@
       <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
       <p class="clue">${t}</p>
       <div class="final-bar">
-        <a class="donar" href="${esc(DONACION_URL)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>Una donación voluntaria, gracias</small></span></a>
+        <a class="donar" href="${esc(DONACION_URL)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>con una donación voluntaria, gracias!</small></span></a>
         <div class="mini">
           <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
           <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
         </div>
+        <a class="contacto-mini" href="${esc(CONTACTO_URL)}" target="_blank">✉️ ¿Quieres una versión personalizada? Escríbeme</a>
       </div>
     </section>`;
         $("#say").onclick = () => speak(plain(t));

@@ -366,9 +366,7 @@
 
       <div class="cols">
         <form class="card" id="f" autocomplete="off" novalidate>
-          <p class="fixed">🌐 Juego: <code id="base"></code></p>
-
-          <label for="nombre" style="margin-top:6px">Nombre *</label>
+          <label for="nombre" style="margin-top:0">Nombre *</label>
           <input type="text" id="nombre" maxlength="40" required>
 
           <label>Tema de colores * <small>(elige el que más le guste)</small></label>
@@ -421,6 +419,7 @@
             <button class="sec" id="dl" type="button" disabled>⬇️ Descargar PNG</button>
             <button class="sec" id="print" type="button" disabled>🖨️ Imprimir</button>
           </div>
+          <a class="btn sec" id="contacto" style="display:block;margin-top:14px">✉️ ¿Quieres una versión personalizada? Escríbeme</a>
         </section>
       </div>
     </main>
@@ -429,6 +428,9 @@
     <script>
       const $ = s => document.querySelector(s);
       /* Dirección del juego: index.html en la misma carpeta que este generador */
+      /* Correo para quien quiera una versión personalizada. Sustitúyelo por el tuyo. */
+      const CONTACTO_EMAIL = "tu-correo@ejemplo.com";
+      $("#contacto").href = "mailto:" + CONTACTO_EMAIL + "?subject=" + encodeURIComponent("Quiero una versión personalizada de la Misión Reyes Magos") + "&body=" + encodeURIComponent("Hola, me gustaría una versión personalizada del juego.\n\nNombre del niño o la niña:\nImágenes propias (sí/no):\nComentarios:\n");
       const BASE_URL = new URL("index.html", location.href).href;
       /* Tema según género (mismos tonos que index.html) */
       function aplicarTema() {
@@ -438,7 +440,6 @@
       }
       document.querySelectorAll('input[name="tema"]').forEach(r => r.addEventListener("change", aplicarTema));
       aplicarTema();
-      $("#base").textContent = BASE_URL;
       const val = id => $("#" + id).value.trim();
       const setMsg = (t, bad) => {
         $("#msg").textContent = bad ? "" : t;
