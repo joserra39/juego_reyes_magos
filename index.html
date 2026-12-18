@@ -583,6 +583,78 @@
         margin-inline: auto
       }
 
+      /* Barra inferior de la pantalla final: donación + dos botones compactos */
+      .final-bar {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+        padding: 4px 0 max(14px, env(safe-area-inset-bottom))
+      }
+
+      .donar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 56px;
+        padding: 0 18px;
+        border-radius: 18px;
+        text-decoration: none;
+        text-align: center;
+        font: 800 1.1rem/1.15 var(--display);
+        color: var(--tinta);
+        background: linear-gradient(180deg, #fff0a8, #ffd23f 45%, #ffb400);
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.7), 0 3px 0 var(--ambar-osc), 0 0 0 3px rgb(255 224 102/.35), 0 0 26px rgb(255 200 40/.55), 0 12px 26px rgb(0 0 0/.35);
+        animation: latido 2.4s ease-in-out infinite;
+        transition: transform .1s, filter .2s
+      }
+
+      .donar:hover {
+        filter: brightness(1.05)
+      }
+
+      .donar:active {
+        transform: translateY(3px);
+        animation: none;
+        box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--ambar-osc), 0 6px 14px rgb(0 0 0/.35)
+      }
+
+      .donar small {
+        display: block;
+        font: 700 .78rem/1.2 var(--body, inherit);
+        opacity: .85
+      }
+
+      @keyframes latido {
+
+        0%,
+        100% {
+          transform: scale(1)
+        }
+
+        50% {
+          transform: scale(1.03)
+        }
+      }
+
+      @media(prefers-reduced-motion:reduce) {
+        .donar {
+          animation: none
+        }
+      }
+
+      .final-bar .mini {
+        display: flex;
+        gap: 10px
+      }
+
+      .final-bar .mini .ghost {
+        flex: 1;
+        min-height: 42px;
+        padding: 0 10px;
+        font-size: .92rem
+      }
+
       .center .tools {
         justify-content: center
       }
@@ -943,6 +1015,8 @@
       const SEXO_DIR = "img/" + (norm(P.get("imagenes") || "") === "nino" ? "nino" : "nina") + "/";
       const CODIGO = /^[A-Za-z0-9]{20}$/.test(String(P.get("mejora") || "").trim()) ? String(P.get("mejora")).trim() : "";
       const IMG_DIR = CODIGO ? "img/" + CODIGO + "/" : SEXO_DIR;
+      /* Enlace de donación (Ko-fi, Buy Me a Coffee, PayPal.me…). Sustitúyelo por el tuyo. */
+      const DONACION_URL = "https://ko-fi.com/";
       /* ============ CONTENIDO ============ */
       const LUGARES = {
         nevera: {
@@ -1045,6 +1119,16 @@
       const fill = t => esc(t.replace(/\{(\w+)\}/g, (m, k) => (k in V ? V[k] : m)));
       const imgTag = (file, alt, extra = "") =>
         `<img src="${esc(IMG_DIR + file)}" data-fb="${esc([...(CODIGO ? [SEXO_DIR] : []), "img/nina/"].filter((d, k, a) => a.indexOf(d) === k).map(d => d + file).join("|"))}" alt="${esc(alt)}" ${extra} decoding="async" onerror="imgFail(this)">`;
+
+      /* Orden aleatorio (Fisher-Yates): las respuestas salen en un orden distinto cada vez */
+      function mezclar(lista) {
+        const a = [...lista];
+        for (let k = a.length - 1; k > 0; k--) {
+          const j = Math.floor(Math.random() * (k + 1));
+          [a[k], a[j]] = [a[j], a[k]];
+        }
+        return a;
+      }
 
       function imgFail(el) {
         const cola = (el.dataset.fb || "").split("|").filter(Boolean);
@@ -1324,7 +1408,7 @@
       </div>
       <p class="hint" id="hint" hidden>💡 ${extra}</p>
       <div class="grid" role="group" aria-label="¿Dónde está?">
-        ${p.opciones.map(id => { const o = LUGARES[id]; return `
+        ${mezclar(p.opciones).map(id => { const o = LUGARES[id]; return `
           <button class="tile" type="button" data-id="${esc(id)}">
             <span class="pic">
               <span aria-hidden="true">${esc(o.emoji)}</span>
@@ -1461,9 +1545,12 @@
       ${hero(CONTENT.final.img, CONTENT.final.alt, true)}
       <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
       <p class="clue">${t}</p>
-      <div class="tools">
-        <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
-        <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
+      <div class="final-bar">
+        <a class="donar" href="${esc(DONACION_URL)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>Una donación voluntaria, gracias</small></span></a>
+        <div class="mini">
+          <button class="ghost" id="say" type="button">🔊 Escúchalo</button>
+          <button class="ghost" id="again" type="button">🔁 Jugar de nuevo</button>
+        </div>
       </div>
     </section>`;
         $("#say").onclick = () => speak(plain(t));
