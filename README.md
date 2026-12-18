@@ -1,6 +1,6 @@
 # 👑 La Misión de los Reyes Magos
 
-Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón dulce** y, en el fondo de la caja, un **código QR**. Al escanearlo con el móvil, el niño o la niña abre una web con una misión: resolver pistas rimadas, encontrar sobres con letras escondidos por la casa, formar la palabra secreta y descubrir **dónde están los regalos**.
+Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón dulce** y, en el fondo de la caja, un **código QR**. Al escanearlo con el móvil, el niño o la niña abre una web con una misión: resolver pistas rimadas, encontrar tarjetas con letras escondidas por la casa, formar la palabra secreta y descubrir **dónde están los regalos**.
 
 - 🎒 Pensado para niños de unos **5 a 8 años**, acompañados por un adulto.
 - 🔒 **No recoge datos**: sin cuentas, sin anuncios, sin cookies de seguimiento.
@@ -11,7 +11,7 @@ Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón du
 |---|---|---|
 | ![Pantalla de bienvenida con tema rosa](docs/juego-1-bienvenida-nina.png) | ![Pantalla de pista con cuatro opciones, tema rosa](docs/juego-2-pista-nina.png) | ![Pantalla de pista con cuatro opciones, tema azul](docs/juego-5-pista-nino.png) |
 
-> Las capturas se han hecho sin las ilustraciones finales, por eso los botones muestran solo emojis. Con las imágenes de la carpeta `img/` cada botón se ve con su dibujo.
+> Las capturas se han hecho sin las ilustraciones finales, por eso los botones muestran solo emojis. Con las imágenes de las carpetas `img/nina/` o `img/nino/` cada botón se ve con su dibujo.
 
 ---
 
@@ -20,7 +20,7 @@ Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón du
 1. [Cómo funciona](#cómo-funciona)
 2. [Guía rápida para madres y padres](#guía-rápida-para-madres-y-padres)
 3. [El generador de enlace y QR](#el-generador-de-enlace-y-qr)
-4. [Parámetros y ejemplos](#parámetros-y-ejemplos)
+4. [El enlace y el código personal secreto](#el-enlace-y-el-código-personal-secreto)
 5. [Las 5 pistas](#las-5-pistas)
 6. [Imprimir y pegar el QR](#imprimir-y-pegar-el-qr)
 7. [Lista de comprobación](#lista-de-comprobación-antes-de-reyes)
@@ -38,7 +38,7 @@ flowchart LR
     B --> C[👑 Web de la misión]
     C --> D[🧩 Lee una pista]
     D --> E[👆 Elige el lugar correcto]
-    E --> F[✉️ Busca el sobre con la letra]
+    E --> F[✉️ Busca la tarjeta con la letra]
     F -->|Quedan pistas| D
     F -->|Son 5 letras| G[🔐 Forma la palabra secreta]
     G --> H[🏆 Descubre dónde están los regalos]
@@ -46,7 +46,7 @@ flowchart LR
 
 1. **El QR.** Un adulto lo imprime y lo esconde en el fondo de la caja de carbón.
 2. **Las pistas.** La web muestra una pista rimada y cuatro dibujos de lugares de la casa. El niño toca el que cree correcto. Si falla, el botón tiembla y puede intentarlo otra vez. No hay penalización.
-3. **Los sobres.** Al acertar, la web le dice que vaya a ese lugar. Allí habrá un sobre con una letra, que los padres han escondido antes. **Las letras no están en la web**, solo en los sobres físicos.
+3. **Las tarjetas.** Al acertar, la web le dice que vaya a ese lugar. Allí habrá una tarjeta con una letra, que los padres han escondido antes. **Las letras no están en la web**, solo en las tarjetas físicas.
 4. **La palabra secreta.** Con las 5 letras, toca los botones en orden para formar la palabra (por defecto, **REYES**).
 5. **El tesoro.** La pantalla final, con confeti, revela el sitio donde están los regalos.
 
@@ -68,9 +68,9 @@ flowchart LR
 
 > No hace falta saber programar. Solo necesitas un móvil o un ordenador y unos 15 minutos.
 
-1. **Decide los 5 escondites.** Las pistas del juego son fijas (ver [Las 5 pistas](#las-5-pistas)), así que esconde un sobre en cada lugar: nevera, cama, baño, zapatos y árbol de Navidad.
-2. **Escribe una letra en cada sobre.** Para `REYES`: R, E, Y, E, S. Puedes usar cualquier otra palabra de 5 letras.
-3. **Esconde los sobres** en los cinco lugares, uno por lugar.
+1. **Decide los 5 escondites.** Las pistas del juego son fijas (ver [Las 5 pistas](#las-5-pistas)), así que esconde una tarjeta en cada lugar: nevera, cama, baño, zapatos y árbol de Navidad.
+2. **Escribe una letra en cada tarjeta.** Para `REYES`: R, E, Y, E, S. Puedes usar cualquier otra palabra de 5 letras.
+3. **Esconde las tarjetas** en los cinco lugares, uno por lugar.
 4. **Elige dónde estará el tesoro.** Por ejemplo, «en el armario del pasillo».
 5. **Abre el generador** y rellena el formulario (siguiente sección).
 6. **Descarga o imprime el QR** y pégalo en la caja de carbón.
@@ -89,10 +89,10 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 ### Paso a paso
 
 1. Escribe el **nombre** del niño o la niña.
-2. Elige las **ilustraciones**: **Niña** (carpeta `img/`) o **Niño** (carpeta `img-nino/`).
+2. Elige las **ilustraciones**: **Niña** (carpeta `img/nina/`) o **Niño** (carpeta `img/nino/`).
 3. Elige el **tema de colores**: **rosa** o **azul**. Es solo cuestión de gustos, sin relación con ser niño o niña. El fondo de la página cambia al instante para que veas el resultado.
 4. Indica **dónde está el tesoro**, completando la frase «¡El tesoro está …!».
-5. Si quieres, añade el **peluche**, una **palabra secreta de 5 letras** y los **segundos** hasta la pista extra.
+5. Si quieres, añade el **peluche**, una **palabra secreta de 5 letras**, los **segundos** hasta la pista extra y un **código personal secreto** para usar imágenes propias de ese niño o niña.
 6. Pulsa **✨ Generar URL y QR**.
 7. **Copia la URL** o **descarga el PNG** del QR. También puedes imprimirlo directamente.
 
@@ -105,70 +105,72 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 | Campo | ¿Obligatorio? | Qué hace |
 |---|---|---|
 | Nombre | ✅ Sí | Aparece en los mensajes del juego |
-| Ilustraciones | ✅ Sí | Niña (`img/`) o Niño (`img-nino/`) |
+| Ilustraciones | ✅ Sí | Niña (`img/nina/`) o Niño (`img/nino/`) |
 | Tema de colores | ✅ Sí | Rosa o azul, el que más le guste |
 | Dónde está el tesoro | ✅ Sí | Texto de la pantalla final |
 | Peluche | No | Se menciona en la pista de la cama |
 | Palabra secreta | No | **Exactamente 5 letras**. Por defecto, `REYES` |
 | Segundos hasta la pista extra | No | De 5 a 300. Por defecto, 30 |
+| Código personal secreto | No | **Exactamente 20 letras y números**. Activa las imágenes de `img/<código>/` |
+
+El generador toma la dirección del juego de la suya propia: busca `index.html` en la misma carpeta desde la que lo abres. Para crear los QR definitivos, ábrelo desde GitHub Pages y no desde tu ordenador. Un QR creado desde `file:///` solo funciona en tu equipo.
 
 ---
 
-## Parámetros y ejemplos
+## El enlace y el código personal secreto
 
-El generador solo construye una dirección web con parámetros. También puedes escribirla a mano:
+El generador no crea una dirección con varios parámetros. Reúne todos los datos del formulario, los cifra y los guarda en un único parámetro, `d`:
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=María&tema=rosa&lugar=en%20el%20brasero
+https://joserra39.github.io/juego_reyes_magos/index.html?d=kPZ7iBKkA-ztqt63bUl-M7cnkQuWiZIKQ2K7xP
 ```
 
-| Parámetro | Valores | Si falta |
+Así el enlace es más corto y no se lee a simple vista. Además, el juego solo funciona con enlaces creados en el generador: si abres `index.html` sin `d`, o con un valor que no se puede descifrar, aparece un aviso y un botón **Crear mi enlace** que lleva al generador.
+
+| Dato | Valores | Si falta |
 |---|---|---|
-| `nombre` | Hasta 40 caracteres | «valiente» |
-| `tema` | `rosa` o `azul` | `rosa` |
-| `imagenes` | `nina` (carpeta `img/`) o `nino` (carpeta `img-nino/`) | `nina` |
-| `lugar` | Hasta 80 caracteres | «donde los Reyes lo han escondido» |
-| `peluche` | Hasta 40 caracteres | «tu peluche» |
-| `palabra` | Exactamente 5 letras | `REYES` |
-| `segundos` | De 5 a 300 | 30 |
-
-Los espacios se escriben como `%20`. El generador lo hace automáticamente.
-
-### Ejemplos listos para copiar
-
-**Tema rosa, con todo personalizado**
-
-```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Mar%C3%ADa&tema=rosa&peluche=Stitch&lugar=en%20el%20brasero
-```
-
-**Tema azul**
-
-```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Jos%C3%A9&tema=azul&imagenes=nino&peluche=Spiderman&lugar=en%20el%20armario%20del%20pasillo
-```
-
-**Con palabra propia y más tiempo hasta la pista extra**
-
-```
-https://joserra39.github.io/juego_reyes_magos/index.html?nombre=Ana&tema=rosa&lugar=junto%20al%20Bel%C3%A9n&palabra=MAGIA&segundos=60
-```
+| Nombre | Hasta 40 caracteres | Obligatorio |
+| Tema | `rosa` o `azul` | `rosa` |
+| Ilustraciones | `nina` o `nino` | `nina` |
+| Dónde está el tesoro | Hasta 80 caracteres | Obligatorio |
+| Peluche | Hasta 40 caracteres | «tu peluche» |
+| Palabra secreta | Exactamente 5 letras | `REYES` |
+| Segundos hasta la pista extra | De 5 a 300 | 30 |
+| Código personal secreto | 20 letras y números | Se usan las imágenes generales |
 
 > Una palabra con otra longitud que no sea 5 se ignora y el juego usa `REYES`.
 
-### Ejemplo de QR
+### Código personal secreto
 
-Este QR abre el primer ejemplo, el de María:
+Sirve para que un niño o una niña concretos vean sus propias ilustraciones. Funciona así:
 
-<img src="docs/qr-ejemplo.png" alt="Código QR de ejemplo que abre la misión para María" width="220">
+1. Inventa un código de 20 letras y números, por ejemplo uno generado por un gestor de contraseñas.
+2. Crea la carpeta `img/<código>/` y sube dentro las imágenes de esa persona, con los mismos nombres que las generales.
+3. Escribe el código en el generador. Viaja cifrado dentro del enlace.
+
+El juego busca cada imagen en este orden y usa la primera que encuentra:
+
+1. `img/<código>/`
+2. `img/nina/` o `img/nino/`, según las ilustraciones elegidas
+3. `img/nina/`
+
+Así solo tienes que subir las imágenes que quieras personalizar. Sin código, usa directamente `img/nina/` o `img/nino/`.
+
+> **Importante:** el código no es una contraseña. Si el repositorio es público, quien conozca el código puede abrir esas imágenes, y las herramientas del navegador muestran los datos del enlace. Que sea largo y no se publique es lo único que lo protege. No lo pegues en sitios públicos.
+
+### Enlaces anteriores
+
+Los enlaces y QR creados con versiones anteriores del generador (con `?nombre=...`) o con otro formato de `d` ya no funcionan. Hay que crearlos de nuevo.
+
+> El QR de ejemplo y las capturas de la carpeta `docs/` pertenecen a la versión anterior. Vuelve a generarlos si quieres que reflejen el generador actual, que ahora incluye el campo del código personal secreto.
 
 ---
 
 ## Las 5 pistas
 
-Son las mismas para todos los niños. Esconde **un sobre con una letra en cada lugar**.
+Son las mismas para todos los niños. Esconde **una tarjeta con una letra en cada lugar**.
 
-| # | Pista (resumen) | Lugar correcto | Sobre escondido en… |
+| # | Pista (resumen) | Lugar correcto | Tarjeta escondida en… |
 |---|---|---|---|
 | 1 | «Soy un armario que siempre tiene frío…» | 🧊 Nevera | La nevera |
 | 2 | «Por la noche vas a mí y con tu peluche duermes feliz…» | 🛏️ Cama | Bajo la almohada |
@@ -195,7 +197,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 
 ## Lista de comprobación antes de Reyes
 
-- [ ] Los 5 sobres con letras están escondidos en sus lugares.
+- [ ] Los 5 tarjetas con letras están escondidas en sus lugares.
 - [ ] El tesoro está donde indica el campo «Dónde está el tesoro».
 - [ ] He escaneado el QR con un móvil y la web carga con el nombre correcto.
 - [ ] El tema de colores es el correcto (rosa o azul).
@@ -210,12 +212,16 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 | Problema | Solución |
 |---|---|
 | El QR no se escanea | Aumenta el tamaño, evita brillos y comprueba que el papel no está arrugado |
-| La web sale sin nombre | La URL no lleva `nombre=`. Genera otro QR con el generador |
-| Sale el tema equivocado | Falta `tema=azul` en la URL. Es rosa por defecto |
-| La palabra final es siempre `REYES` | La palabra de la URL no tenía exactamente 5 letras |
+| Aparece «Para jugar necesitas un enlace personalizado» | Se ha abierto `index.html` sin el parámetro `d`. Pulsa «Crear mi enlace» y genera el QR |
+| Aparece «Este enlace no es válido» | El enlace está incompleto, cortado o es de una versión anterior. Genera otro QR |
+| Sale el tema equivocado | Revisa el tema en el generador y crea el QR de nuevo |
+| La palabra final es siempre `REYES` | La palabra no tenía exactamente 5 letras |
 | Hay que empezar de nuevo | Recarga la página, pulsa el botón **↺** de la esquina superior derecha, o «Jugar de nuevo» en la pantalla final |
 | El botón 🔊 no suena | Revisa el volumen y el modo silencio. La voz depende del móvil |
-| No se ven los dibujos | Falta la imagen en `img/` o el nombre no coincide (distingue mayúsculas) |
+| No se ven los dibujos | Falta la imagen o el nombre no coincide. Deben ser `.webp` y estar en `img/nina/`, `img/nino/` o `img/<código>/`. Distingue mayúsculas |
+| Con código personal salen las imágenes generales | La carpeta `img/<código>/` no existe, el nombre no coincide exactamente con el código o falta ese archivo |
+| El generador dice que el código no es válido | Debe tener exactamente 20 letras y números, sin espacios ni símbolos |
+| El generador no crea el enlace | El cifrado necesita HTTPS o `localhost`. Ábrelo desde GitHub Pages |
 | El generador no dibuja el QR | Necesita conexión para cargar la librería de QR. Comprueba tu internet |
 
 ---
@@ -223,7 +229,8 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 ## Privacidad
 
 - La web **no recoge ni envía datos**. No hay servidor, cuentas ni analítica.
-- El **nombre del niño** solo viaja dentro del enlace y del QR. No está escrito en el código del repositorio.
+- Los datos del niño o la niña (nombre, lugar del tesoro, código personal) viajan **cifrados** dentro del enlace y del QR. No están escritos en el código del repositorio.
+- El cifrado dificulta leer o editar el enlace, pero no es seguridad fuerte: la clave está en el código público. Un usuario con conocimientos técnicos podría descifrarlo.
 - No se guarda ningún progreso: al recargar, la misión empieza de nuevo.
 - Las páginas llevan `noindex`, para que los buscadores no las indexen.
 - La voz (🔊) la genera el propio dispositivo.
@@ -241,17 +248,35 @@ No hace falta para usar el juego. Es solo para ajustar pistas, textos o imágene
 
 ```
 .
-├── index.html       # El juego
-├── generador.html   # Formulario que crea la URL y el QR
+├── index.html       # El juego: descifra el parámetro d y carga las imágenes
+├── generador.html   # Formulario que cifra los datos y crea la URL y el QR
 ├── README.md
 ├── docs/            # Capturas de este README
-└── img/             # Ilustraciones del juego
-    ├── bienvenida.png   ├── nevera.png   ├── cama.png
-    ├── bano.png         ├── zapatos.png  ├── arbol.png
-    ├── sofa.png         ├── cocina.png   └── final.png
+└── img/
+    ├── nina/        # Ilustraciones por defecto (niña)
+    ├── nino/        # Ilustraciones versión niño
+    └── <código>/    # Una carpeta por código personal secreto (20 caracteres)
 ```
 
-Opcional: una carpeta `img-nino/` con las mismas imágenes en versión niño. Se usa cuando eliges «Niño» en las ilustraciones. Si falta alguna, se usa la de `img/`.
+Cada carpeta de imágenes contiene los mismos archivos, todos en formato **WebP**:
+
+```
+bienvenida.webp   nevera.webp   cama.webp     bano.webp    zapatos.webp
+arbol.webp        sofa.webp     cocina.webp   final.webp
+```
+
+`img/nina/` es la carpeta de respaldo final, así que debe tener todas las imágenes. En `img/nino/` y en las carpetas por código solo hacen falta las que quieras cambiar.
+
+### Formato de las imágenes
+
+- **Formato:** WebP con calidad 80. Lo muestran los móviles desde 2020 y pesa mucho menos que el PNG.
+- **Tamaño:** 400 × 400 px para los cuadros de los lugares. Para `bienvenida.webp` y `final.webp`, que ocupan todo el ancho, 800 × 800 px.
+- **Conversión de ejemplo:** `cwebp -q 80 -m 6 entrada.png -o salida.webp`
+
+### Claves y direcciones
+
+- **Clave de cifrado:** la constante `CLAVE` está al principio del script de `index.html` y de `generador.html`. Debe ser idéntica en los dos. Si la cambias, los enlaces ya repartidos dejan de funcionar.
+- **Dirección del juego:** el generador la calcula con la ubicación de `index.html` junto a él. No hay ninguna dirección fija en el código.
 
 ### Cambiar una pista
 
@@ -261,11 +286,11 @@ En `index.html`, dentro de `CONTENT.pistas`, cada pista tiene:
 - `correcta`: el lugar acertado (`nevera`, `cama`, `bano`, `zapatos`, `sofa`, `cocina` o `arbol`).
 - `opciones`: los 4 lugares que se muestran.
 
-Los lugares disponibles están en el objeto `LUGARES`, con su nombre, emoji y descripción de imagen. Para añadir un lugar nuevo, define su entrada y sube `img/NOMBRE.png`.
+Los lugares disponibles están en el objeto `LUGARES`, con su nombre, emoji y descripción de imagen. Para añadir un lugar nuevo, define su entrada y sube `NOMBRE.webp` a `img/nina/` (y a las otras carpetas si quieres versión propia).
 
 ### Cambiar los textos de bienvenida o final
 
-Edita `CONTENT.bienvenida.texto` y `CONTENT.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los valores de la URL.
+Edita `CONTENT.bienvenida.texto` y `CONTENT.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los datos del enlace.
 
 ### Publicar los cambios
 
