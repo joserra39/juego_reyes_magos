@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Cómo preparar la Misión Reyes Magos paso a paso: rellenar el generador, descargar e imprimir el QR, esconder las tarjetas y jugar.">
+    <meta name="theme-color" content="#521640">
+    <title>Instrucciones · Misión Reyes Magos</title>
+    <link rel="icon" type="image/svg+xml" href="img/icono-corona.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/instrucciones.css">
+    <script type="module" src="js/donacion.js"></script>
+  </head>
+  <body>
+    <header class="sitio-cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">👑 Misión Reyes Magos</a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="generador.html">Generador</a></li>
+            <li><a href="instrucciones.html" aria-current="page">Instrucciones</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor contenido">
+      <h1 class="titulo-pagina">Cómo preparar <span>la misión</span></h1>
+      <p class="entradilla">Necesitas un móvil u ordenador, una impresora, cinco tarjetas de papel y unos 15 minutos.</p>
+
+      <ol class="pasos">
+        <li class="card paso">
+          <h2>Rellena el generador</h2>
+          <p>Abre el <a class="enlace" href="generador.html">generador</a> y completa los datos obligatorios:</p>
+          <ul>
+            <li><strong>Nombre</strong> del niño o la niña.</li>
+            <li><strong>Tema de colores</strong>, rosa o azul, e <strong>ilustraciones</strong>, niña o niño.</li>
+            <li><strong>Dónde está el tesoro</strong>. Completa la frase «¡El tesoro está …!», por ejemplo «en el armario del pasillo».</li>
+          </ul>
+          <p>Si quieres, añade su peluche, otra palabra secreta de 5 letras (si no, será REYES) y los segundos que tarda en salir la pista extra. Después pulsa <strong>Generar URL y QR</strong>.</p>
+        </li>
+
+        <li class="card paso">
+          <h2>Copia el enlace o descarga el QR</h2>
+          <p>Con <strong>Copiar URL</strong> guardas el enlace, por ejemplo para enviártelo al móvil. Con <strong>Descargar PNG</strong> guardas la imagen del QR.</p>
+          <p>Pulsa <strong>Probar enlace</strong> y comprueba que el nombre y los colores son correctos.</p>
+        </li>
+
+        <li class="card paso">
+          <h2>Imprime el QR</h2>
+          <p>El botón <strong>Imprimir</strong> lo saca a 6 cm. Si lo imprimes por tu cuenta, que mida al menos 3 × 3 cm, en negro sobre papel blanco mate.</p>
+          <p>Escanéalo ya impreso con el móvil que vayáis a usar.</p>
+        </li>
+
+        <li class="card paso">
+          <h2>Esconde el QR y las tarjetas</h2>
+          <p>Pega el QR en el fondo de la caja de carbón dulce y deja los regalos en el sitio que escribiste.</p>
+          <p>Escribe una letra de la palabra secreta en cada tarjeta y esconde una en cada lugar:</p>
+          <div class="tabla-marco">
+            <table>
+              <caption class="oculto-visual">Dónde va cada tarjeta, con la palabra REYES como ejemplo</caption>
+              <thead>
+                <tr><th scope="col">Pista</th><th scope="col">Escondite</th><th scope="col">Letra</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>En la nevera</td><td>R</td></tr>
+                <tr><td>2</td><td>Bajo la almohada</td><td>E</td></tr>
+                <tr><td>3</td><td>En el baño, junto al cepillo de dientes</td><td>Y</td></tr>
+                <tr><td>4</td><td>Junto a los zapatos</td><td>E</td></tr>
+                <tr><td>5</td><td>Bajo el árbol de Navidad</td><td>S</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+
+        <li class="card paso">
+          <h2>¡A jugar!</h2>
+          <p>Escanead el QR. Cada pista tiene cuatro dibujos: al tocar el correcto, toca ir a ese sitio a buscar la tarjeta. Con las cinco letras se forma la palabra secreta y se descubre el tesoro.</p>
+          <p>Si se atasca, «Necesito ayuda» da otra pista y «Escúchalo» la lee en voz alta. El avance no se guarda: al recargar la página, la misión empieza de nuevo.</p>
+        </li>
+      </ol>
+
+      <div class="cierre">
+        <a class="cta" href="generador.html">Crear mi QR</a>
+        <a class="donar" data-donacion target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>Una donación voluntaria, gracias</small></span></a>
+      </div>
+    </main>
+
+    <footer class="sitio-pie">
+      <div class="contenedor">
+        <p>Una gymkana casera para el día de Reyes. Gratis, sin anuncios y sin recoger datos.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+/* Generador de enlace y QR */
+.columnas {
+  display: grid;
+  gap: 20px;
+}
+
+/* minmax(0, …) evita que el lienzo del QR ensanche la columna. */
+@media (min-width: 760px) {
+  .columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ---------- Campos ---------- */
+.formulario > label,
+.resultado > label,
+.resultado h3,
+legend {
+  display: block;
+  margin: 16px 0 6px;
+  padding: 0;
+  color: inherit;
+  font: 800 1rem/1.55 var(--body);
+  letter-spacing: .01em;
+}
+
+.formulario > .oculto-visual + label,
+.resultado > .oculto-visual + label {
+  margin-top: 0;
+}
+
+legend {
+  margin-top: 0;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulario small {
+  color: var(--apagado);
+  font-size: .83rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--campo);
+  color: var(--escarcha);
+  font: inherit;
+  font-weight: 700;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+textarea {
+  min-height: 112px;
+  line-height: 1.5;
+  resize: vertical;
+  word-break: break-all;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--apagado);
+  opacity: .7;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+.opciones label:has(input:checked) {
+  outline: none;
+  border-color: var(--ambar);
+  box-shadow: 0 0 0 3px rgb(255 200 87/.28);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--coral);
+}
+
+.mayusculas {
+  text-transform: uppercase;
+}
+
+input[type="text"].codigo {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* ---------- Opciones y casilla ---------- */
+.opciones {
+  display: flex;
+  gap: 10px;
+}
+
+.opciones label {
+  position: relative;
+  flex: 1;
+  padding: 12px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--campo);
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, transform .1s;
+}
+
+.opciones label:active {
+  transform: scale(.98);
+}
+
+.opciones input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opciones label:has(input:focus-visible) {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.muestra {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 4px 0 2px;
+  border: 2px solid rgb(255 255 255/.7);
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+
+.muestra-rosa {
+  background: linear-gradient(135deg, #ff7fbf, #a83a82);
+}
+
+.muestra-azul {
+  background: linear-gradient(135deg, #5fb3ff, #1c4f9c);
+}
+
+.formulario > .casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.casilla input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ambar);
+}
+
+.formulario .cta {
+  margin-top: 20px;
+}
+
+/* ---------- Mensajes y acciones ---------- */
+.error,
+.estado {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-weight: 800;
+}
+
+.error {
+  color: var(--coral);
+}
+
+.estado {
+  color: var(--menta);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.resultado .donar {
+  margin-top: 24px;
+}
+
+.nota-donacion {
+  margin: 14px 0 0;
+  color: var(--apagado);
+  font-size: .92rem;
+  text-align: center;
+}
+
+/* ---------- QR ---------- */
+.qr-marco {
+  display: grid;
+  place-items: center;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(0 0 0/.3);
+}
+
+.qr-marco canvas {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.qr-vacio {
+  margin: 0;
+  padding: 34px 0;
+  color: #5d6278;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Impresión: solo el QR, a 6 cm y centrado ---------- */
+@media print {
+  @page {
+    margin: 1cm;
+  }
+
+  body {
+    min-height: 0;
+    background: #fff;
+  }
+
+  body::before,
+  .sitio-cabecera,
+  .sitio-pie,
+  main > :not(.columnas),
+  .formulario,
+  .resultado > :not(.qr-marco) {
+    display: none !important;
+  }
+
+  .contenido,
+  .columnas,
+  .resultado,
+  .qr-marco {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .qr-marco canvas {
+    display: block;
+    width: 6cm;
+    margin: 0 auto;
+  }
+}
