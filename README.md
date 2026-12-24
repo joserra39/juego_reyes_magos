@@ -5,7 +5,7 @@ Una pequeña gymkana digital para el día de Reyes. Los Reyes dejan **carbón du
 - 🎒 Pensado para niños de unos **5 a 8 años**, acompañados por un adulto.
 - 🔒 **No recoge datos**: sin cuentas, sin anuncios, sin cookies de seguimiento.
 - 💸 **100 % gratuito**: funciona con GitHub Pages.
-- 🎨 Tema **rosa** o **azul** según elijas.
+- 🎨 Tema **rosa**, **azul**, **verde**, **amarillo** o **arcoíris**.
 
 | Pantalla de bienvenida (tema rosa) | Una pista (tema rosa) | Una pista (tema azul) |
 |---|---|---|
@@ -90,7 +90,7 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 
 1. Escribe el **nombre** del niño o la niña.
 2. Elige las **ilustraciones**: **Niña** (carpeta `img/nina/`) o **Niño** (carpeta `img/nino/`).
-3. Elige el **tema de colores**: **rosa** o **azul**. Es solo cuestión de gustos, sin relación con ser niño o niña. El fondo de la página cambia al instante para que veas el resultado.
+3. Elige el **tema de colores**: **rosa**, **azul**, **verde**, **amarillo** o **arcoíris**. Es solo cuestión de gustos, sin relación con ser niño o niña. Pulsa «Probar enlace» para ver el resultado en el juego.
 4. Indica **dónde está el tesoro**, completando la frase «¡El tesoro está …!».
 5. Si quieres, añade el **peluche**, una **palabra secreta de 5 letras**, los **segundos** hasta la pista extra y un **código personal secreto** para usar imágenes propias de ese niño o niña.
 6. Pulsa **✨ Generar URL y QR**.
@@ -106,7 +106,7 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 |---|---|---|
 | Nombre | ✅ Sí | Aparece en los mensajes del juego |
 | Ilustraciones | ✅ Sí | Niña (`img/nina/`) o Niño (`img/nino/`) |
-| Tema de colores | ✅ Sí | Rosa o azul, el que más le guste |
+| Tema de colores | ✅ Sí | Rosa, azul, verde, amarillo o arcoíris |
 | Dónde está el tesoro | ✅ Sí | Texto de la pantalla final |
 | Peluche | No | Se menciona en la pista de la cama |
 | Palabra secreta | No | **Exactamente 5 letras**. Por defecto, `REYES` |
@@ -132,7 +132,7 @@ Así el enlace es más corto y no se lee a simple vista. Además, el juego solo 
 | Dato | Valores | Si falta |
 |---|---|---|
 | Nombre | Hasta 40 caracteres | Obligatorio |
-| Tema | `rosa` o `azul` | `rosa` |
+| Tema | `rosa`, `azul`, `verde`, `amarillo` o `arcoiris` | `rosa` |
 | Ilustraciones | `nina` o `nino` | `nina` |
 | Dónde está el tesoro | Hasta 80 caracteres | Obligatorio |
 | Peluche | Hasta 40 caracteres | «tu peluche» |
@@ -204,7 +204,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 - [ ] Los 5 tarjetas con letras están escondidas en sus lugares.
 - [ ] El tesoro está donde indica el campo «Dónde está el tesoro».
 - [ ] He escaneado el QR con un móvil y la web carga con el nombre correcto.
-- [ ] El tema de colores es el correcto (rosa o azul).
+- [ ] El tema de colores es el correcto.
 - [ ] Se oye bien el botón 🔊 con el volumen del móvil.
 - [ ] He recorrido las 5 pistas yo mismo, para comprobar el orden.
 - [ ] El QR está pegado en el fondo de la caja.
@@ -257,7 +257,7 @@ No hace falta para usar el juego. Es solo para ajustar pistas, textos o imágene
 ├── instrucciones.html   # Guía paso a paso
 ├── reto.html            # El juego y las plantillas de sus pantallas
 ├── 404.html
-├── css/                 # base.css (compartido) y una hoja por página
+├── css/                 # base.css (compartida), sitio.css (web), temas.css (colores del reto) y una hoja por página
 ├── js/
 │   ├── config.js        # URL de donación y nombre de la página del juego
 │   ├── crypto.js        # Cifrado y descifrado, compartido por generador y reto

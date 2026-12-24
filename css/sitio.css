@@ -1,0 +1,288 @@
+/* Aspecto de la web (inicio, generador, instrucciones y 404): cielo de noche con la estrella y
+   las dunas, y debajo un fondo claro. El reto no usa esta hoja. */
+html {
+  color-scheme: light;
+  background: #edf3f1;
+}
+
+body {
+  --noche: #12383e;
+  --noche-rgb: 18 56 62;
+  --cielo: linear-gradient(#0d2b30, #1a5057);
+  --estrella: #ffd978;
+  --texto-noche: #d5e7e5;
+  --arena: #edf3f1;
+  --panel: #1d5157;
+  --campo: #f8fbfa;
+  --titulo: #12383e;
+  --escarcha: #24393c;
+  --apagado: #4f6669;
+  --ambar: #0f666b;
+  --tinta: #2a1b00;
+  --cta: #c23f2b;
+  --cta-osc: #8c2717;
+  --menta: #17694a;
+  --coral: #b3261e;
+  --glass: #fff;
+  --glass-2: #e4eeec;
+  --borde: #c8d6d4;
+  --borde-campo: #a9c4c2;
+  --fondo: none;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--arena);
+}
+
+/* Franja de cielo detrás de la cabecera y el título. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 270px;
+  pointer-events: none;
+  background:
+    url("../img/dunas.svg") bottom / 100% 64px no-repeat,
+    url("../img/estrella.svg") calc(50% + 330px) 66px / 230px auto no-repeat,
+    radial-gradient(1.6px 1.6px at 12% 38%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 28% 62%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 44% 30%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 63% 55%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 90% 34%, #fff, transparent),
+    var(--cielo);
+}
+
+/* Sin hueco junto al título, la franja va sin estrella grande para no taparlo. */
+@media (max-width: 899px) {
+  body::before {
+    background:
+      url("../img/dunas.svg") bottom / 100% 48px no-repeat,
+      radial-gradient(1.6px 1.6px at 12% 28%, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 78% 34%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 93% 62%, #fff, transparent),
+      var(--cielo);
+  }
+}
+
+@media (max-width: 599px) {
+  body::before {
+    height: 235px;
+  }
+}
+
+@media (max-width: 359px) {
+  body::before {
+    height: 290px;
+  }
+}
+
+.enlace {
+  color: var(--ambar);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Estructura de las páginas informativas ---------- */
+.contenedor {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+.contenido {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.titulo-pagina {
+  color: #fff;
+  margin: 0 0 .2em;
+  font-size: 1.9rem;
+}
+
+.titulo-pagina span {
+  color: var(--estrella);
+}
+
+.entradilla {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--texto-noche);
+}
+
+.sitio-cabecera {
+  border-bottom: 1px solid rgb(255 255 255/.16);
+}
+
+.sitio-cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-bottom: 6px;
+}
+
+.sitio-cabecera :focus-visible {
+  outline-color: var(--estrella);
+}
+
+.marca {
+  color: var(--estrella);
+  font: 800 1.02rem/1.1 var(--display);
+  letter-spacing: .02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+  margin: 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: rgb(255 255 255/.12);
+}
+
+.menu a[aria-current="page"] {
+  color: var(--estrella);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.sitio-pie {
+  border-top: 1px solid var(--borde);
+  color: var(--apagado);
+  font-size: .92rem;
+}
+
+.sitio-pie .contenedor {
+  padding-top: 18px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.sitio-pie p {
+  margin: 0;
+}
+
+/* En móvil la cabecera ocupa una sola fila: queda la corona y el texto, solo para lectores de pantalla. */
+@media (max-width: 599px) {
+  .sitio-cabecera .contenedor {
+    gap: 4px 8px;
+  }
+
+  .marca {
+    font-size: 1.5rem;
+  }
+
+  .marca-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .contenido {
+    padding-top: 16px;
+    padding-bottom: 28px;
+  }
+
+  .titulo-pagina {
+    font-size: 1.6rem;
+  }
+
+  .entradilla {
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 359px) {
+  .menu {
+    gap: 0;
+  }
+
+  .menu a {
+    padding: 0 7px;
+    font-size: .92rem;
+  }
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  padding: 22px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--borde), 0 8px 22px rgb(var(--noche-rgb)/.1);
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+/* ---------- Botones ---------- */
+.cta {
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cta-osc);
+}
+
+.cta:active,
+.donar:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.ghost {
+  border: 2px solid var(--borde-campo);
+  color: var(--ambar);
+}
+
+.donar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 18px;
+  border-radius: 14px;
+  background: #ffcf4a;
+  color: var(--tinta);
+  font: 800 1.1rem/1.15 var(--display);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #b97a0c;
+  transition: transform .1s, filter .2s;
+}
+
+.donar:hover {
+  filter: brightness(1.05);
+}
+
+.donar small {
+  display: block;
+  font: 700 .78rem/1.2 var(--body);
+  opacity: .85;
+}

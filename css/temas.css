@@ -1,0 +1,122 @@
+/* Temas de color del reto. El rosa es el de partida; cada tema redefine solo lo que cambia. */
+html {
+  color-scheme: dark;
+}
+
+body {
+  --noche: #521640;
+  --noche-rgb: 82 22 64;
+  --noche-2: #a83a82;
+  --panel: #7d2a63;
+  --campo: #3d1030;
+  --titulo: #fff;
+  --escarcha: #fff1f8;
+  --apagado: #f3c6dd;
+  --ambar: #ffc857;
+  --ambar-osc: #b97a0c;
+  --tinta: #2a1b00;
+  --cta: linear-gradient(180deg, #ffd978, #ffc857 45%, #ffb02e);
+  --cta-osc: #b97a0c;
+  --menta: #7fd8b5;
+  --coral: #ffc9b8;
+  --pic: #ffe3f0;
+  --glass: rgb(255 255 255/.08);
+  --glass-2: rgb(255 255 255/.14);
+  --borde: rgb(255 255 255/.18);
+  --sombra-texto: 0 2px 12px rgb(0 0 0/.25);
+  --fondo:
+    radial-gradient(90% 45% at 50% -5%, var(--noche-2), transparent 70%),
+    linear-gradient(180deg, rgb(var(--noche-rgb)/0) 55%, rgb(0 0 0/.35));
+  --sombra: 0 10px 30px rgb(0 0 0/.28);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 44% 34%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, #fff, transparent 60%),
+    radial-gradient(1.4px 1.4px at 78% 58%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 90% 28%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 88%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 55% 90%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 92% 82%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent 60%);
+}
+
+body[data-tema="azul"] {
+  --noche: #0b2a5b;
+  --noche-rgb: 11 42 91;
+  --noche-2: #2a7de1;
+  --panel: #1c4f9c;
+  --campo: #0f2a52;
+  --escarcha: #eef6ff;
+  --apagado: #bcd8f5;
+  --coral: #ffd0c0;
+  --pic: #dcecff;
+}
+
+body[data-tema="verde"] {
+  --noche: #0c3b29;
+  --noche-rgb: 12 59 41;
+  --noche-2: #1f8a57;
+  --panel: #1b6544;
+  --campo: #0a3021;
+  --escarcha: #effff6;
+  --apagado: #bfe8d2;
+  --menta: #a6f0cd;
+  --pic: #dcf5e6;
+}
+
+/* El amarillo es claro, así que el texto pasa a oscuro. */
+body[data-tema="amarillo"] {
+  --noche: #ffd338;
+  --noche-rgb: 255 211 56;
+  --noche-2: #fff1a8;
+  --panel: #ffe58a;
+  --campo: #4a3000;
+  --titulo: #3b2500;
+  --escarcha: #3b2500;
+  --apagado: #5c4100;
+  --ambar: #8a3f00;
+  --cta: linear-gradient(180deg, #ffa64d, #ff8a1f 45%, #f97400);
+  --cta-osc: #a84800;
+  --menta: #0b5a34;
+  --coral: #a3180c;
+  --glass: rgb(255 255 255/.45);
+  --glass-2: rgb(255 255 255/.65);
+  --borde: rgb(92 65 0/.28);
+  --sombra-texto: none;
+  --fondo:
+    radial-gradient(90% 45% at 50% -5%, var(--noche-2), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgb(255 150 0/.35));
+  --pic: #fff3c4;
+}
+
+body[data-tema="arcoiris"] {
+  --noche: #33206b;
+  --noche-rgb: 51 32 107;
+  --noche-2: #6a35a8;
+  --panel: #4a2f8f;
+  --campo: #2a1a5a;
+  --escarcha: #fff;
+  --apagado: #ece3ff;
+  --menta: #c4f7de;
+  --coral: #ffe0d6;
+  --glass: rgb(0 0 0/.24);
+  --glass-2: rgb(0 0 0/.36);
+  --borde: rgb(255 255 255/.32);
+  --fondo: linear-gradient(170deg, #a3203f, #9a4a12 20%, #7a6600 38%, #1b6b3c 56%, #1a55a6 76%, #642d99);
+  --pic: #efe6ff;
+}
+
+/* El verde de acierto es oscuro en este tema: la marca va en blanco. */
+body[data-tema="amarillo"] .tile.ok::after {
+  color: #fff;
+}

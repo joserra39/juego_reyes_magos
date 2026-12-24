@@ -6,13 +6,14 @@
 
    Formato del parámetro "d" (no cambiar: rompería los QR ya repartidos):
    base64url( IV de 8 bytes + texto cifrado + etiqueta de 64 bits )
-   Texto: 1.er carácter = banderas (1 = tema azul, 2 = imágenes de niño); después, los campos
+   Texto: 1.er carácter = cifra hexadecimal con el código del tema más 2 si las imágenes son
+   de niño (rosa y azul conservan los valores 0-3 de los primeros enlaces); después, los campos
    nombre, lugar, peluche, palabra, segundos y mejora separados por saltos de línea. */
 
 const CLAVE = "reyes-magos-2027";
 const BYTES_IV = 8;
 const BITS_ETIQUETA = 64;
-const BANDERA_AZUL = 1;
+const CODIGO_TEMA = { rosa: 0, azul: 1, verde: 4, amarillo: 5, arcoiris: 8 };
 const BANDERA_NINO = 2;
 
 export function hayCifradoDisponible() {
@@ -48,16 +49,17 @@ async function importarClave(uso) {
 }
 
 function serializar({ nombre, lugar, peluche, palabra, segundos, mejora, tema, imagenes }) {
-  const banderas = (tema === "azul" ? BANDERA_AZUL : 0) + (imagenes === "nino" ? BANDERA_NINO : 0);
+  const banderas = CODIGO_TEMA[tema] + (imagenes === "nino" ? BANDERA_NINO : 0);
   const campos = [nombre, lugar, peluche, palabra, segundos, mejora].map(campo => campo || "");
   while (campos.length && campos[campos.length - 1] === "") campos.pop();
-  return banderas + campos.join("\n");
+  return banderas.toString(16) + campos.join("\n");
 }
 
 function deserializar(texto) {
-  const banderas = Number(texto[0]);
+  const banderas = parseInt(texto[0], 16);
+  const tema = Object.keys(CODIGO_TEMA).find(nombre => CODIGO_TEMA[nombre] === (banderas & ~BANDERA_NINO));
   const campos = texto.slice(1).split("\n");
-  if (!(banderas >= 0 && banderas <= 3) || campos.length < 2) throw new Error("Formato de datos no válido");
+  if (Number.isNaN(banderas) || !tema || campos.length < 2) throw new Error("Formato de datos no válido");
   const [nombre, lugar, peluche, palabra, segundos, mejora] = campos;
   return {
     nombre,
@@ -66,7 +68,7 @@ function deserializar(texto) {
     palabra,
     segundos,
     mejora,
-    tema: banderas & BANDERA_AZUL ? "azul" : "rosa",
+    tema,
     imagenes: banderas & BANDERA_NINO ? "nino" : "nina"
   };
 }
