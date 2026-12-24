@@ -1,0 +1,111 @@
+/* Instrucciones paso a paso */
+.pasos {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.paso {
+  counter-increment: paso;
+}
+
+.paso h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+}
+
+.paso h2::before {
+  content: counter(paso);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd978, var(--ambar));
+  color: var(--tinta);
+}
+
+.paso p,
+.paso ul {
+  margin: 0 0 12px;
+}
+
+.paso > :last-child {
+  margin-bottom: 0;
+}
+
+.paso ul {
+  padding-left: 1.2em;
+}
+
+.tabla-marco {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+th {
+  color: var(--apagado);
+  font-weight: 800;
+}
+
+td:last-child {
+  color: var(--ambar);
+  font: 800 1.2rem/1 var(--display);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cierre {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+  margin-top: 28px;
+}
+
+@media (min-width: 600px) {
+  .cierre {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .pasos {
+    gap: 12px;
+  }
+
+  .paso h2 {
+    font-size: 1.25rem;
+  }
+
+  .paso h2::before {
+    width: 34px;
+    height: 34px;
+  }
+
+  .paso p,
+  .paso ul {
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+}

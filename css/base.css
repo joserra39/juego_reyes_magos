@@ -1,0 +1,429 @@
+/* Base compartida: fuentes, variables, reset, fondo, navegación, botones y tarjetas. */
+
+/* ---------- Fuentes autoalojadas (licencia OFL, ver carpeta fonts/) ---------- */
+@font-face {
+  font-family: "Baloo 2";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/baloo2-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Baloo 2";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/baloo2-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Variables: tema rosa (por defecto) y azul ---------- */
+:root {
+  --noche: #521640;
+  --noche-rgb: 82 22 64;
+  --noche-2: #a83a82;
+  --panel: #7d2a63;
+  --campo: #3d1030;
+  --escarcha: #fff1f8;
+  --apagado: #f3c6dd;
+  --ambar: #ffc857;
+  --ambar-2: #ffb02e;
+  --ambar-osc: #b97a0c;
+  --tinta: #2a1b00;
+  --menta: #7fd8b5;
+  --coral: #ffc9b8;
+  --glass: rgb(255 255 255/.08);
+  --glass-2: rgb(255 255 255/.14);
+  --borde: rgb(255 255 255/.18);
+  --sombra: 0 10px 30px rgb(0 0 0/.28);
+  --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+body.azul {
+  --noche: #0b2a5b;
+  --noche-rgb: 11 42 91;
+  --noche-2: #2a7de1;
+  --panel: #1c4f9c;
+  --campo: #0f2a52;
+  --escarcha: #eef6ff;
+  --apagado: #bcd8f5;
+  --coral: #ffd0c0;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+/* ---------- Fondo y tipografía ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--escarcha);
+  font: 600 1rem/1.55 var(--body);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--noche);
+  background-image:
+    radial-gradient(90% 45% at 50% -5%, var(--noche-2), transparent 70%),
+    linear-gradient(180deg, rgb(var(--noche-rgb)/0) 55%, rgb(0 0 0/.35));
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-color .3s;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, #fff, transparent 60%),
+    radial-gradient(1.6px 1.6px at 44% 34%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, #fff, transparent 60%),
+    radial-gradient(1.4px 1.4px at 78% 58%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 90% 28%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 88%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 55% 90%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 92% 82%, #fff, transparent 60%),
+    radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent 60%);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.enlace {
+  color: var(--ambar);
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+.oculto-visual {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Estructura de las páginas informativas ---------- */
+.contenedor {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+.contenido {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.titulo-pagina {
+  margin: 0 0 .2em;
+  font-size: 1.9rem;
+  text-shadow: 0 2px 12px rgb(0 0 0/.25);
+}
+
+.titulo-pagina span {
+  color: var(--ambar);
+}
+
+.entradilla {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--apagado);
+}
+
+.sitio-cabecera {
+  background: linear-gradient(180deg, rgb(var(--noche-rgb)/.78), rgb(var(--noche-rgb)/.35));
+  border-bottom: 1px solid var(--borde);
+}
+
+.sitio-cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-bottom: 6px;
+}
+
+.marca {
+  color: var(--ambar);
+  font: 800 1.02rem/1.1 var(--display);
+  letter-spacing: .02em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+  margin: 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--escarcha);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--glass-2);
+}
+
+.menu a[aria-current="page"] {
+  color: var(--ambar);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.sitio-pie {
+  border-top: 1px solid var(--borde);
+  color: var(--apagado);
+  font-size: .92rem;
+}
+
+.sitio-pie .contenedor {
+  padding-top: 18px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.sitio-pie p {
+  margin: 0;
+}
+
+/* En móvil la cabecera ocupa una sola fila: queda la corona y el texto, solo para lectores de pantalla. */
+@media (max-width: 599px) {
+  .sitio-cabecera .contenedor {
+    gap: 4px 8px;
+  }
+
+  .marca {
+    font-size: 1.5rem;
+  }
+
+  .marca-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .contenido {
+    padding-top: 16px;
+    padding-bottom: 28px;
+  }
+
+  .titulo-pagina {
+    font-size: 1.6rem;
+  }
+
+  .entradilla {
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 359px) {
+  .menu {
+    gap: 0;
+  }
+
+  .menu a {
+    padding: 0 7px;
+    font-size: .92rem;
+  }
+}
+
+/* ---------- Tarjetas y avisos ---------- */
+.card {
+  padding: 22px;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--glass-2), var(--glass));
+  box-shadow: inset 0 1px 0 rgb(255 255 255/.14), 0 14px 34px rgb(0 0 0/.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+
+.aviso {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--ambar);
+  border-radius: 14px;
+  background: rgb(255 200 87/.12);
+  font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffd978, var(--ambar) 45%, var(--ambar-2));
+  color: var(--tinta);
+  font: 800 1.25rem/1 var(--display);
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255/.55), 0 3px 0 var(--ambar-osc), 0 14px 28px rgb(0 0 0/.35);
+  transition: transform .1s, box-shadow .1s, filter .2s;
+}
+
+.cta:hover,
+.donar:hover {
+  filter: brightness(1.05);
+}
+
+.cta:active,
+.donar:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--ambar-osc), 0 6px 14px rgb(0 0 0/.35);
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--glass);
+  color: inherit;
+  font-size: .98rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .2s, transform .1s;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--glass-2);
+}
+
+.ghost:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+.ghost:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.donar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff0a8, #ffd23f 45%, #ffb400);
+  color: var(--tinta);
+  font: 800 1.1rem/1.15 var(--display);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255/.7), 0 3px 0 var(--ambar-osc), 0 0 0 3px rgb(255 224 102/.35), 0 0 26px rgb(255 200 40/.45), 0 12px 26px rgb(0 0 0/.35);
+  transition: transform .1s, filter .2s;
+}
+
+.donar small {
+  display: block;
+  font: 700 .78rem/1.2 var(--body);
+  opacity: .85;
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

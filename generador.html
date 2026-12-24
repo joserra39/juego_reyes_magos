@@ -2,646 +2,116 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#521640" id="themeColor">
+    <meta name="theme-color" content="#521640">
     <title>Generador de enlace y QR · Misión Reyes Magos</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg: #521640;
-        --bg-rgb: 82 22 64;
-        --bg2: #a83a82;
-        --card: #7d2a63;
-        --field: #3d1030;
-        --txt: #fff1f8;
-        --muted: #f3c6dd;
-        --acc: #ffc857;
-        --acc-2: #ffb02e;
-        --acc-dark: #b97a0c;
-        --acc-ink: #2a1b00;
-        --bad: #ffc9b8;
-        --ok: #7fd8b5;
-        --glass: rgb(255 255 255/.08);
-        --glass-2: rgb(255 255 255/.14);
-        --line: rgb(255 255 255/.18);
-        --display: "Baloo 2", "Trebuchet MS", ui-rounded, system-ui, sans-serif;
-        --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
-        color-scheme: dark;
-      }
-
-      body.azul {
-        --bg: #0b2a5b;
-        --bg-rgb: 11 42 91;
-        --bg2: #2a7de1;
-        --card: #1c4f9c;
-        --field: #0f2a52;
-        --txt: #eef6ff;
-        --muted: #bcd8f5;
-        --bad: #ffd0c0
-      }
-
-      * {
-        box-sizing: border-box
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        color: var(--txt);
-        font: 600 16px/1.55 var(--body);
-        -webkit-font-smoothing: antialiased;
-        background-color: var(--bg);
-        background-image: radial-gradient(90% 45% at 50% -5%, var(--bg2), transparent 70%), linear-gradient(180deg, rgb(var(--bg-rgb)/0) 55%, rgb(0 0 0/.35));
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        transition: background-color .3s
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        opacity: .5;
-        background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 60%), radial-gradient(1px 1px at 28% 72%, #fff, transparent 60%),
-          radial-gradient(1.6px 1.6px at 44% 34%, #fff, transparent 60%), radial-gradient(1px 1px at 63% 12%, #fff, transparent 60%),
-          radial-gradient(1.4px 1.4px at 78% 58%, #fff, transparent 60%), radial-gradient(1px 1px at 90% 28%, #fff, transparent 60%),
-          radial-gradient(1.2px 1.2px at 8% 88%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 55% 90%, #fff, transparent 60%),
-          radial-gradient(1px 1px at 92% 82%, #fff, transparent 60%), radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent 60%)
-      }
-
-      main {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 24px 18px 56px
-      }
-
-      h1 {
-        margin: .1em 0 .1em;
-        font: 800 1.7rem/1.15 var(--display);
-        letter-spacing: .01em;
-        color: #fff;
-        text-shadow: 0 2px 12px rgb(0 0 0/.25)
-      }
-
-      h1 span {
-        color: var(--acc)
-      }
-
-      p.sub {
-        color: var(--muted);
-        margin: 0 0 22px;
-        font-weight: 600
-      }
-
-      .cols {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px
-      }
-
-      @media(min-width:760px) {
-        .cols {
-          grid-template-columns: 1fr 1fr;
-          align-items: start
-        }
-      }
-
-      .card {
-        background: linear-gradient(180deg, var(--glass-2), var(--glass));
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 22px;
-        box-shadow: inset 0 1px 0 rgb(255 255 255/.14), 0 14px 34px rgb(0 0 0/.28);
-        -webkit-backdrop-filter: blur(10px);
-        backdrop-filter: blur(10px)
-      }
-
-      label {
-        display: block;
-        font-weight: 800;
-        margin: 16px 0 6px;
-        letter-spacing: .01em
-      }
-
-      .fixed {
-        margin: 0 0 6px;
-        padding: 10px 12px;
-        color: var(--muted);
-        font-size: .88rem;
-        word-break: break-all;
-        background: var(--glass);
-        border: 1px solid var(--line);
-        border-radius: 12px
-      }
-
-      .fixed code {
-        color: var(--acc);
-        font-weight: 700
-      }
-
-      small {
-        color: var(--muted);
-        font-weight: 600
-      }
-
-      input[type=text],
-      input[type=number],
-      input[type=url],
-      textarea {
-        width: 100%;
-        padding: 12px 14px;
-        border-radius: 14px;
-        border: 1px solid var(--line);
-        background: var(--field);
-        color: var(--txt);
-        font: inherit;
-        font-weight: 700;
-        transition: border-color .2s, box-shadow .2s
-      }
-
-      input::placeholder,
-      textarea::placeholder {
-        color: var(--muted);
-        opacity: .55
-      }
-
-      input:focus,
-      textarea:focus {
-        outline: none;
-        border-color: var(--acc);
-        box-shadow: 0 0 0 3px rgb(255 200 87/.28)
-      }
-
-      .radios {
-        display: flex;
-        gap: 10px
-      }
-
-      .radios label {
-        flex: 1;
-        margin: 0;
-        font-weight: 800;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px 10px;
-        cursor: pointer;
-        text-align: center;
-        background: var(--field);
-        transition: border-color .2s, box-shadow .2s, transform .1s
-      }
-
-      .radios label:active {
-        transform: scale(.98)
-      }
-
-      .radios input {
-        position: absolute;
-        opacity: 0
-      }
-
-      .radios label:has(input:checked) {
-        border-color: var(--acc);
-        box-shadow: 0 0 0 3px rgb(255 200 87/.28)
-      }
-
-      .radios .g,
-      .radios .b {
-        border-left: 0
-      }
-
-      .dot {
-        display: inline-block;
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        margin: 0 4px 0 2px;
-        vertical-align: -2px;
-        border: 2px solid rgb(255 255 255/.7)
-      }
-
-      .dot.rosa {
-        background: linear-gradient(135deg, #ff7fbf, #a83a82)
-      }
-
-      .dot.azul {
-        background: linear-gradient(135deg, #5fb3ff, #1c4f9c)
-      }
-
-      .check {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        font-weight: 600;
-        margin-top: 16px
-      }
-
-      .check input {
-        accent-color: var(--acc);
-        width: 18px;
-        height: 18px
-      }
-
-      button,
-      .btn {
-        font: inherit;
-        font-weight: 800;
-        border: 0;
-        border-radius: 14px;
-        padding: 12px 18px;
-        cursor: pointer;
-        text-decoration: none;
-        display: inline-block;
-        text-align: center;
-        transition: transform .1s, filter .2s, background .2s, box-shadow .1s
-      }
-
-      button:disabled {
-        opacity: .4;
-        cursor: not-allowed
-      }
-
-      .primary {
-        width: 100%;
-        margin-top: 20px;
-        padding: 15px 18px;
-        font: 800 1.2rem/1 var(--display);
-        letter-spacing: .01em;
-        color: var(--acc-ink);
-        background: linear-gradient(180deg, #ffd978, var(--acc) 45%, var(--acc-2));
-        box-shadow: inset 0 1px 0 rgb(255 255 255/.55), 0 3px 0 var(--acc-dark), 0 14px 28px rgb(0 0 0/.35)
-      }
-
-      .primary:hover {
-        filter: brightness(1.05)
-      }
-
-      .primary:active {
-        transform: translateY(3px);
-        box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--acc-dark), 0 6px 14px rgb(0 0 0/.35)
-      }
-
-      .sec {
-        background: var(--glass);
-        color: var(--txt);
-        border: 1px solid var(--line)
-      }
-
-      .sec:hover:not(:disabled) {
-        background: var(--glass-2)
-      }
-
-      .sec:active:not(:disabled) {
-        transform: scale(.97)
-      }
-
-      .row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 12px
-      }
-
-      textarea {
-        resize: vertical;
-        min-height: 112px;
-        word-break: break-all;
-        line-height: 1.5
-      }
-
-      #err {
-        color: var(--bad);
-        min-height: 1.4em;
-        margin: 12px 0 0;
-        font-weight: 800
-      }
-
-      #msg {
-        color: var(--ok);
-        min-height: 1.4em;
-        font-weight: 800;
-        margin: 12px 0 0
-      }
-
-      .qrbox {
-        background: #fff;
-        border-radius: 18px;
-        padding: 12px;
-        display: grid;
-        place-items: center;
-        margin-top: 8px;
-        box-shadow: 0 10px 24px rgb(0 0 0/.3)
-      }
-
-      canvas {
-        max-width: 100%;
-        height: auto;
-        image-rendering: pixelated
-      }
-
-      .empty {
-        color: #6a6f85;
-        text-align: center;
-        padding: 34px 0;
-        font-weight: 700
-      }
-
-      [hidden] {
-        display: none !important
-      }
-
-      .donar {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 22px;
-        min-height: 56px;
-        padding: 0 18px;
-        border-radius: 18px;
-        text-decoration: none;
-        text-align: center;
-        font: 800 1.1rem/1.15 var(--display);
-        color: var(--acc-ink);
-        background: linear-gradient(180deg, #fff0a8, #ffd23f 45%, #ffb400);
-        box-shadow: inset 0 1px 0 rgb(255 255 255/.7), 0 3px 0 var(--acc-dark), 0 0 0 3px rgb(255 224 102/.35), 0 0 26px rgb(255 200 40/.45), 0 12px 26px rgb(0 0 0/.35);
-        transition: transform .1s, filter .2s
-      }
-
-      .donar:hover {
-        filter: brightness(1.05)
-      }
-
-      .donar:active {
-        transform: translateY(3px);
-        box-shadow: inset 0 1px 0 rgb(255 255 255/.4), 0 0 0 var(--acc-dark), 0 6px 14px rgb(0 0 0/.35)
-      }
-
-      .donar small {
-        display: block;
-        font: 700 .78rem/1.2 var(--body);
-        color: var(--acc-ink);
-        opacity: .85
-      }
-
-      .hist li {
-        margin: 4px 0;
-        word-break: break-all;
-        font-size: .9rem;
-        color: var(--muted)
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="img/icono-enlace.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/generador.css">
+    <script src="js/contexto-seguro.js" defer></script>
+    <script src="vendor/qrcode.js" defer></script>
+    <script type="module" src="js/donacion.js"></script>
+    <script type="module" src="js/generador.js"></script>
   </head>
   <body>
-    <main>
-      <h1>🔗 Generador de <span>enlace y QR</span></h1>
-      <p class="sub">Rellena los datos, pulsa «Generar» y obtén la URL cifrada de la misión y su código QR. El juego solo funciona con enlaces creados aquí.</p>
+    <header class="sitio-cabecera">
+      <div class="contenedor">
+        <a class="marca" href="index.html">👑 <span class="marca-texto">Misión Reyes Magos</span></a>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="generador.html" aria-current="page">Generador</a></li>
+            <li><a href="instrucciones.html">Instrucciones</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-      <div class="cols">
-        <form class="card" id="f" autocomplete="off" novalidate>
-          <label for="nombre" style="margin-top:0">Nombre *</label>
-          <input type="text" id="nombre" maxlength="40" required>
+    <main class="contenedor contenido">
+      <h1 class="titulo-pagina">Generador de <span>enlace y QR</span></h1>
+      <p class="entradilla">Rellena los datos, pulsa «Generar» y obtén la URL cifrada de la misión y su código QR. El juego solo funciona con enlaces creados aquí.</p>
 
-          <label>Tema de colores * <small>(elige el que más le guste)</small></label>
-          <div class="radios">
-            <label class="g"><input type="radio" name="tema" value="rosa" checked> <span class="dot rosa"></span> Rosa</label>
-            <label class="b"><input type="radio" name="tema" value="azul"> <span class="dot azul"></span> Azul</label>
-          </div>
+      <p class="aviso" id="aviso-contexto" role="alert" hidden>Esta página necesita una conexión segura para cifrar el enlace. Ábrela desde su dirección HTTPS, no como archivo de tu ordenador (file://).</p>
+      <noscript><p class="aviso">El generador necesita JavaScript activado para funcionar.</p></noscript>
 
-          <label>Ilustraciones * <small>(qué dibujos usa el juego)</small></label>
-          <div class="radios">
-            <label class="g"><input type="radio" name="imagenes" value="nina" checked> 👧 Niña</label>
-            <label class="b"><input type="radio" name="imagenes" value="nino"> 👦 Niño</label>
-          </div>
+      <div class="columnas">
+        <form class="card formulario" id="formulario" autocomplete="off" novalidate>
+          <h2 class="oculto-visual">Datos de la misión</h2>
+
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" maxlength="40" required aria-describedby="error">
+
+          <fieldset>
+            <legend>Tema de colores * <small>(elige el que más le guste)</small></legend>
+            <div class="opciones">
+              <label><input type="radio" name="tema" value="rosa" checked> <span class="muestra muestra-rosa"></span> Rosa</label>
+              <label><input type="radio" name="tema" value="azul"> <span class="muestra muestra-azul"></span> Azul</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ilustraciones * <small>(qué dibujos usa el juego)</small></legend>
+            <div class="opciones">
+              <label><input type="radio" name="imagenes" value="nina" checked> <span aria-hidden="true">👧</span> Niña</label>
+              <label><input type="radio" name="imagenes" value="nino"> <span aria-hidden="true">👦</span> Niño</label>
+            </div>
+          </fieldset>
 
           <label for="lugar">Dónde está el tesoro * <small>(«¡El tesoro está …!»)</small></label>
-          <input type="text" id="lugar" maxlength="80" required>
+          <input type="text" id="lugar" maxlength="80" required aria-describedby="error">
 
           <label for="peluche">Peluche <small>(opcional)</small></label>
-          <input type="text" id="peluche" maxlength="40">
+          <input type="text" id="peluche" maxlength="40" aria-describedby="error">
 
           <label for="palabra">Palabra secreta <small>(opcional · exactamente 5 letras)</small></label>
-          <input type="text" id="palabra" maxlength="5" placeholder="REYES" style="text-transform:uppercase">
+          <input class="mayusculas" type="text" id="palabra" maxlength="5" placeholder="REYES" aria-describedby="error">
 
           <label for="segundos">Segundos hasta la pista extra <small>(opcional · 5 a 300)</small></label>
-          <input type="number" id="segundos" min="5" max="300" inputmode="numeric" placeholder="30">
+          <input type="number" id="segundos" min="5" max="300" inputmode="numeric" placeholder="30" aria-describedby="error">
 
           <label for="mejora">Código personal secreto <small>(opcional · 20 caracteres)</small></label>
-          <input type="text" id="mejora" maxlength="20" spellcheck="false" autocapitalize="off" style="font-family:var(--mono,monospace)">
+          <input class="codigo" type="text" id="mejora" maxlength="20" spellcheck="false" autocapitalize="off" aria-describedby="error">
 
-          <label class="check"><input type="checkbox" id="rotular" checked> Mostrar el nombre bajo el QR al descargarlo</label>
+          <label class="casilla"><input type="checkbox" id="rotular" checked> Mostrar el nombre bajo el QR al descargarlo</label>
 
-          <button class="primary" type="submit">✨ Generar URL y QR</button>
-          <p id="err" role="alert"></p>
+          <button class="cta" type="submit">✨ Generar URL y QR</button>
+          <p class="error" id="error" role="alert"></p>
         </form>
 
-        <section class="card" aria-live="polite">
-          <label for="out">URL generada</label>
-          <textarea id="out" readonly placeholder="Aquí aparecerá la URL…"></textarea>
-          <div class="row">
-            <button class="sec" id="copy" type="button" disabled>📋 Copiar URL</button>
-            <a class="btn sec" id="open" href="#" target="_blank" rel="noopener" hidden>↗️ Probar enlace</a>
-          </div>
-          <p id="msg"></p>
+        <section class="card resultado" aria-labelledby="titulo-resultado">
+          <h2 class="oculto-visual" id="titulo-resultado">Resultado</h2>
 
-          <label>Código QR</label>
-          <div class="qrbox" id="qrbox">
-            <div class="empty" id="empty">El QR aparecerá aquí</div><canvas id="qr" hidden></canvas>
+          <label for="url">URL generada</label>
+          <textarea id="url" readonly placeholder="Aquí aparecerá la URL…"></textarea>
+          <div class="acciones">
+            <button class="ghost" id="copiar" type="button" disabled>📋 Copiar URL</button>
+            <a class="ghost" id="probar" target="_blank" rel="noopener noreferrer" hidden>↗️ Probar enlace</a>
           </div>
-          <div class="row">
-            <button class="sec" id="dl" type="button" disabled>⬇️ Descargar PNG</button>
-            <button class="sec" id="print" type="button" disabled>🖨️ Imprimir</button>
+          <p class="estado" id="estado" role="status"></p>
+
+          <h3>Código QR</h3>
+          <div class="qr-marco">
+            <p class="qr-vacio" id="qr-vacio">El QR aparecerá aquí</p>
+            <canvas id="qr" role="img" aria-label="Código QR de la misión" hidden></canvas>
           </div>
-          <a class="donar" href="https://buy.stripe.com/3cIeVd8QZdld8Qb3L05J600" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>Una donación voluntaria, gracias</small></span></a>
-          <a class="btn sec" id="contacto" style="display:block;margin-top:14px">✉️ ¿Quieres una versión personalizada? Escríbeme</a>
+          <div class="acciones">
+            <button class="ghost" id="descargar" type="button" disabled>⬇️ Descargar PNG</button>
+            <button class="ghost" id="imprimir" type="button" disabled>🖨️ Imprimir</button>
+          </div>
+
+          <a class="donar" data-donacion target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span><span>Apoya proyectos como este<small>Una donación voluntaria, gracias</small></span></a>
+          <p class="nota-donacion">Para pedir una versión personalizada, haz una donación e indícalo en el mensaje.</p>
         </section>
       </div>
     </main>
 
-    <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
-    <script>
-      const $ = s => document.querySelector(s);
-      /* Dirección del juego: index.html en la misma carpeta que este generador */
-      /* Correo para quien quiera una versión personalizada. Sustitúyelo por el tuyo. */
-      const CONTACTO_EMAIL = "tu-correo@ejemplo.com";
-      $("#contacto").href = "mailto:" + CONTACTO_EMAIL + "?subject=" + encodeURIComponent("Quiero una versión personalizada de la Misión Reyes Magos") + "&body=" + encodeURIComponent("Hola, me gustaría una versión personalizada del juego.\n\nNombre del niño o la niña:\nImágenes propias (sí/no):\nComentarios:\n");
-      const BASE_URL = new URL("index.html", location.href).href;
-      /* Tema según género (mismos tonos que index.html) */
-      function aplicarTema() {
-        const azul = document.querySelector('input[name="tema"]:checked').value === "azul";
-        document.body.classList.toggle("azul", azul);
-        $("#themeColor").content = azul ? "#0b2a5b" : "#521640";
-      }
-      document.querySelectorAll('input[name="tema"]').forEach(r => r.addEventListener("change", aplicarTema));
-      aplicarTema();
-      const val = id => $("#" + id).value.trim();
-      const setMsg = (t, bad) => {
-        $("#msg").textContent = bad ? "" : t;
-      };
-
-      /* Cifrado AES-GCM de todos los datos en un único parámetro "d" (misma clave que index.html) */
-      const CLAVE = "reyes-magos-2027";
-      async function cifrar(o) {
-        /* Formato compacto: 1.er carácter = banderas (1 = tema azul, 2 = imágenes de niño); después, campos separados por salto de línea */
-        const flags = (o.t === "azul" ? 1 : 0) + (o.i === "nino" ? 2 : 0);
-        const campos = [o.n, o.l, o.p || "", o.w || "", o.s || "", o.m || ""];
-        while (campos.length && campos[campos.length - 1] === "") campos.pop();
-        const texto = flags + campos.join("\n");
-        const key = await crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode(CLAVE)), "AES-GCM", false, ["encrypt"]);
-        const iv = crypto.getRandomValues(new Uint8Array(8));
-        const ct = new Uint8Array(await crypto.subtle.encrypt({
-          name: "AES-GCM",
-          iv,
-          tagLength: 64
-        }, key, new TextEncoder().encode(texto)));
-        const all = new Uint8Array(8 + ct.length);
-        all.set(iv);
-        all.set(ct, 8);
-        let bin = "";
-        all.forEach(b => bin += String.fromCharCode(b));
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-      }
-
-      async function buildUrl() {
-        const err = $("#err");
-        err.textContent = "";
-        const url = new URL(BASE_URL);
-        const nombre = val("nombre");
-        if (!nombre) {
-          err.textContent = "El nombre es obligatorio.";
-          $("#nombre").focus();
-          return null;
-        }
-        if (!val("lugar")) {
-          err.textContent = "Indica dónde está el tesoro.";
-          $("#lugar").focus();
-          return null;
-        }
-        const palabra = val("palabra").toUpperCase();
-        if (palabra && !/^[A-ZÑÁÉÍÓÚÜ]{5}$/.test(palabra)) {
-          err.textContent = "La palabra secreta debe tener exactamente 5 letras, sin espacios ni números.";
-          $("#palabra").focus();
-          return null;
-        }
-        if (val("mejora") && !/^[A-Za-z0-9]{20}$/.test(val("mejora"))) {
-          err.textContent = "El código personal secreto debe tener exactamente 20 letras y números, sin espacios ni símbolos.";
-          $("#mejora").focus();
-          return null;
-        }
-        const seg = val("segundos");
-        if (seg && !(Number.isInteger(+seg) && +seg >= 5 && +seg <= 300)) {
-          err.textContent = "Los segundos deben ser un número entre 5 y 300.";
-          $("#segundos").focus();
-          return null;
-        }
-        const o = {
-          n: nombre,
-          t: document.querySelector('input[name="tema"]:checked').value,
-          l: val("lugar")
-        };
-        if (document.querySelector('input[name="imagenes"]:checked').value === "nino") o.i = "nino";
-        if (val("peluche")) o.p = val("peluche");
-        if (palabra) o.w = palabra;
-        if (seg) o.s = +seg;
-        if (val("mejora")) o.m = val("mejora");
-        return url.href + "?d=" + await cifrar(o);
-      }
-      const cv = $("#qr");
-
-      function drawQR(text, label) {
-        if (typeof qrcode === "undefined") throw new Error("No se pudo cargar la librería de QR. Comprueba tu conexión a Internet.");
-        const qr = qrcode(0, "M");
-        qr.addData(text);
-        qr.make();
-        const n = qr.getModuleCount(),
-          cell = 10,
-          quiet = 4;
-        const side = (n + quiet * 2) * cell;
-        const cap = label ? 70 : 0;
-        cv.width = side;
-        cv.height = side + cap;
-        const cx = cv.getContext("2d");
-        cx.fillStyle = "#fff";
-        cx.fillRect(0, 0, cv.width, cv.height);
-        cx.fillStyle = "#000";
-        for (let r = 0; r < n; r++)
-          for (let c = 0; c < n; c++)
-            if (qr.isDark(r, c)) cx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
-        if (label) {
-          cx.fillStyle = "#000";
-          cx.textAlign = "center";
-          cx.textBaseline = "middle";
-          let fs = 36;
-          cx.font = `700 ${fs}px system-ui,sans-serif`;
-          while (cx.measureText(label).width > side - 40 && fs > 14) {
-            fs -= 2;
-            cx.font = `700 ${fs}px system-ui,sans-serif`;
-          }
-          cx.fillText(label, side / 2, side + cap / 2 - 6);
-        }
-      }
-      let lastName = "";
-      $("#f").addEventListener("submit", async e => {
-        e.preventDefault();
-        let url;
-        try {
-          url = await buildUrl();
-        } catch (ex) {
-          $("#err").textContent = "No se pudo cifrar el enlace. Abre el generador desde una dirección HTTPS.";
-          return;
-        }
-        if (!url) return;
-        $("#out").value = url;
-        const a = $("#open");
-        a.href = url;
-        a.hidden = false;
-        lastName = val("nombre");
-        try {
-          drawQR(url, $("#rotular").checked ? lastName : "");
-          cv.hidden = false;
-          $("#empty").hidden = true;
-          ["copy", "dl", "print"].forEach(id => $("#" + id).disabled = false);
-          setMsg(url.length > 300 ? "URL generada (es larga: el QR será denso, pruébalo bien al escanear)." : "✅ URL y QR generados.");
-        } catch (ex) {
-          $("#err").textContent = ex.message;
-        }
-      });
-      $("#rotular").addEventListener("change", () => {
-        if (!cv.hidden && $("#out").value) drawQR($("#out").value, $("#rotular").checked ? lastName : "");
-      });
-      $("#copy").onclick = async () => {
-        const t = $("#out").value;
-        try {
-          await navigator.clipboard.writeText(t);
-        } catch (e) {
-          $("#out").select();
-          document.execCommand("copy");
-        }
-        setMsg("📋 URL copiada al portapapeles.");
-      };
-      $("#dl").onclick = () => {
-        const safe = lastName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "_").toLowerCase() || "reyes";
-        const a = document.createElement("a");
-        a.href = cv.toDataURL("image/png");
-        a.download = "qr_reyes_" + safe + ".png";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      };
-      $("#print").onclick = () => {
-        const w = window.open("", "_blank");
-        if (!w) {
-          $("#err").textContent = "El navegador bloqueó la ventana de impresión.";
-          return;
-        }
-        w.document.write(`<!doctype html><title>QR</title><body style="margin:0;display:grid;place-items:center;min-height:100vh"><img src="${cv.toDataURL("image/png")}" style="width:6cm"><script>onload=()=>{print()}<\/script>`);
-        w.document.close();
-      };
-    </script>
+    <footer class="sitio-pie">
+      <div class="contenedor">
+        <p>Gratis, sin anuncios y sin recoger datos.</p>
+      </div>
+    </footer>
   </body>
 </html>

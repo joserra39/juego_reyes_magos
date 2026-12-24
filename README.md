@@ -82,7 +82,7 @@ flowchart LR
 
 La página **`generador.html`** crea la URL personalizada y su código QR sin tocar código.
 
-🔗 **Abrir el generador:** <https://joserra39.github.io/juego_reyes_magos/generador.html>
+🔗 **Abrir el generador:** <https://yincana.daliax.es/generador.html>
 
 ![Formulario del generador vacío](docs/generador-vacio.png)
 
@@ -113,7 +113,9 @@ La página **`generador.html`** crea la URL personalizada y su código QR sin to
 | Segundos hasta la pista extra | No | De 5 a 300. Por defecto, 30 |
 | Código personal secreto | No | **Exactamente 20 letras y números**. Activa las imágenes de `img/<código>/` |
 
-El generador toma la dirección del juego de la suya propia: busca `index.html` en la misma carpeta desde la que lo abres. Para crear los QR definitivos, ábrelo desde GitHub Pages y no desde tu ordenador. Un QR creado desde `file:///` solo funciona en tu equipo.
+El generador toma la dirección del juego de la suya propia: busca `reto.html` en la misma carpeta desde la que lo abres. Para crear los QR definitivos, ábrelo desde la web publicada y no desde tu ordenador.
+
+> **Fija la dirección definitiva antes de imprimir.** Si cambias el dominio o el nombre del repositorio, los QR ya impresos seguirán apuntando a la dirección antigua.
 
 ---
 
@@ -122,10 +124,10 @@ El generador toma la dirección del juego de la suya propia: busca `index.html` 
 El generador no crea una dirección con varios parámetros. Reúne todos los datos del formulario, los cifra y los guarda en un único parámetro, `d`:
 
 ```
-https://joserra39.github.io/juego_reyes_magos/index.html?d=kPZ7iBKkA-ztqt63bUl-M7cnkQuWiZIKQ2K7xP
+https://yincana.daliax.es/reto.html?d=kPZ7iBKkA-ztqt63bUl-M7cnkQuWiZIKQ2K7xP
 ```
 
-Así el enlace es más corto y no se lee a simple vista. Además, el juego solo funciona con enlaces creados en el generador: si abres `index.html` sin `d`, o con un valor que no se puede descifrar, aparece un aviso y un botón **Crear mi enlace** que lleva al generador.
+Así el enlace es más corto y no se lee a simple vista. Además, el juego solo funciona con enlaces creados en el generador: si abres `reto.html` sin `d`, o con un valor que no se puede descifrar, aparece un aviso y un botón **Crear mi enlace** que lleva al generador.
 
 | Dato | Valores | Si falta |
 |---|---|---|
@@ -159,6 +161,8 @@ Así solo tienes que subir las imágenes que quieras personalizar. Sin código, 
 > **Importante:** el código no es una contraseña. Si el repositorio es público, quien conozca el código puede abrir esas imágenes, y las herramientas del navegador muestran los datos del enlace. Que sea largo y no se publique es lo único que lo protege. No lo pegues en sitios públicos.
 
 ### Enlaces anteriores
+
+Los QR que apuntan a `index.html?d=...` siguen funcionando: la página de inicio los lleva a `reto.html` con los mismos datos.
 
 Los enlaces y QR creados con versiones anteriores del generador (con `?nombre=...`) o con otro formato de `d` ya no funcionan. Hay que crearlos de nuevo.
 
@@ -212,7 +216,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 | Problema | Solución |
 |---|---|
 | El QR no se escanea | Aumenta el tamaño, evita brillos y comprueba que el papel no está arrugado |
-| Aparece «Para jugar necesitas un enlace personalizado» | Se ha abierto `index.html` sin el parámetro `d`. Pulsa «Crear mi enlace» y genera el QR |
+| Aparece «Para jugar necesitas un enlace personalizado» | Se ha abierto `reto.html` sin el parámetro `d`. Pulsa «Crear mi enlace» y genera el QR |
 | Aparece «Este enlace no es válido» | El enlace está incompleto, cortado o es de una versión anterior. Genera otro QR |
 | Sale el tema equivocado | Revisa el tema en el generador y crea el QR de nuevo |
 | La palabra final es siempre `REYES` | La palabra no tenía exactamente 5 letras |
@@ -222,7 +226,7 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 | Con código personal salen las imágenes generales | La carpeta `img/<código>/` no existe, el nombre no coincide exactamente con el código o falta ese archivo |
 | El generador dice que el código no es válido | Debe tener exactamente 20 letras y números, sin espacios ni símbolos |
 | El generador no crea el enlace | El cifrado necesita HTTPS o `localhost`. Ábrelo desde GitHub Pages |
-| El generador no dibuja el QR | Necesita conexión para cargar la librería de QR. Comprueba tu internet |
+| El generador no dibuja el QR | No se ha cargado `vendor/qrcode.js`. Recarga la página |
 
 ---
 
@@ -232,9 +236,9 @@ Si tu casa no tiene alguno de estos sitios, lee la sección [Para quien quiera m
 - Los datos del niño o la niña (nombre, lugar del tesoro, código personal) viajan **cifrados** dentro del enlace y del QR. No están escritos en el código del repositorio.
 - El cifrado dificulta leer o editar el enlace, pero no es seguridad fuerte: la clave está en el código público. Un usuario con conocimientos técnicos podría descifrarlo.
 - No se guarda ningún progreso: al recargar, la misión empieza de nuevo.
-- Las páginas llevan `noindex`, para que los buscadores no las indexen.
+- El generador y el reto llevan `noindex`, para que los buscadores no los indexen.
 - La voz (🔊) la genera el propio dispositivo.
-- El generador carga la librería `qrcode-generator` desde `unpkg.com`. No se envían datos del formulario.
+- Las fuentes y la librería del QR están en el propio repositorio: la web no carga nada de otros servidores.
 
 > Este repositorio es **público**. Antes de publicar, comprueba que no contiene el nombre real ni fotos de un menor. Las ilustraciones deberían ser genéricas o no mostrar su cara.
 
@@ -248,15 +252,38 @@ No hace falta para usar el juego. Es solo para ajustar pistas, textos o imágene
 
 ```
 .
-├── index.html       # El juego: descifra el parámetro d y carga las imágenes
-├── generador.html   # Formulario que cifra los datos y crea la URL y el QR
-├── README.md
-├── docs/            # Capturas de este README
+├── index.html           # Inicio (y redirección de los QR antiguos)
+├── generador.html       # Formulario que crea la URL cifrada y el QR
+├── instrucciones.html   # Guía paso a paso
+├── reto.html            # El juego y las plantillas de sus pantallas
+├── 404.html
+├── css/                 # base.css (compartido) y una hoja por página
+├── js/
+│   ├── config.js        # URL de donación y nombre de la página del juego
+│   ├── crypto.js        # Cifrado y descifrado, compartido por generador y reto
+│   ├── validation.js    # Reglas de los datos
+│   ├── generador.js, qr.js, theme.js
+│   ├── contexto-seguro.js, donacion.js, redireccion.js, 404.js
+│   ├── reto.js          # Descifra el enlace y arranca el juego
+│   └── reto/            # Módulos del juego (contenido, mapa, pantallas, voz, confeti…)
+├── fonts/               # Baloo 2 y Nunito (licencia OFL)
+├── vendor/qrcode.js     # qrcode-generator 1.4.4 (licencia MIT)
+├── docs/                # Capturas de este README
 └── img/
-    ├── nina/        # Ilustraciones por defecto (niña)
-    ├── nino/        # Ilustraciones versión niño
-    └── <código>/    # Una carpeta por código personal secreto (20 caracteres)
+    ├── nina/            # Ilustraciones por defecto (niña)
+    ├── nino/            # Ilustraciones versión niño
+    └── <código>/        # Una carpeta por código personal secreto (20 caracteres)
 ```
+
+### Probar en local
+
+Los módulos de JavaScript y el cifrado no funcionan con `file://`. Desde la carpeta del proyecto:
+
+```
+python -m http.server 8000
+```
+
+Y abre <http://localhost:8000/>.
 
 Cada carpeta de imágenes contiene los mismos archivos, todos en formato **WebP**:
 
@@ -275,22 +302,22 @@ arbol.webp        sofa.webp     cocina.webp   final.webp
 
 ### Claves y direcciones
 
-- **Clave de cifrado:** la constante `CLAVE` está al principio del script de `index.html` y de `generador.html`. Debe ser idéntica en los dos. Si la cambias, los enlaces ya repartidos dejan de funcionar.
-- **Dirección del juego:** el generador la calcula con la ubicación de `index.html` junto a él. No hay ninguna dirección fija en el código.
+- **Clave de cifrado:** la constante `CLAVE` está en `js/crypto.js`. Si la cambias, los enlaces ya repartidos dejan de funcionar.
+- **Dirección del juego:** el generador la calcula con la ubicación de `reto.html` junto a él. No hay ninguna dirección fija en el código.
 
 ### Cambiar una pista
 
-En `index.html`, dentro de `CONTENT.pistas`, cada pista tiene:
+En `js/reto/contenido.js`, dentro de `CONTENIDO.pistas`, cada pista tiene:
 
 - `titulo`, `texto` y `extra`: el texto y su ayuda.
 - `correcta`: el lugar acertado (`nevera`, `cama`, `bano`, `zapatos`, `sofa`, `cocina` o `arbol`).
 - `opciones`: los 4 lugares que se muestran.
 
-Los lugares disponibles están en el objeto `LUGARES`, con su nombre, emoji y descripción de imagen. Para añadir un lugar nuevo, define su entrada y sube `NOMBRE.webp` a `img/nina/` (y a las otras carpetas si quieres versión propia).
+Los lugares disponibles están en el objeto `LUGARES` del mismo archivo, con su nombre, emoji y descripción de imagen. Para añadir un lugar nuevo, define su entrada y sube `NOMBRE.webp` a `img/nina/` (y a las otras carpetas si quieres versión propia).
 
 ### Cambiar los textos de bienvenida o final
 
-Edita `CONTENT.bienvenida.texto` y `CONTENT.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los datos del enlace.
+En `js/reto/contenido.js`, edita `CONTENIDO.bienvenida.texto` y `CONTENIDO.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los datos del enlace.
 
 ### Publicar los cambios
 

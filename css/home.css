@@ -1,0 +1,259 @@
+/* Página de inicio: ocupa justo una pantalla. La portada se queda con el alto que sobra;
+   si el texto no cabe (letra muy ampliada, pantalla diminuta), la página crece y se desplaza. */
+.inicio {
+  display: flex;
+  flex-direction: column;
+}
+
+.inicio-contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+/* ---------- Portada: en móvil, el texto va sobre la ilustración ---------- */
+.portada {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  margin: 0 -18px;
+}
+
+/* El degradado va con el texto: la ilustración queda limpia por encima. */
+.portada-textos {
+  flex: 1;
+  padding: 64px 18px 6px;
+  background: linear-gradient(to top, var(--noche), rgb(var(--noche-rgb)/.86) 60%, rgb(var(--noche-rgb)/0));
+}
+
+.portada-marco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.portada-marco img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.portada .titulo-pagina {
+  margin-bottom: .2em;
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.portada-texto {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.portada-nota {
+  display: none;
+  margin: 8px 0 0;
+  color: var(--apagado);
+}
+
+/* ---------- Tarjetas: en móvil, una fila cada una ---------- */
+.tarjetas {
+  display: grid;
+  gap: 10px;
+}
+
+.tarjeta {
+  display: grid;
+  grid-template-columns: auto 1fr 112px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 12px;
+  border-radius: 18px;
+}
+
+.tarjeta-icono {
+  grid-row: span 2;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.tarjeta h3 {
+  align-self: end;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.tarjeta p {
+  grid-column: 2;
+  align-self: start;
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.3;
+}
+
+.tarjeta > a {
+  grid-area: 1 / 3 / span 2;
+  min-height: 48px;
+  padding: 0 8px;
+  border-radius: 14px;
+  font: 800 1.02rem/1.1 var(--display);
+}
+
+.inicio .sitio-pie .contenedor {
+  padding-top: 8px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  font-size: .82rem;
+  text-align: center;
+}
+
+@media (min-height: 700px) {
+  .portada-nota {
+    display: block;
+  }
+}
+
+/* ---------- Móviles pequeños ---------- */
+@media (max-height: 600px) {
+  .inicio-contenido {
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+
+  .portada-textos {
+    padding-top: 40px;
+  }
+
+  .tarjetas {
+    gap: 8px;
+  }
+
+  .tarjeta {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .portada .titulo-pagina {
+    font-size: 1.6rem;
+  }
+
+  .portada-texto {
+    font-size: .95rem;
+  }
+
+  .tarjeta {
+    grid-template-columns: 1fr 96px;
+  }
+
+  .tarjeta-icono {
+    display: none;
+  }
+
+  .tarjeta p {
+    grid-column: 1;
+  }
+
+  .tarjeta > a {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Móvil apaisado: portada a la izquierda y tarjetas a la derecha ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .inicio-contenido {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .inicio-contenido > section {
+    flex: 1 1 0;
+  }
+
+  .portada .titulo-pagina {
+    font-size: 1.9rem;
+  }
+
+  .tarjetas {
+    gap: 6px;
+    align-content: center;
+    height: 100%;
+  }
+
+  .tarjeta {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .inicio .sitio-pie .contenedor {
+    padding-top: 2px;
+    padding-bottom: max(2px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 700px) and (min-height: 501px) {
+  .inicio-contenido {
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .portada {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+  }
+
+  .portada-textos {
+    padding: 0;
+    background: none;
+  }
+
+  .portada-marco {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    min-height: 130px;
+    border-radius: 28px;
+    box-shadow: var(--sombra);
+  }
+
+  .portada .titulo-pagina {
+    font-size: clamp(1.9rem, 7vh, 3.4rem);
+  }
+
+  .portada-texto {
+    font-size: 1.15rem;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .tarjeta {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: 16px;
+  }
+
+  .tarjeta-icono {
+    align-self: start;
+  }
+
+  .tarjeta > a {
+    grid-area: 3 / 1 / auto / -1;
+    margin-top: 12px;
+  }
+}
