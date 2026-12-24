@@ -319,6 +319,8 @@ Los lugares disponibles están en el objeto `LUGARES` del mismo archivo, con su 
 
 En `js/reto/contenido.js`, edita `CONTENIDO.bienvenida.texto` y `CONTENIDO.final.texto`. Puedes usar `{nombre}`, `{peluche}` y `{lugar}`, que se sustituyen por los datos del enlace.
 
+El botón «Para los mayores» de la pantalla final abre otra con la invitación a donar. Su texto está en `reto.html`, en `plantilla-apoyo`, y la dirección, en `js/config.js`.
+
 ### Publicar los cambios
 
 Cada commit en la rama `main` se publica solo en GitHub Pages en uno o dos minutos. Puedes seguirlo en la pestaña **Actions**.

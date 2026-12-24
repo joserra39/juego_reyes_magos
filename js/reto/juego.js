@@ -4,6 +4,7 @@ import { prepararConfeti } from "./confeti.js";
 import { CONTENIDO, TOTAL_PASOS } from "./contenido.js";
 import { HAY_MAPA } from "./mapa.js";
 import { mostrarPantalla } from "./pantalla.js";
+import { crearPantallaApoyo } from "./pantalla-apoyo.js";
 import { crearPantallaBienvenida } from "./pantalla-bienvenida.js";
 import { crearPantallaFinal } from "./pantalla-final.js";
 import { crearPantallaMapa } from "./pantalla-mapa.js";
@@ -43,8 +44,15 @@ export function iniciarJuego(datos) {
 
   function ganar() {
     pintarProgreso(TOTAL_PASOS, { enCurso: false });
-    mostrarPantalla(crearPantallaFinal(datos, { alRepetir: () => irA(0) }));
+    const final = crearPantallaFinal(datos, { alRepetir: () => irA(0), alApoyar: mostrarApoyo });
+    mostrarPantalla(final);
     for (let i = 0; i < RAFAGAS_FINALES; i++) setTimeout(lanzarConfeti, i * SEPARACION_RAFAGAS);
+
+    /* Al volver se muestra la misma pantalla final, sin repetir la voz ni el confeti. */
+    function mostrarApoyo() {
+      callar();
+      mostrarPantalla(crearPantallaApoyo(datos, { alVolver: () => mostrarPantalla(final) }));
+    }
   }
 
   botonReiniciar.addEventListener("click", () => {

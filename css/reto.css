@@ -470,6 +470,21 @@ h2:focus {
   font-size: .92rem;
 }
 
+/* Acceso discreto a la pantalla de donación: no compite con los botones del juego. */
+.enlace-mayores {
+  justify-self: center;
+  min-height: 40px;
+  margin: -4px 0 -8px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--apagado);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .center .tools {
   justify-content: center;
 }
