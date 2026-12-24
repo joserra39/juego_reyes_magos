@@ -475,7 +475,7 @@ h2:focus {
   justify-self: center;
   min-height: 40px;
   margin: -4px 0 -8px;
-  padding: 0 14px;
+  padding: 0 4px;
   border: 0;
   background: none;
   color: var(--apagado);
