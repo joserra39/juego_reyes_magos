@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="referrer" content="no-referrer">
     <meta name="description" content="Gymkana gratuita para el día de Reyes: crea un QR personalizado, escóndelo en la caja de carbón y deja que tu peque resuelva las pistas hasta encontrar sus regalos.">
     <meta name="theme-color" content="#521640">
@@ -15,10 +15,10 @@
     <script type="module" src="js/redireccion.js" async blocking="render"></script>
     <script type="module" src="js/donacion.js"></script>
   </head>
-  <body>
+  <body class="inicio">
     <header class="sitio-cabecera">
       <div class="contenedor">
-        <a class="marca" href="index.html">👑 Misión Reyes Magos</a>
+        <a class="marca" href="index.html">👑 <span class="marca-texto">Misión Reyes Magos</span></a>
         <nav aria-label="Principal">
           <ul class="menu">
             <li><a href="index.html" aria-current="page">Inicio</a></li>
@@ -29,14 +29,16 @@
       </div>
     </header>
 
-    <main class="contenedor contenido">
+    <main class="contenedor inicio-contenido">
       <section class="portada" aria-labelledby="titulo">
-        <div>
+        <div class="portada-textos">
           <h1 class="titulo-pagina" id="titulo">La misión de los <span>Reyes Magos</span></h1>
-          <p class="portada-texto">Los Reyes han dejado carbón dulce y, en el fondo de la caja, un código QR. Al escanearlo empieza una aventura de cinco pistas por toda la casa hasta dar con los regalos.</p>
+          <p class="portada-texto">Un QR en la caja de carbón, cinco pistas por la casa y, al final, los regalos.</p>
           <p class="portada-nota">Para peques de 5 a 8 años, con un adulto cerca.</p>
         </div>
-        <img class="portada-imagen" src="img/nina/bienvenida.webp" width="800" height="800" alt="Una niña abre sonriente una caja de carbón dulce que brilla, junto al árbol de Navidad; por la ventana se ve pasar a los tres Reyes Magos en camello.">
+        <div class="portada-marco">
+          <img src="img/nina/bienvenida.webp" width="800" height="800" alt="Una niña abre sonriente una caja de carbón dulce que brilla, junto al árbol de Navidad; por la ventana se ve pasar a los tres Reyes Magos en camello.">
+        </div>
       </section>
 
       <section aria-labelledby="titulo-opciones">
@@ -45,20 +47,20 @@
           <article class="card tarjeta">
             <span class="tarjeta-icono" aria-hidden="true">🔗</span>
             <h3>Generador</h3>
-            <p>Escribe el nombre, elige los colores y di dónde está el tesoro. Tendrás el enlace y el QR al momento.</p>
-            <a class="cta" href="generador.html">Crear mi QR</a>
+            <p>Crea el enlace y el QR con su nombre.</p>
+            <a class="cta" href="generador.html">Crear QR</a>
           </article>
           <article class="card tarjeta">
             <span class="tarjeta-icono" aria-hidden="true">📜</span>
             <h3>Instrucciones</h3>
-            <p>Qué preparar, dónde esconder cada tarjeta y cómo imprimir el QR para que funcione a la primera.</p>
-            <a class="ghost" href="instrucciones.html">Ver los pasos</a>
+            <p>Qué preparar y dónde esconderlo.</p>
+            <a class="ghost" href="instrucciones.html">Ver pasos</a>
           </article>
           <article class="card tarjeta">
             <span class="tarjeta-icono" aria-hidden="true">💖</span>
             <h3>Donación</h3>
-            <p>El juego es gratis. Si os ha gustado, puedes apoyarlo o pedir una versión personalizada en el mensaje.</p>
-            <a class="donar" data-donacion target="_blank" rel="noopener noreferrer">Hacer una donación</a>
+            <p>Apoya el juego o pide una versión personalizada.</p>
+            <a class="donar" data-donacion target="_blank" rel="noopener noreferrer">Donar</a>
           </article>
         </div>
       </section>
@@ -66,7 +68,7 @@
 
     <footer class="sitio-pie">
       <div class="contenedor">
-        <p>Una gymkana casera para el día de Reyes. Gratis, sin anuncios y sin recoger datos.</p>
+        <p>Gratis, sin anuncios y sin recoger datos.</p>
       </div>
     </footer>
   </body>

@@ -223,6 +223,24 @@ input[type="text"].codigo {
   text-align: center;
 }
 
+/* ---------- Móvil: menos aire entre campos ---------- */
+@media (max-width: 599px) {
+  .columnas {
+    gap: 14px;
+  }
+
+  .formulario > label,
+  .resultado > label,
+  .resultado h3,
+  fieldset {
+    margin-top: 12px;
+  }
+
+  textarea {
+    min-height: 84px;
+  }
+}
+
 /* ---------- Impresión: solo el QR, a 6 cm y centrado ---------- */
 @media print {
   @page {

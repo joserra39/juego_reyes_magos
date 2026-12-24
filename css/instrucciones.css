@@ -88,3 +88,24 @@ tbody tr:last-child td {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media (max-width: 599px) {
+  .pasos {
+    gap: 12px;
+  }
+
+  .paso h2 {
+    font-size: 1.25rem;
+  }
+
+  .paso h2::before {
+    width: 34px;
+    height: 34px;
+  }
+
+  .paso p,
+  .paso ul {
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+}

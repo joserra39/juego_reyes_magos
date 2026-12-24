@@ -7,11 +7,12 @@ body.azul {
   --pic: #dcecff;
 }
 
+/* El reto ocupa exactamente la pantalla, sin desplazamiento: los dibujos se adaptan al alto que queda. */
 .app {
   width: 100%;
   max-width: 480px;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   margin: 0 auto;
   padding: 0 18px;
   padding-left: max(18px, env(safe-area-inset-left));
@@ -26,8 +27,9 @@ body.azul {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 -18px 14px;
-  padding: max(12px, env(safe-area-inset-top)) 18px 12px;
+  flex: none;
+  margin: 0 -18px;
+  padding: max(8px, env(safe-area-inset-top)) 18px 8px;
   background: linear-gradient(180deg, rgb(var(--noche-rgb)/.78), rgb(var(--noche-rgb)/.35));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -137,27 +139,35 @@ main {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  margin: 0 -18px;
+  padding: 0 18px;
+  /* Red de seguridad: solo se desplaza si la letra está muy ampliada y no cabe. */
+  overflow: hidden auto;
 }
 
 .screen {
-  flex: 1;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  padding-bottom: 24px;
+  height: 100%;
+  padding-top: 10px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
   animation: entra .4s cubic-bezier(.2, .8, .2, 1);
 }
 
+/* Las entradas no se desplazan hacia abajo: harían aparecer la barra de scroll un instante. */
 @keyframes entra {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: scale(.985);
   }
 }
 
 /* Tipografía */
 h2 {
-  margin: 2px 0 10px;
-  font: 800 1.75rem/1.12 var(--display);
+  margin: 0 0 6px;
+  font: 800 clamp(1.4rem, 4vh, 2rem)/1.12 var(--display);
   letter-spacing: -.01em;
   text-wrap: balance;
   color: #fff;
@@ -169,10 +179,10 @@ h2:focus {
 }
 
 .clue {
-  margin: 0 0 16px;
-  padding: 16px 18px;
-  font-size: 1.18rem;
-  line-height: 1.55;
+  margin: 0 0 10px;
+  padding: clamp(8px, 1.6vh, 16px) 16px;
+  font-size: clamp(1rem, 2.4vh, 1.18rem);
+  line-height: 1.4;
   font-weight: 700;
   text-wrap: pretty;
   background: var(--glass);
@@ -183,14 +193,14 @@ h2:focus {
 
 .tools {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hint {
-  margin: 0 0 14px;
-  padding: 12px 16px;
+  margin: 0 0 10px;
+  padding: 8px 14px;
   border: 1px solid rgb(255 200 87/.35);
   border-left: 4px solid var(--ambar);
   border-radius: 14px;
@@ -201,8 +211,10 @@ h2:focus {
 
 /* Imagen de portada */
 .hero {
-  margin: 0 -18px 18px;
+  flex: 1 1 0;
   position: relative;
+  min-height: 110px;
+  margin: -10px -18px 12px;
 }
 
 .hero::after {
@@ -216,32 +228,34 @@ h2:focus {
 }
 
 .hero img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1/1;
+  height: 100%;
   object-fit: cover;
   border-radius: 0 0 32px 32px;
   background: var(--panel);
   box-shadow: var(--sombra);
 }
 
-.welcome h2 {
-  font-size: 2.1rem;
-}
 
 /* Opciones */
 .grid {
+  flex: 1 1 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 170px;
 }
 
 .tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 8px 8px 12px;
+  gap: 6px;
+  min-height: 0;
+  padding: 6px 6px 8px;
   border: 0;
   border-radius: 22px;
   background: #fff;
@@ -261,9 +275,10 @@ h2:focus {
 .tile .pic {
   position: relative;
   display: grid;
+  flex: 1 1 0;
   place-items: center;
-  aspect-ratio: 1/1;
-  border-radius: 15px;
+  min-height: 0;
+  border-radius: 16px;
   overflow: hidden;
   background: var(--pic);
   font-size: 3.2rem;
@@ -326,29 +341,34 @@ h2:focus {
 
 .msg {
   min-height: 1.6em;
-  margin: 14px 0 0;
+  margin: 8px 0 0;
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--coral);
 }
 
-/* Zona inferior fija */
+/* Tras acertar, los avisos dejan sitio al botón de continuar. */
+.resuelta .tools,
+.resuelta .hint,
+.resuelta .msg {
+  display: none;
+}
+
+/* Zona inferior */
 .dock {
-  position: sticky;
-  bottom: 0;
   display: grid;
-  gap: 12px;
-  margin: auto -18px 0;
-  padding: 40px 18px max(18px, env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--noche) 62%, rgb(var(--noche-rgb)/0));
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
   text-align: center;
-  animation: sube .4s cubic-bezier(.2, .8, .2, 1);
+  animation: aparece .4s cubic-bezier(.2, .8, .2, 1);
 }
 
 .dock p {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.02rem;
+  line-height: 1.35;
   font-weight: 800;
   color: var(--menta);
 }
@@ -357,29 +377,25 @@ h2:focus {
   justify-self: center;
 }
 
-@keyframes sube {
+@keyframes aparece {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: scale(.94);
   }
 }
 
-.spacer {
-  flex: 1;
-  min-height: 20px;
-}
 
 /* Palabra secreta */
 .slots {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin: 22px 0;
+  margin: clamp(8px, 3vh, 28px) 0;
 }
 
 .slot {
-  width: clamp(40px, 12vw, 60px);
+  flex: 0 1 clamp(40px, 12vw, 60px);
+  min-width: 0;
   height: clamp(54px, 17vw, 74px);
   display: grid;
   place-items: center;
@@ -404,14 +420,15 @@ h2:focus {
 
 .keys {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .key {
-  width: 62px;
+  flex: 0 1 62px;
+  min-width: 0;
   height: 62px;
+  padding: 0;
   border: 1px solid var(--borde);
   border-radius: 18px;
   background: linear-gradient(180deg, var(--glass-2), var(--glass));
@@ -446,7 +463,6 @@ h2:focus {
   display: grid;
   gap: 10px;
   width: 100%;
-  padding: 4px 0 max(14px, env(safe-area-inset-bottom));
 }
 
 .final-bar .mini {
@@ -472,65 +488,6 @@ h2:focus {
   height: 100%;
   pointer-events: none;
   z-index: 10;
-}
-
-/* Pantallas que caben sin scroll (bienvenida y final) */
-body.fit .app {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-body.fit .top {
-  margin-bottom: 10px;
-}
-
-body.fit main,
-body.fit .screen {
-  min-height: 0;
-}
-
-body.fit .screen {
-  padding-bottom: 0;
-}
-
-body.fit .hero {
-  flex: 1 1 0;
-  min-height: 110px;
-  margin-bottom: 12px;
-}
-
-body.fit .hero img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-body.fit h2 {
-  margin: 0 0 6px;
-  font-size: clamp(1.5rem, 4vh, 2rem);
-}
-
-body.fit .clue {
-  margin: 0 0 10px;
-  padding: 12px 16px;
-  font-size: clamp(.98rem, 2.4vh, 1.12rem);
-  line-height: 1.45;
-}
-
-body.fit .tools {
-  margin-bottom: 4px;
-}
-
-body.fit .spacer {
-  display: none;
-}
-
-body.fit .dock {
-  margin-top: 0;
-  padding-top: 12px;
 }
 
 /* ---------- Mapa del tesoro (antes de cada pista) ---------- */
@@ -707,16 +664,126 @@ body.fit .dock {
 
 @media (min-width: 520px) {
   .hero {
-    margin: 0 0 18px;
+    margin: 0 0 12px;
   }
 
   .hero img,
   .hero::after {
     border-radius: 32px;
   }
+}
 
-  body.fit .hero {
-    margin-bottom: 12px;
+/* ---------- Pantallas bajas: botones secundarios más finos ---------- */
+@media (max-height: 600px) {
+  .tools .ghost {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: .92rem;
+  }
+
+  .grid {
+    gap: 8px;
+    min-height: 150px;
+  }
+
+  .msg {
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .tools {
+    gap: 6px;
+  }
+
+  .tools .ghost {
+    padding: 0 8px;
+    font-size: .86rem;
+  }
+}
+
+/* ---------- Móvil apaisado: el dibujo a un lado y las opciones en una fila ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app {
+    max-width: 860px;
+  }
+
+  .top {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .cta {
+    min-height: 48px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 90px;
+  }
+
+  .screen {
+    padding-top: 6px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .clue,
+  .hint,
+  .tools {
+    margin-bottom: 6px;
+  }
+
+  .dock {
+    padding-top: 6px;
+  }
+
+  .palabra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    column-gap: 20px;
+  }
+
+  .palabra > .slots {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .palabra > .keys {
+    grid-area: 3 / 2;
+  }
+
+  .palabra > .msg {
+    grid-area: 4 / 2;
+  }
+
+  .palabra > .dock {
+    grid-area: 4 / 1;
+    align-self: end;
+  }
+
+  .con-dibujo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 20px;
+  }
+
+  .con-dibujo > .hero,
+  .con-dibujo > .mapa-wrap {
+    grid-area: 1 / 1 / -1;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .con-dibujo > :not(.hero, .mapa-wrap) {
+    grid-column: 2;
+  }
+
+  .con-dibujo > .dock,
+  .con-dibujo > .final-bar {
+    grid-row: 4;
   }
 }
 

@@ -81,6 +81,11 @@ function mostrarQR() {
   porId("imprimir").disabled = false;
 }
 
+/* Con una sola columna el resultado queda debajo del formulario, fuera de la vista. */
+function mostrarResultadoEnMovil() {
+  if (matchMedia("(max-width: 759px)").matches) document.querySelector(".resultado").scrollIntoView();
+}
+
 async function generar(evento) {
   evento.preventDefault();
   limpiarErrores();
@@ -103,6 +108,7 @@ async function generar(evento) {
   mostrarUrl(url);
   try {
     mostrarQR();
+    mostrarResultadoEnMovil();
     textoEstado.textContent = url.length > LONGITUD_URL_LARGA
       ? "URL generada (es larga: el QR será denso, pruébalo bien al escanear)."
       : "✅ URL y QR generados.";

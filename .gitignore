@@ -1,0 +1,21 @@
+# Sistema operativo
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.lnk
+
+# Editores y ajustes personales
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+__pycache__/
+
+# Secretos: el sitio es público y no los necesita
+.env
+.env.*

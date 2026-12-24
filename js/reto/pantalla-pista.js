@@ -29,6 +29,7 @@ export function crearPantallaPista(indice, datos, { alAcertar, alSeguir }) {
     elegida.classList.add("ok");
     ref("mensaje").textContent = "";
     ref("acierto").hidden = false;
+    elemento.classList.add("resuelta");
     ref("siguiente").focus({ preventScroll: true });
     alAcertar();
     leer(TEXTO_ACIERTO);

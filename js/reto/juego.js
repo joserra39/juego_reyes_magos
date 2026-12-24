@@ -25,12 +25,12 @@ export function iniciarJuego(datos) {
     callar();
     botonReiniciar.hidden = paso === 0;
     pintarProgreso(Math.max(0, paso - 1), { enCurso: paso > 0 });
-    if (HAY_MAPA && paso > 0) mostrarPantalla(crearPantallaMapa(paso, { alSeguir: mostrarPaso }), { sinScroll: true });
+    if (HAY_MAPA && paso > 0) mostrarPantalla(crearPantallaMapa(paso, { alSeguir: mostrarPaso }));
     else mostrarPaso();
   }
 
   function mostrarPaso() {
-    mostrarPantalla(crearPantallaDelPaso(), { sinScroll: paso === 0 });
+    mostrarPantalla(crearPantallaDelPaso());
   }
 
   function crearPantallaDelPaso() {
@@ -43,7 +43,7 @@ export function iniciarJuego(datos) {
 
   function ganar() {
     pintarProgreso(TOTAL_PASOS, { enCurso: false });
-    mostrarPantalla(crearPantallaFinal(datos, { alRepetir: () => irA(0) }), { sinScroll: true });
+    mostrarPantalla(crearPantallaFinal(datos, { alRepetir: () => irA(0) }));
     for (let i = 0; i < RAFAGAS_FINALES; i++) setTimeout(lanzarConfeti, i * SEPARACION_RAFAGAS);
   }
 

@@ -35,18 +35,17 @@
     </template>
 
     <template id="plantilla-bienvenida">
-      <section class="screen welcome">
+      <section class="screen con-dibujo">
         <figure class="hero" data-ref="portada"></figure>
         <h2 tabindex="-1">La misión de los Reyes Magos</h2>
         <p class="clue" data-ref="texto"></p>
         <div class="tools"><button class="ghost" data-ref="escuchar" type="button">🔊 Escúchalo</button></div>
-        <div class="spacer"></div>
         <div class="dock"><button class="cta" data-ref="aceptar" type="button">¡Acepto! 🌟</button></div>
       </section>
     </template>
 
     <template id="plantilla-mapa">
-      <section class="screen center mapa-screen">
+      <section class="screen center con-dibujo">
         <h2 tabindex="-1" data-ref="titulo"></h2>
         <p class="clue" data-ref="texto"></p>
         <div class="mapa-wrap">
@@ -142,7 +141,6 @@
         <p class="hint" id="pista-extra" data-ref="extra" hidden></p>
         <div class="grid" data-ref="opciones" role="group" aria-label="¿Dónde está?"></div>
         <p class="msg" data-ref="mensaje" role="status"></p>
-        <div class="spacer"></div>
         <div class="dock" data-ref="acierto" hidden>
           <p data-ref="texto-acierto"></p>
           <button class="cta" data-ref="siguiente" type="button">¡Ya tengo la letra! ✉️</button>
@@ -158,20 +156,19 @@
     </template>
 
     <template id="plantilla-palabra">
-      <section class="screen center">
+      <section class="screen center palabra">
         <h2 tabindex="-1">🔐 La palabra secreta</h2>
         <p class="clue" data-ref="texto">Ahora junta todas las letras y forma la palabra secreta. ¡Toca las letras en orden!</p>
         <div class="tools"><button class="ghost" data-ref="escuchar" type="button">🔊 Escúchalo</button></div>
         <div class="slots" data-ref="huecos" aria-live="polite"></div>
         <div class="keys" data-ref="letras"></div>
         <p class="msg" data-ref="mensaje" role="status"></p>
-        <div class="spacer"></div>
         <div class="dock"><button class="ghost" data-ref="borrar" type="button">↩️ Borrar la última</button></div>
       </section>
     </template>
 
     <template id="plantilla-final">
-      <section class="screen center">
+      <section class="screen center con-dibujo">
         <figure class="hero" data-ref="portada"></figure>
         <h2 tabindex="-1">🏆 ¡Misión cumplida!</h2>
         <p class="clue" data-ref="texto"></p>
