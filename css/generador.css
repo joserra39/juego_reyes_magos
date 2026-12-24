@@ -52,7 +52,7 @@ input[type="number"],
 textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--borde);
+  border: 2px solid var(--borde-campo);
   border-radius: 14px;
   background: var(--campo);
   color: var(--escarcha);
@@ -76,11 +76,10 @@ textarea::placeholder {
 
 input[type="text"]:focus,
 input[type="number"]:focus,
-textarea:focus,
-.opciones label:has(input:checked) {
+textarea:focus {
   outline: none;
   border-color: var(--ambar);
-  box-shadow: 0 0 0 3px rgb(255 200 87/.28);
+  box-shadow: 0 0 0 3px rgb(15 102 107/.2);
 }
 
 input[aria-invalid="true"] {
@@ -101,17 +100,29 @@ input[type="text"].codigo {
   gap: 10px;
 }
 
+.opciones-tema {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 8px;
+}
+
 .opciones label {
   position: relative;
   flex: 1;
   padding: 12px 10px;
-  border: 1px solid var(--borde);
+  border: 2px solid var(--borde-campo);
   border-radius: 14px;
   background: var(--campo);
   font-weight: 800;
   text-align: center;
   cursor: pointer;
   transition: border-color .2s, box-shadow .2s, transform .1s;
+}
+
+.opciones label:has(input:checked) {
+  border-color: var(--titulo);
+  background: #fff7dc;
+  box-shadow: 0 0 0 2px #ffb02e;
 }
 
 .opciones label:active {
@@ -128,14 +139,16 @@ input[type="text"].codigo {
   outline-offset: 3px;
 }
 
+.opciones-tema label {
+  padding: 5px 2px 6px;
+  font-size: .8rem;
+}
+
 .muestra {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin: 0 4px 0 2px;
-  border: 2px solid rgb(255 255 255/.7);
-  border-radius: 50%;
-  vertical-align: -2px;
+  display: block;
+  height: 38px;
+  margin: 0 3px 5px;
+  border-radius: 9px;
 }
 
 .muestra-rosa {
@@ -144,6 +157,18 @@ input[type="text"].codigo {
 
 .muestra-azul {
   background: linear-gradient(135deg, #5fb3ff, #1c4f9c);
+}
+
+.muestra-verde {
+  background: linear-gradient(135deg, #5fd39a, #1b6544);
+}
+
+.muestra-amarillo {
+  background: linear-gradient(135deg, #fff1a8, #ffc400);
+}
+
+.muestra-arcoiris {
+  background: linear-gradient(120deg, #e5484d, #ff9a3d, #ffe14d, #3dbb6c, #3b82e0, #9a4fe0);
 }
 
 .formulario > .casilla {
@@ -204,9 +229,9 @@ input[type="text"].codigo {
   place-items: center;
   margin-top: 8px;
   padding: 12px;
+  border: 3px dashed var(--borde-campo);
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 10px 24px rgb(0 0 0/.3);
 }
 
 .qr-marco canvas {
@@ -239,6 +264,27 @@ input[type="text"].codigo {
   textarea {
     min-height: 84px;
   }
+
+  .opciones-tema {
+    gap: 5px;
+  }
+
+  .opciones-tema label {
+    font-size: .72rem;
+  }
+}
+
+/* Dos columnas estrechas (tablet): los nombres de los colores van más pequeños. */
+@media (min-width: 760px) and (max-width: 899px) {
+  .opciones-tema label {
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .opciones-tema {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---------- Impresión: solo el QR, a 6 cm y centrado ---------- */
@@ -247,6 +293,7 @@ input[type="text"].codigo {
     margin: 1cm;
   }
 
+  html,
   body {
     min-height: 0;
     background: #fff;
@@ -272,8 +319,6 @@ input[type="text"].codigo {
     border: 0;
     background: none;
     box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .qr-marco canvas {

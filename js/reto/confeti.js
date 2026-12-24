@@ -2,7 +2,10 @@
 
 const COLORES = {
   rosa: ["#ffc857", "#ff8a75", "#7fd8b5", "#fff1f8", "#b8a4ff"],
-  azul: ["#ffc857", "#5fb3ff", "#7fd8b5", "#eef6ff", "#9ad0ff"]
+  azul: ["#ffc857", "#5fb3ff", "#7fd8b5", "#eef6ff", "#9ad0ff"],
+  verde: ["#ffc857", "#5fd39a", "#effff6", "#b6f06a", "#ff8a75"],
+  amarillo: ["#ff8a1f", "#e5484d", "#ffffff", "#8a3f00", "#2a9d6f"],
+  arcoiris: ["#ff4d5e", "#ff9a3d", "#ffe14d", "#4dd07a", "#4da3ff", "#b06bff"]
 };
 const PAPELES_POR_LANZAMIENTO = 110;
 const GRAVEDAD = 0.35;

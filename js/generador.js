@@ -2,7 +2,6 @@
 import { PAGINA_RETO, PARAMETRO_DATOS } from "./config.js";
 import { cifrar } from "./crypto.js";
 import { descargarQR, dibujarQR, imprimirQR } from "./qr.js";
-import { aplicarTema } from "./theme.js";
 import { validarFormulario } from "./validation.js";
 
 const LONGITUD_URL_LARGA = 300;
@@ -128,14 +127,9 @@ async function copiarUrl() {
 }
 
 formulario.addEventListener("submit", generar);
-formulario.querySelectorAll('input[name="tema"]').forEach(opcion => {
-  opcion.addEventListener("change", () => aplicarTema(opcionElegida("tema")));
-});
 casillaRotulo.addEventListener("change", () => {
   if (!lienzo.hidden) pintarQR();
 });
 porId("copiar").addEventListener("click", copiarUrl);
 porId("descargar").addEventListener("click", () => descargarQR(lienzo, resultado.nombre));
 porId("imprimir").addEventListener("click", imprimirQR);
-
-aplicarTema(opcionElegida("tema"));
